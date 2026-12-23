@@ -408,11 +408,11 @@ module sdl3_pixels
         function sdl_set_palette_colors(palette, colors, first_color, ncolors) bind(c, name='SDL_SetPaletteColors')
             import :: c_bool, c_int, c_ptr, sdl_color
             implicit none
-            type(c_ptr),       intent(in), value :: palette
-            type(sdl_color),   intent(in)        :: colors(*)
-            integer(c_int),    intent(in), value :: first_color
-            integer(c_int),    intent(in), value :: ncolors
-            logical(c_bool)                      :: sdl_set_palette_colors
+            type(c_ptr),     intent(in), value :: palette
+            type(sdl_color), intent(in)        :: colors(*)
+            integer(c_int),  intent(in), value :: first_color
+            integer(c_int),  intent(in), value :: ncolors
+            logical(c_bool)                    :: sdl_set_palette_colors
         end function sdl_set_palette_colors
     end interface
 

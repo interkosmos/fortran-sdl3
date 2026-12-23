@@ -2661,7 +2661,7 @@ module sdl3_opengl_glext
             import :: GLuint, c_char
             implicit none
             integer(GLuint),   intent(in), value :: program
-            character(c_char), intent(in)        :: name
+            character(kind=c_char), intent(in)        :: name
         end subroutine PFNGLACTIVEVARYINGNVPROC
 
         ! void glAddClientPointerRangeMESA(void *addr, GLsizeiptr size)
@@ -2966,7 +2966,7 @@ module sdl3_opengl_glext
             implicit none
             integer(GLuint),   intent(in), value :: program
             integer(GLuint),   intent(in), value :: index
-            character(c_char), intent(in)        :: name
+            character(kind=c_char), intent(in)        :: name
         end subroutine PFNGLBINDATTRIBLOCATIONPROC
 
         ! void glBindAttribLocationARB(GLhandleARB programObj, GLuint index, const GLcharARB *name)
@@ -2975,7 +2975,7 @@ module sdl3_opengl_glext
             implicit none
             integer(GLhandleARB), intent(in), value :: programObj
             integer(GLuint),      intent(in), value :: index
-            character(c_char),    intent(in)        :: name
+            character(kind=c_char),    intent(in)        :: name
         end subroutine PFNGLBINDATTRIBLOCATIONARBPROC
 
         ! void glBindBuffer(GLenum target, GLuint buffer)
@@ -3102,7 +3102,7 @@ module sdl3_opengl_glext
             implicit none
             integer(GLuint),   intent(in), value :: program
             integer(GLuint),   intent(in), value :: color
-            character(c_char), intent(in)        :: name
+            character(kind=c_char), intent(in)        :: name
         end subroutine PFNGLBINDFRAGDATALOCATIONPROC
 
         ! void glBindFragDataLocationEXT(GLuint program, GLuint color, const GLchar *name)
@@ -3111,7 +3111,7 @@ module sdl3_opengl_glext
             implicit none
             integer(GLuint),   intent(in), value :: program
             integer(GLuint),   intent(in), value :: color
-            character(c_char), intent(in)        :: name
+            character(kind=c_char), intent(in)        :: name
         end subroutine PFNGLBINDFRAGDATALOCATIONEXTPROC
 
         ! void glBindFragDataLocationIndexed(GLuint program, GLuint colorNumber, GLuint index, const GLchar *name)
@@ -3121,7 +3121,7 @@ module sdl3_opengl_glext
             integer(GLuint),   intent(in), value :: program
             integer(GLuint),   intent(in), value :: colorNumber
             integer(GLuint),   intent(in), value :: index
-            character(c_char), intent(in)        :: name
+            character(kind=c_char), intent(in)        :: name
         end subroutine PFNGLBINDFRAGDATALOCATIONINDEXEDPROC
 
         ! void glBindFragmentShaderATI(GLuint id)
@@ -5885,7 +5885,7 @@ module sdl3_opengl_glext
             import :: GLenum, GLuint, c_char
             implicit none
             integer(GLenum),   intent(in), value :: type
-            character(c_char), intent(in)        :: string
+            character(kind=c_char), intent(in)        :: string
             integer(GLuint)                      :: PFNGLCREATESHADERPROGRAMEXTPROC
         end function PFNGLCREATESHADERPROGRAMEXTPROC
 
@@ -6085,7 +6085,7 @@ module sdl3_opengl_glext
             import :: GLint, c_char
             implicit none
             integer(GLint),    intent(in), value :: namelen
-            character(c_char), intent(in)        :: name
+            character(kind=c_char), intent(in)        :: name
         end subroutine PFNGLDELETENAMEDSTRINGARBPROC
 
         ! void glDeleteNamesAMD(GLenum identifier, GLuint num, const GLuint *names)
@@ -8176,7 +8176,7 @@ module sdl3_opengl_glext
             integer(GLsizei),  intent(out)       :: length
             integer(GLint),    intent(out)       :: size
             integer(GLenum),   intent(out)       :: type
-            character(c_char), intent(in)        :: name
+            character(kind=c_char), intent(in)        :: name
         end subroutine PFNGLGETACTIVEATTRIBPROC
 
         ! void glGetActiveAttribARB(GLhandleARB programObj, GLuint index, GLsizei maxLength, GLsizei *length, GLint *size, GLenum *type, GLcharARB *name)
@@ -8189,7 +8189,7 @@ module sdl3_opengl_glext
             integer(GLsizei),     intent(out)       :: length
             integer(GLint),       intent(out)       :: size
             integer(GLenum),      intent(out)       :: type
-            character(c_char),    intent(in)        :: name
+            character(kind=c_char),    intent(in)        :: name
         end subroutine PFNGLGETACTIVEATTRIBARBPROC
 
         ! void glGetActiveSubroutineName(GLuint program, GLenum shadertype, GLuint index, GLsizei bufSize, GLsizei *length, GLchar *name)
@@ -8201,7 +8201,7 @@ module sdl3_opengl_glext
             integer(GLuint),   intent(in), value :: index
             integer(GLsizei),  intent(in), value :: bufSize
             integer(GLsizei),  intent(out)       :: length
-            character(c_char), intent(in)        :: name
+            character(kind=c_char), intent(in)        :: name
         end subroutine PFNGLGETACTIVESUBROUTINENAMEPROC
 
         ! void glGetActiveSubroutineUniformName(GLuint program, GLenum shadertype, GLuint index, GLsizei bufSize, GLsizei *length, GLchar *name)
@@ -8213,7 +8213,7 @@ module sdl3_opengl_glext
             integer(GLuint),   intent(in), value :: index
             integer(GLsizei),  intent(in), value :: bufSize
             integer(GLsizei),  intent(out)       :: length
-            character(c_char), intent(in)        :: name
+            character(kind=c_char), intent(in)        :: name
         end subroutine PFNGLGETACTIVESUBROUTINEUNIFORMNAMEPROC
 
         ! void glGetActiveSubroutineUniformiv(GLuint program, GLenum shadertype, GLuint index, GLenum pname, GLint *values)
@@ -8237,7 +8237,7 @@ module sdl3_opengl_glext
             integer(GLsizei),  intent(out)       :: length
             integer(GLint),    intent(out)       :: size
             integer(GLenum),   intent(out)       :: type
-            character(c_char), intent(in)        :: name
+            character(kind=c_char), intent(in)        :: name
         end subroutine PFNGLGETACTIVEUNIFORMPROC
 
         ! void glGetActiveUniformARB(GLhandleARB programObj, GLuint index, GLsizei maxLength, GLsizei *length, GLint *size, GLenum *type, GLcharARB *name)
@@ -8250,7 +8250,7 @@ module sdl3_opengl_glext
             integer(GLsizei),     intent(out)       :: length
             integer(GLint),       intent(out)       :: size
             integer(GLenum),      intent(out)       :: type
-            character(c_char),    intent(in)        :: name
+            character(kind=c_char),    intent(in)        :: name
         end subroutine PFNGLGETACTIVEUNIFORMARBPROC
 
         ! void glGetActiveUniformBlockName(GLuint program, GLuint uniformBlockIndex, GLsizei bufSize, GLsizei *length, GLchar *uniformBlockName)
@@ -8261,7 +8261,7 @@ module sdl3_opengl_glext
             integer(GLuint),   intent(in), value :: uniformBlockIndex
             integer(GLsizei),  intent(in), value :: bufSize
             integer(GLsizei),  intent(out)       :: length
-            character(c_char), intent(in)        :: uniformBlockName
+            character(kind=c_char), intent(in)        :: uniformBlockName
         end subroutine PFNGLGETACTIVEUNIFORMBLOCKNAMEPROC
 
         ! void glGetActiveUniformBlockiv(GLuint program, GLuint uniformBlockIndex, GLenum pname, GLint *params)
@@ -8282,7 +8282,7 @@ module sdl3_opengl_glext
             integer(GLuint),   intent(in), value :: uniformIndex
             integer(GLsizei),  intent(in), value :: bufSize
             integer(GLsizei),  intent(out)       :: length
-            character(c_char), intent(in)        :: uniformName
+            character(kind=c_char), intent(in)        :: uniformName
         end subroutine PFNGLGETACTIVEUNIFORMNAMEPROC
 
         ! void glGetActiveUniformsiv(GLuint program, GLsizei uniformCount, const GLuint *uniformIndices, GLenum pname, GLint *params)
@@ -8306,7 +8306,7 @@ module sdl3_opengl_glext
             integer(GLsizei),  intent(out)       :: length
             integer(GLsizei),  intent(out)       :: size
             integer(GLenum),   intent(out)       :: type
-            character(c_char), intent(in)        :: name
+            character(kind=c_char), intent(in)        :: name
         end subroutine PFNGLGETACTIVEVARYINGNVPROC
 
         ! void glGetArrayObjectfvATI(GLenum array, GLenum pname, GLfloat *params)
@@ -8352,7 +8352,7 @@ module sdl3_opengl_glext
             import :: GLint, GLuint, c_char
             implicit none
             integer(GLuint),   intent(in), value :: program
-            character(c_char), intent(in)        :: name
+            character(kind=c_char), intent(in)        :: name
             integer(GLint)                       :: PFNGLGETATTRIBLOCATIONPROC
         end function PFNGLGETATTRIBLOCATIONPROC
 
@@ -8361,7 +8361,7 @@ module sdl3_opengl_glext
             import :: GLhandleARB, GLint, c_char
             implicit none
             integer(GLhandleARB), intent(in), value :: programObj
-            character(c_char),    intent(in)        :: name
+            character(kind=c_char),    intent(in)        :: name
             integer(GLint)                          :: PFNGLGETATTRIBLOCATIONARBPROC
         end function PFNGLGETATTRIBLOCATIONARBPROC
 
@@ -8765,7 +8765,7 @@ module sdl3_opengl_glext
             integer(GLuint),   intent(out)       :: ids
             integer(GLenum),   intent(out)       :: severities
             integer(GLsizei),  intent(out)       :: lengths
-            character(c_char), intent(in)        :: messageLog
+            character(kind=c_char), intent(in)        :: messageLog
             integer(GLuint)                      :: PFNGLGETDEBUGMESSAGELOGPROC
         end function PFNGLGETDEBUGMESSAGELOGPROC
 
@@ -8779,7 +8779,7 @@ module sdl3_opengl_glext
             integer(GLenum),   intent(out)       :: severities
             integer(GLuint),   intent(out)       :: ids
             integer(GLsizei),  intent(out)       :: lengths
-            character(c_char), intent(in)        :: message
+            character(kind=c_char), intent(in)        :: message
             integer(GLuint)                      :: PFNGLGETDEBUGMESSAGELOGAMDPROC
         end function PFNGLGETDEBUGMESSAGELOGAMDPROC
 
@@ -8794,7 +8794,7 @@ module sdl3_opengl_glext
             integer(GLuint),   intent(out)       :: ids
             integer(GLenum),   intent(out)       :: severities
             integer(GLsizei),  intent(out)       :: lengths
-            character(c_char), intent(in)        :: messageLog
+            character(kind=c_char), intent(in)        :: messageLog
             integer(GLuint)                      :: PFNGLGETDEBUGMESSAGELOGARBPROC
         end function PFNGLGETDEBUGMESSAGELOGARBPROC
 
@@ -8914,7 +8914,7 @@ module sdl3_opengl_glext
             import :: GLint, GLuint, c_char
             implicit none
             integer(GLuint),   intent(in), value :: program
-            character(c_char), intent(in)        :: name
+            character(kind=c_char), intent(in)        :: name
             integer(GLint)                       :: PFNGLGETFRAGDATAINDEXPROC
         end function PFNGLGETFRAGDATAINDEXPROC
 
@@ -8923,7 +8923,7 @@ module sdl3_opengl_glext
             import :: GLint, GLuint, c_char
             implicit none
             integer(GLuint),   intent(in), value :: program
-            character(c_char), intent(in)        :: name
+            character(kind=c_char), intent(in)        :: name
             integer(GLint)                       :: PFNGLGETFRAGDATALOCATIONPROC
         end function PFNGLGETFRAGDATALOCATIONPROC
 
@@ -8932,7 +8932,7 @@ module sdl3_opengl_glext
             import :: GLint, GLuint, c_char
             implicit none
             integer(GLuint),   intent(in), value :: program
-            character(c_char), intent(in)        :: name
+            character(kind=c_char), intent(in)        :: name
             integer(GLint)                       :: PFNGLGETFRAGDATALOCATIONEXTPROC
         end function PFNGLGETFRAGDATALOCATIONEXTPROC
 
@@ -9179,7 +9179,7 @@ module sdl3_opengl_glext
             integer(GLhandleARB), intent(in), value :: obj
             integer(GLsizei),     intent(in), value :: maxLength
             integer(GLsizei),     intent(out)       :: length
-            character(c_char),    intent(in)        :: infoLog
+            character(kind=c_char),    intent(in)        :: infoLog
         end subroutine PFNGLGETINFOLOGARBPROC
 
         ! GLint glGetInstrumentsSGIX(void)
@@ -9852,10 +9852,10 @@ module sdl3_opengl_glext
             import :: GLint, GLsizei, c_char
             implicit none
             integer(GLint),    intent(in), value :: namelen
-            character(c_char), intent(in)        :: name
+            character(kind=c_char), intent(in)        :: name
             integer(GLsizei),  intent(in), value :: bufSize
             integer(GLint),    intent(out)       :: stringlen
-            character(c_char), intent(in)        :: string
+            character(kind=c_char), intent(in)        :: string
         end subroutine PFNGLGETNAMEDSTRINGARBPROC
 
         ! void glGetNamedStringivARB(GLint namelen, const GLchar *name, GLenum pname, GLint *params)
@@ -9863,7 +9863,7 @@ module sdl3_opengl_glext
             import :: GLenum, GLint, c_char
             implicit none
             integer(GLint),    intent(in), value :: namelen
-            character(c_char), intent(in)        :: name
+            character(kind=c_char), intent(in)        :: name
             integer(GLenum),   intent(in), value :: pname
             integer(GLint),    intent(out)       :: params
         end subroutine PFNGLGETNAMEDSTRINGIVARBPROC
@@ -9902,7 +9902,7 @@ module sdl3_opengl_glext
             integer(GLuint),   intent(in), value :: name
             integer(GLsizei),  intent(in), value :: bufSize
             integer(GLsizei),  intent(out)       :: length
-            character(c_char), intent(in)        :: label
+            character(kind=c_char), intent(in)        :: label
         end subroutine PFNGLGETOBJECTLABELPROC
 
         ! void glGetObjectLabelEXT(GLenum type, GLuint object, GLsizei bufSize, GLsizei *length, GLchar *label)
@@ -9913,7 +9913,7 @@ module sdl3_opengl_glext
             integer(GLuint),   intent(in), value :: object
             integer(GLsizei),  intent(in), value :: bufSize
             integer(GLsizei),  intent(out)       :: length
-            character(c_char), intent(in)        :: label
+            character(kind=c_char), intent(in)        :: label
         end subroutine PFNGLGETOBJECTLABELEXTPROC
 
         ! void glGetObjectParameterfvARB(GLhandleARB obj, GLenum pname, GLfloat *params)
@@ -9951,7 +9951,7 @@ module sdl3_opengl_glext
             type(c_ptr),       intent(in), value :: ptr
             integer(GLsizei),  intent(in), value :: bufSize
             integer(GLsizei),  intent(out)       :: length
-            character(c_char), intent(in)        :: label
+            character(kind=c_char), intent(in)        :: label
         end subroutine PFNGLGETOBJECTPTRLABELPROC
 
         ! void glGetOcclusionQueryivNV(GLuint id, GLenum pname, GLint *params)
@@ -10106,9 +10106,9 @@ module sdl3_opengl_glext
             integer(GLuint),   intent(in), value :: queryId
             integer(GLuint),   intent(in), value :: counterId
             integer(GLuint),   intent(in), value :: counterNameLength
-            character(c_char), intent(in)        :: counterName
+            character(kind=c_char), intent(in)        :: counterName
             integer(GLuint),   intent(in), value :: counterDescLength
-            character(c_char), intent(in)        :: counterDesc
+            character(kind=c_char), intent(in)        :: counterDesc
             integer(GLuint),   intent(out)       :: counterOffset
             integer(GLuint),   intent(out)       :: counterDataSize
             integer(GLuint),   intent(out)       :: counterTypeEnum
@@ -10145,7 +10145,7 @@ module sdl3_opengl_glext
             integer(GLuint),   intent(in), value :: counter
             integer(GLsizei),  intent(in), value :: bufSize
             integer(GLsizei),  intent(out)       :: length
-            character(c_char), intent(in)        :: counterString
+            character(kind=c_char), intent(in)        :: counterString
         end subroutine PFNGLGETPERFMONITORCOUNTERSTRINGAMDPROC
 
         ! void glGetPerfMonitorCountersAMD(GLuint group, GLint *numCounters, GLint *maxActiveCounters, GLsizei counterSize, GLuint *counters)
@@ -10166,7 +10166,7 @@ module sdl3_opengl_glext
             integer(GLuint),   intent(in), value :: group
             integer(GLsizei),  intent(in), value :: bufSize
             integer(GLsizei),  intent(out)       :: length
-            character(c_char), intent(in)        :: groupString
+            character(kind=c_char), intent(in)        :: groupString
         end subroutine PFNGLGETPERFMONITORGROUPSTRINGAMDPROC
 
         ! void glGetPerfMonitorGroupsAMD(GLint *numGroups, GLsizei groupsSize, GLuint *groups)
@@ -10193,7 +10193,7 @@ module sdl3_opengl_glext
         subroutine PFNGLGETPERFQUERYIDBYNAMEINTELPROC(queryName, queryId) bind(c)
             import :: GLuint, c_char
             implicit none
-            character(c_char), intent(in)  :: queryName
+            character(kind=c_char), intent(in)  :: queryName
             integer(GLuint),   intent(out) :: queryId
         end subroutine PFNGLGETPERFQUERYIDBYNAMEINTELPROC
 
@@ -10203,7 +10203,7 @@ module sdl3_opengl_glext
             implicit none
             integer(GLuint),   intent(in), value :: queryId
             integer(GLuint),   intent(in), value :: queryNameLength
-            character(c_char), intent(in)        :: queryName
+            character(kind=c_char), intent(in)        :: queryName
             integer(GLuint),   intent(out)       :: dataSize
             integer(GLuint),   intent(out)       :: noCounters
             integer(GLuint),   intent(out)       :: noInstances
@@ -10333,7 +10333,7 @@ module sdl3_opengl_glext
             integer(GLuint),   intent(in), value :: program
             integer(GLsizei),  intent(in), value :: bufSize
             integer(GLsizei),  intent(out)       :: length
-            character(c_char), intent(in)        :: infoLog
+            character(kind=c_char), intent(in)        :: infoLog
         end subroutine PFNGLGETPROGRAMINFOLOGPROC
 
         ! void glGetProgramInterfaceiv(GLuint program, GLenum programInterface, GLenum pname, GLint *params)
@@ -10429,7 +10429,7 @@ module sdl3_opengl_glext
             integer(GLuint),   intent(in), value :: pipeline
             integer(GLsizei),  intent(in), value :: bufSize
             integer(GLsizei),  intent(out)       :: length
-            character(c_char), intent(in)        :: infoLog
+            character(kind=c_char), intent(in)        :: infoLog
         end subroutine PFNGLGETPROGRAMPIPELINEINFOLOGPROC
 
         ! void glGetProgramPipelineiv(GLuint pipeline, GLenum pname, GLint *params)
@@ -10447,7 +10447,7 @@ module sdl3_opengl_glext
             implicit none
             integer(GLuint),   intent(in), value :: program
             integer(GLenum),   intent(in), value :: programInterface
-            character(c_char), intent(in)        :: name
+            character(kind=c_char), intent(in)        :: name
             integer(GLuint)                      :: PFNGLGETPROGRAMRESOURCEINDEXPROC
         end function PFNGLGETPROGRAMRESOURCEINDEXPROC
 
@@ -10457,7 +10457,7 @@ module sdl3_opengl_glext
             implicit none
             integer(GLuint),   intent(in), value :: program
             integer(GLenum),   intent(in), value :: programInterface
-            character(c_char), intent(in)        :: name
+            character(kind=c_char), intent(in)        :: name
             integer(GLint)                       :: PFNGLGETPROGRAMRESOURCELOCATIONPROC
         end function PFNGLGETPROGRAMRESOURCELOCATIONPROC
 
@@ -10467,7 +10467,7 @@ module sdl3_opengl_glext
             implicit none
             integer(GLuint),   intent(in), value :: program
             integer(GLenum),   intent(in), value :: programInterface
-            character(c_char), intent(in)        :: name
+            character(kind=c_char), intent(in)        :: name
             integer(GLint)                       :: PFNGLGETPROGRAMRESOURCELOCATIONINDEXPROC
         end function PFNGLGETPROGRAMRESOURCELOCATIONINDEXPROC
 
@@ -10480,7 +10480,7 @@ module sdl3_opengl_glext
             integer(GLuint),   intent(in), value :: index
             integer(GLsizei),  intent(in), value :: bufSize
             integer(GLsizei),  intent(out)       :: length
-            character(c_char), intent(in)        :: name
+            character(kind=c_char), intent(in)        :: name
         end subroutine PFNGLGETPROGRAMRESOURCENAMEPROC
 
         ! void glGetProgramResourcefvNV(GLuint program, GLenum programInterface, GLuint index, GLsizei propCount, const GLenum *props, GLsizei count, GLsizei *length, GLfloat *params)
@@ -10818,7 +10818,7 @@ module sdl3_opengl_glext
             integer(GLuint),   intent(in), value :: shader
             integer(GLsizei),  intent(in), value :: bufSize
             integer(GLsizei),  intent(out)       :: length
-            character(c_char), intent(in)        :: infoLog
+            character(kind=c_char), intent(in)        :: infoLog
         end subroutine PFNGLGETSHADERINFOLOGPROC
 
         ! void glGetShaderPrecisionFormat(GLenum shadertype, GLenum precisiontype, GLint *range, GLint *precision)
@@ -10838,7 +10838,7 @@ module sdl3_opengl_glext
             integer(GLuint),   intent(in), value :: shader
             integer(GLsizei),  intent(in), value :: bufSize
             integer(GLsizei),  intent(out)       :: length
-            character(c_char), intent(in)        :: source
+            character(kind=c_char), intent(in)        :: source
         end subroutine PFNGLGETSHADERSOURCEPROC
 
         ! void glGetShaderSourceARB(GLhandleARB obj, GLsizei maxLength, GLsizei *length, GLcharARB *source)
@@ -10848,7 +10848,7 @@ module sdl3_opengl_glext
             integer(GLhandleARB), intent(in), value :: obj
             integer(GLsizei),     intent(in), value :: maxLength
             integer(GLsizei),     intent(out)       :: length
-            character(c_char),    intent(in)        :: source
+            character(kind=c_char),    intent(in)        :: source
         end subroutine PFNGLGETSHADERSOURCEARBPROC
 
         ! void glGetShaderiv(GLuint shader, GLenum pname, GLint *params)
@@ -10910,7 +10910,7 @@ module sdl3_opengl_glext
             implicit none
             integer(GLuint),   intent(in), value :: program
             integer(GLenum),   intent(in), value :: shadertype
-            character(c_char), intent(in)        :: name
+            character(kind=c_char), intent(in)        :: name
             integer(GLuint)                      :: PFNGLGETSUBROUTINEINDEXPROC
         end function PFNGLGETSUBROUTINEINDEXPROC
 
@@ -10920,7 +10920,7 @@ module sdl3_opengl_glext
             implicit none
             integer(GLuint),   intent(in), value :: program
             integer(GLenum),   intent(in), value :: shadertype
-            character(c_char), intent(in)        :: name
+            character(kind=c_char), intent(in)        :: name
             integer(GLint)                       :: PFNGLGETSUBROUTINEUNIFORMLOCATIONPROC
         end function PFNGLGETSUBROUTINEUNIFORMLOCATIONPROC
 
@@ -11256,7 +11256,7 @@ module sdl3_opengl_glext
             integer(GLsizei),  intent(out)       :: length
             integer(GLsizei),  intent(out)       :: size
             integer(GLenum),   intent(out)       :: type
-            character(c_char), intent(in)        :: name
+            character(kind=c_char), intent(in)        :: name
         end subroutine PFNGLGETTRANSFORMFEEDBACKVARYINGPROC
 
         ! void glGetTransformFeedbackVaryingEXT(GLuint program, GLuint index, GLsizei bufSize, GLsizei *length, GLsizei *size, GLenum *type, GLchar *name)
@@ -11269,7 +11269,7 @@ module sdl3_opengl_glext
             integer(GLsizei),  intent(out)       :: length
             integer(GLsizei),  intent(out)       :: size
             integer(GLenum),   intent(out)       :: type
-            character(c_char), intent(in)        :: name
+            character(kind=c_char), intent(in)        :: name
         end subroutine PFNGLGETTRANSFORMFEEDBACKVARYINGEXTPROC
 
         ! void glGetTransformFeedbackVaryingNV(GLuint program, GLuint index, GLint *location)
@@ -11315,7 +11315,7 @@ module sdl3_opengl_glext
             import :: GLuint, c_char
             implicit none
             integer(GLuint),   intent(in), value :: program
-            character(c_char), intent(in)        :: uniformBlockName
+            character(kind=c_char), intent(in)        :: uniformBlockName
             integer(GLuint)                      :: PFNGLGETUNIFORMBLOCKINDEXPROC
         end function PFNGLGETUNIFORMBLOCKINDEXPROC
 
@@ -11342,7 +11342,7 @@ module sdl3_opengl_glext
             import :: GLint, GLuint, c_char
             implicit none
             integer(GLuint),   intent(in), value :: program
-            character(c_char), intent(in)        :: name
+            character(kind=c_char), intent(in)        :: name
             integer(GLint)                       :: PFNGLGETUNIFORMLOCATIONPROC
         end function PFNGLGETUNIFORMLOCATIONPROC
 
@@ -11351,7 +11351,7 @@ module sdl3_opengl_glext
             import :: GLhandleARB, GLint, c_char
             implicit none
             integer(GLhandleARB), intent(in), value :: programObj
-            character(c_char),    intent(in)        :: name
+            character(kind=c_char),    intent(in)        :: name
             integer(GLint)                          :: PFNGLGETUNIFORMLOCATIONARBPROC
         end function PFNGLGETUNIFORMLOCATIONARBPROC
 
@@ -11548,7 +11548,7 @@ module sdl3_opengl_glext
             import :: GLint, GLuint, c_char
             implicit none
             integer(GLuint),   intent(in), value :: program
-            character(c_char), intent(in)        :: name
+            character(kind=c_char), intent(in)        :: name
             integer(GLint)                       :: PFNGLGETVARYINGLOCATIONNVPROC
         end function PFNGLGETVARYINGLOCATIONNVPROC
 
@@ -12506,7 +12506,7 @@ module sdl3_opengl_glext
             import :: GLsizei, c_char
             implicit none
             integer(GLsizei),  intent(in), value :: length
-            character(c_char), intent(in)        :: marker
+            character(kind=c_char), intent(in)        :: marker
         end subroutine PFNGLINSERTEVENTMARKEREXTPROC
 
         ! void glInstrumentsBufferSGIX(GLsizei size, GLint *buffer)
@@ -12745,7 +12745,7 @@ module sdl3_opengl_glext
             import :: GLboolean, GLint, c_char
             implicit none
             integer(GLint),    intent(in), value :: namelen
-            character(c_char), intent(in)        :: name
+            character(kind=c_char), intent(in)        :: name
             integer(GLboolean)                   :: PFNGLISNAMEDSTRINGARBPROC
         end function PFNGLISNAMEDSTRINGARBPROC
 
@@ -13017,7 +13017,7 @@ module sdl3_opengl_glext
             integer(GLenum),   intent(in), value :: type
             integer(GLuint),   intent(in), value :: object
             integer(GLsizei),  intent(in), value :: length
-            character(c_char), intent(in)        :: label
+            character(kind=c_char), intent(in)        :: label
         end subroutine PFNGLLABELOBJECTEXTPROC
 
         ! void glLightEnviSGIX(GLenum pname, GLint param)
@@ -15996,9 +15996,9 @@ module sdl3_opengl_glext
             implicit none
             integer(GLenum),   intent(in), value :: type
             integer(GLint),    intent(in), value :: namelen
-            character(c_char), intent(in)        :: name
+            character(kind=c_char), intent(in)        :: name
             integer(GLint),    intent(in), value :: stringlen
-            character(c_char), intent(in)        :: string
+            character(kind=c_char), intent(in)        :: string
         end subroutine PFNGLNAMEDSTRINGARBPROC
 
         ! GLuint glNewObjectBufferATI(GLsizei size, const void *pointer, GLenum usage)
@@ -16192,7 +16192,7 @@ module sdl3_opengl_glext
             integer(GLenum),   intent(in), value :: identifier
             integer(GLuint),   intent(in), value :: name
             integer(GLsizei),  intent(in), value :: length
-            character(c_char), intent(in)        :: label
+            character(kind=c_char), intent(in)        :: label
         end subroutine PFNGLOBJECTLABELPROC
 
         ! void glObjectPtrLabel(const void *ptr, GLsizei length, const GLchar *label)
@@ -16201,7 +16201,7 @@ module sdl3_opengl_glext
             implicit none
             type(c_ptr),       intent(in), value :: ptr
             integer(GLsizei),  intent(in), value :: length
-            character(c_char), intent(in)        :: label
+            character(kind=c_char), intent(in)        :: label
         end subroutine PFNGLOBJECTPTRLABELPROC
 
         ! GLenum glObjectPurgeableAPPLE(GLenum objectType, GLuint name, GLenum option)
@@ -18828,7 +18828,7 @@ module sdl3_opengl_glext
             integer(GLenum),   intent(in), value :: source
             integer(GLuint),   intent(in), value :: id
             integer(GLsizei),  intent(in), value :: length
-            character(c_char), intent(in)        :: message
+            character(kind=c_char), intent(in)        :: message
         end subroutine PFNGLPUSHDEBUGGROUPPROC
 
         ! void glPushGroupMarkerEXT(GLsizei length, const GLchar *marker)
@@ -18836,7 +18836,7 @@ module sdl3_opengl_glext
             import :: GLsizei, c_char
             implicit none
             integer(GLsizei),  intent(in), value :: length
-            character(c_char), intent(in)        :: marker
+            character(kind=c_char), intent(in)        :: marker
         end subroutine PFNGLPUSHGROUPMARKEREXTPROC
 
         ! void glQueryCounter(GLuint id, GLenum target)
@@ -18882,7 +18882,7 @@ module sdl3_opengl_glext
             import :: GLint, c_char
             implicit none
             integer(GLint),    intent(in), value :: tagId
-            character(c_char), intent(in)        :: tagString
+            character(kind=c_char), intent(in)        :: tagString
         end subroutine PFNGLQUERYRESOURCETAGNVPROC
 
         ! void glRasterPos2xOES(GLfixed x, GLfixed y)
@@ -19941,7 +19941,7 @@ module sdl3_opengl_glext
             import :: GLuint, c_char
             implicit none
             integer(GLuint),   intent(in), value :: shader
-            character(c_char), intent(in)        :: pEntryPoint
+            character(kind=c_char), intent(in)        :: pEntryPoint
             integer(GLuint),   intent(in), value :: numSpecializationConstants
             integer(GLuint),   intent(in)        :: pConstantIndex(*)
             integer(GLuint),   intent(in)        :: pConstantValue(*)
@@ -19952,7 +19952,7 @@ module sdl3_opengl_glext
             import :: GLuint, c_char
             implicit none
             integer(GLuint),   intent(in), value :: shader
-            character(c_char), intent(in)        :: pEntryPoint
+            character(kind=c_char), intent(in)        :: pEntryPoint
             integer(GLuint),   intent(in), value :: numSpecializationConstants
             integer(GLuint),   intent(in)        :: pConstantIndex(*)
             integer(GLuint),   intent(in)        :: pConstantValue(*)

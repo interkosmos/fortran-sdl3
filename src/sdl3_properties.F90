@@ -69,7 +69,7 @@ module sdl3_properties
             import :: c_bool, c_char, sdl_properties_id
             implicit none
             integer(sdl_properties_id), intent(in), value :: props
-            character(c_char),          intent(in)        :: name
+            character(kind=c_char),     intent(in)        :: name
             logical(c_bool)                               :: sdl_clear_property
         end function sdl_clear_property
 
@@ -86,7 +86,7 @@ module sdl3_properties
         function sdl_create_properties() bind(c, name='SDL_CreateProperties')
             import :: sdl_properties_id
             implicit none
-            integer(sdl_properties_id) :: sdl_create_properties
+            integer(sdl_properties_id)   :: sdl_create_properties
         end function sdl_create_properties
 
         ! void SDL_DestroyProperties(SDL_PropertiesID props)
@@ -100,10 +100,10 @@ module sdl3_properties
         function sdl_enumerate_properties(props, callback, userdata) bind(c, name='SDL_EnumerateProperties')
             import :: c_bool, c_ptr, sdl_enumerate_properties_callback, sdl_properties_id
             implicit none
-            integer(sdl_properties_id), intent(in), value         :: props
-            procedure(sdl_enumerate_properties_callback), bind(c) :: callback
-            type(c_ptr),                intent(in), value         :: userdata
-            logical(c_bool)                                       :: sdl_enumerate_properties
+            integer(sdl_properties_id),                   intent(in), value :: props
+            procedure(sdl_enumerate_properties_callback), bind(c)           :: callback
+            type(c_ptr),                                  intent(in), value :: userdata
+            logical(c_bool)                                                 :: sdl_enumerate_properties
         end function sdl_enumerate_properties
 
         ! bool SDL_GetBooleanProperty(SDL_PropertiesID props, const char *name, bool default_value)
@@ -111,7 +111,7 @@ module sdl3_properties
             import :: c_bool, c_char, sdl_properties_id
             implicit none
             integer(sdl_properties_id), intent(in), value :: props
-            character(c_char),          intent(in)        :: name
+            character(kind=c_char),     intent(in)        :: name
             logical(c_bool),            intent(in), value :: default_value
             logical(c_bool)                               :: sdl_get_boolean_property
         end function sdl_get_boolean_property
@@ -121,7 +121,7 @@ module sdl3_properties
             import :: c_char, c_float, sdl_properties_id
             implicit none
             integer(sdl_properties_id), intent(in), value :: props
-            character(c_char),          intent(in)        :: name
+            character(kind=c_char),     intent(in)        :: name
             real(c_float),              intent(in), value :: default_value
             real(c_float)                                 :: sdl_get_float_property
         end function sdl_get_float_property
@@ -130,7 +130,7 @@ module sdl3_properties
         function sdl_get_global_properties() bind(c, name='SDL_GetGlobalProperties')
             import :: sdl_properties_id
             implicit none
-            integer(sdl_properties_id) :: sdl_get_global_properties
+            integer(sdl_properties_id)   :: sdl_get_global_properties
         end function sdl_get_global_properties
 
         ! int SDL_GetNumProperties(SDL_PropertiesID props)
@@ -146,7 +146,7 @@ module sdl3_properties
             import :: c_char, sdl_properties_id, sint64
             implicit none
             integer(sdl_properties_id), intent(in), value :: props
-            character(c_char),          intent(in)        :: name
+            character(kind=c_char),     intent(in)        :: name
             integer(sint64),            intent(in), value :: default_value
             integer(sint64)                               :: sdl_get_number_property
         end function sdl_get_number_property
@@ -156,7 +156,7 @@ module sdl3_properties
             import :: c_char, c_ptr, sdl_properties_id
             implicit none
             integer(sdl_properties_id), intent(in), value :: props
-            character(c_char),          intent(in)        :: name
+            character(kind=c_char),     intent(in)        :: name
             type(c_ptr),                intent(in), value :: default_value
             type(c_ptr)                                   :: sdl_get_pointer_property
         end function sdl_get_pointer_property
@@ -166,7 +166,7 @@ module sdl3_properties
             import :: c_char, c_int, sdl_properties_id
             implicit none
             integer(sdl_properties_id), intent(in), value :: props
-            character(c_char),          intent(in)        :: name
+            character(kind=c_char),     intent(in)        :: name
             integer(c_int)                                :: sdl_get_property_type
         end function sdl_get_property_type
 
@@ -175,8 +175,8 @@ module sdl3_properties
             import :: c_char, c_ptr, sdl_properties_id
             implicit none
             integer(sdl_properties_id), intent(in), value :: props
-            character(c_char),          intent(in)        :: name
-            character(c_char),          intent(in)        :: default_value
+            character(kind=c_char),     intent(in)        :: name
+            character(kind=c_char),     intent(in)        :: default_value
             type(c_ptr)                                   :: sdl_get_string_property
         end function sdl_get_string_property
 
@@ -185,7 +185,7 @@ module sdl3_properties
             import :: c_bool, c_char, sdl_properties_id
             implicit none
             integer(sdl_properties_id), intent(in), value :: props
-            character(c_char),          intent(in)        :: name
+            character(kind=c_char),     intent(in)        :: name
             logical(c_bool)                               :: sdl_has_property
         end function sdl_has_property
 
@@ -202,7 +202,7 @@ module sdl3_properties
             import :: c_bool, c_char, sdl_properties_id
             implicit none
             integer(sdl_properties_id), intent(in), value :: props
-            character(c_char),          intent(in)        :: name
+            character(kind=c_char),     intent(in)        :: name
             logical(c_bool),            intent(in), value :: value
             logical(c_bool)                               :: sdl_set_boolean_property
         end function sdl_set_boolean_property
@@ -212,7 +212,7 @@ module sdl3_properties
             import :: c_bool, c_char, c_float, sdl_properties_id
             implicit none
             integer(sdl_properties_id), intent(in), value :: props
-            character(c_char),          intent(in)        :: name
+            character(kind=c_char),     intent(in)        :: name
             real(c_float),              intent(in), value :: value
             logical(c_bool)                               :: sdl_set_float_property
         end function sdl_set_float_property
@@ -222,7 +222,7 @@ module sdl3_properties
             import :: c_bool, c_char, sdl_properties_id, sint64
             implicit none
             integer(sdl_properties_id), intent(in), value :: props
-            character(c_char),          intent(in)        :: name
+            character(kind=c_char),     intent(in)        :: name
             integer(sint64),            intent(in), value :: value
             logical(c_bool)                               :: sdl_set_number_property
         end function sdl_set_number_property
@@ -232,7 +232,7 @@ module sdl3_properties
             import :: c_bool, c_char, c_ptr, sdl_properties_id
             implicit none
             integer(sdl_properties_id), intent(in), value :: props
-            character(c_char),          intent(in)        :: name
+            character(kind=c_char),     intent(in)        :: name
             type(c_ptr),                intent(in), value :: value
             logical(c_bool)                               :: sdl_set_pointer_property
         end function sdl_set_pointer_property
@@ -242,7 +242,7 @@ module sdl3_properties
             import :: c_bool, c_char, c_ptr, sdl_cleanup_property_callback, sdl_properties_id
             implicit none
             integer(sdl_properties_id), intent(in), value     :: props
-            character(c_char),          intent(in)            :: name
+            character(kind=c_char),     intent(in)            :: name
             type(c_ptr),                intent(in), value     :: value
             procedure(sdl_cleanup_property_callback), bind(c) :: cleanup
             type(c_ptr),                intent(in), value     :: userdata
@@ -254,8 +254,8 @@ module sdl3_properties
             import :: c_bool, c_char, sdl_properties_id
             implicit none
             integer(sdl_properties_id), intent(in), value :: props
-            character(c_char),          intent(in)        :: name
-            character(c_char),          intent(in)        :: value
+            character(kind=c_char),     intent(in)        :: name
+            character(kind=c_char),     intent(in)        :: value
             logical(c_bool)                               :: sdl_set_string_property
         end function sdl_set_string_property
 

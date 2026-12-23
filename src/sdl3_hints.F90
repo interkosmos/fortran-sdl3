@@ -314,44 +314,44 @@ module sdl3_hints
         function sdl_add_hint_callback(name, callback, userdata) bind(c, name='SDL_AddHintCallback')
             import :: c_bool, c_char, c_ptr, sdl_hint_callback
             implicit none
-            character(c_char), intent(in)         :: name
-            procedure(sdl_hint_callback), bind(c) :: callback
-            type(c_ptr),       intent(in), value  :: userdata
-            logical(c_bool)                       :: sdl_add_hint_callback
+            character(kind=c_char), intent(in)        :: name
+            procedure(sdl_hint_callback), bind(c)     :: callback
+            type(c_ptr),            intent(in), value :: userdata
+            logical(c_bool)                           :: sdl_add_hint_callback
         end function sdl_add_hint_callback
 
         ! const char *SDL_GetHint(const char *name)
         function sdl_get_hint_(name) bind(c, name='SDL_GetHint')
             import :: c_char, c_ptr
             implicit none
-            character(c_char), intent(in) :: name
-            type(c_ptr)                   :: sdl_get_hint_
+            character(kind=c_char), intent(in) :: name
+            type(c_ptr)                        :: sdl_get_hint_
         end function sdl_get_hint_
 
         ! bool SDL_GetHintBoolean(const char *name, bool default_value)
         function sdl_get_hint_boolean(name, default_value) bind(c, name='SDL_GetHintBoolean')
             import :: c_bool, c_char
             implicit none
-            character(c_char), intent(in)        :: name
-            logical(c_bool),   intent(in), value :: default_value
-            logical(c_bool)                      :: sdl_get_hint_boolean
+            character(kind=c_char), intent(in)        :: name
+            logical(c_bool),        intent(in), value :: default_value
+            logical(c_bool)                           :: sdl_get_hint_boolean
         end function sdl_get_hint_boolean
 
         ! void SDL_RemoveHintCallback(const char *name, SDL_HintCallback callback, void *userdata)
         subroutine sdl_remove_hint_callback(name, callback, userdata) bind(c, name='SDL_RemoveHintCallback')
             import :: c_char, c_ptr, sdl_hint_callback
             implicit none
-            character(c_char), intent(in)         :: name
-            procedure(sdl_hint_callback), bind(c) :: callback
-            type(c_ptr),       intent(in), value  :: userdata
+            character(kind=c_char), intent(in)        :: name
+            procedure(sdl_hint_callback), bind(c)     :: callback
+            type(c_ptr),            intent(in), value :: userdata
         end subroutine sdl_remove_hint_callback
 
         ! bool SDL_ResetHint(const char *name)
         function sdl_reset_hint(name) bind(c, name='SDL_ResetHint')
             import :: c_bool, c_char
             implicit none
-            character(c_char), intent(in) :: name
-            logical(c_bool)               :: sdl_reset_hint
+            character(kind=c_char), intent(in) :: name
+            logical(c_bool)                    :: sdl_reset_hint
         end function sdl_reset_hint
 
         ! void SDL_ResetHints(void)
@@ -362,19 +362,19 @@ module sdl3_hints
         function sdl_set_hint_(name, value) bind(c, name='SDL_SetHint')
             import :: c_bool, c_char
             implicit none
-            character(c_char), intent(in) :: name
-            character(c_char), intent(in) :: value
-            logical(c_bool)               :: sdl_set_hint_
+            character(kind=c_char), intent(in) :: name
+            character(kind=c_char), intent(in) :: value
+            logical(c_bool)                    :: sdl_set_hint_
         end function sdl_set_hint_
 
         ! bool SDL_SetHintWithPriority(const char *name, const char *value, SDL_HintPriority priority)
         function sdl_set_hint_with_priority_(name, value, priority) bind(c, name='SDL_SetHintWithPriority')
             import :: c_bool, c_char, c_int
             implicit none
-            character(c_char), intent(in)        :: name
-            character(c_char), intent(in)        :: value
-            integer(c_int),    intent(in), value :: priority
-            logical(c_bool)                      :: sdl_set_hint_with_priority_
+            character(kind=c_char), intent(in)        :: name
+            character(kind=c_char), intent(in)        :: value
+            integer(c_int),         intent(in), value :: priority
+            logical(c_bool)                           :: sdl_set_hint_with_priority_
         end function sdl_set_hint_with_priority_
     end interface
 

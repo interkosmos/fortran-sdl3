@@ -50,12 +50,12 @@ module sdl3_rect
         function sdl_get_rect_and_line_intersection(rect, x1, y1, x2, y2) bind(c, name='SDL_GetRectAndLineIntersection')
             import :: c_bool, c_int, sdl_rect
             implicit none
-            type(sdl_rect), intent(in)  :: rect
-            integer(c_int), intent(out) :: x1
-            integer(c_int), intent(out) :: y1
-            integer(c_int), intent(out) :: x2
-            integer(c_int), intent(out) :: y2
-            logical(c_bool)             :: sdl_get_rect_and_line_intersection
+            type(sdl_rect),  intent(in)  :: rect
+            integer(c_int),  intent(out) :: x1
+            integer(c_int),  intent(out) :: y1
+            integer(c_int),  intent(out) :: x2
+            integer(c_int),  intent(out) :: y2
+            logical(c_bool)              :: sdl_get_rect_and_line_intersection
         end function sdl_get_rect_and_line_intersection
 
         ! bool SDL_GetRectAndLineIntersectionFloat(const SDL_FRect *rect, float *X1, float *Y1, float *X2, float *Y2)
@@ -96,10 +96,10 @@ module sdl3_rect
         function sdl_get_rect_intersection(a, b, result) bind(c, name='SDL_GetRectIntersection')
             import :: c_bool, sdl_rect
             implicit none
-            type(sdl_rect), intent(in)  :: a
-            type(sdl_rect), intent(in)  :: b
-            type(sdl_rect), intent(out) :: result
-            logical(c_bool)             :: sdl_get_rect_intersection
+            type(sdl_rect),  intent(in)  :: a
+            type(sdl_rect),  intent(in)  :: b
+            type(sdl_rect),  intent(out) :: result
+            logical(c_bool)              :: sdl_get_rect_intersection
         end function sdl_get_rect_intersection
 
         ! bool SDL_GetRectIntersectionFloat(const SDL_FRect *A, const SDL_FRect *B, SDL_FRect *result)
@@ -116,10 +116,10 @@ module sdl3_rect
         function sdl_get_rect_union(a, b, result) bind(c, name='SDL_GetRectUnion')
             import :: c_bool, sdl_rect
             implicit none
-            type(sdl_rect), intent(in)  :: a
-            type(sdl_rect), intent(in)  :: b
-            type(sdl_rect), intent(out) :: result
-            logical(c_bool)             :: sdl_get_rect_union
+            type(sdl_rect),  intent(in)  :: a
+            type(sdl_rect),  intent(in)  :: b
+            type(sdl_rect),  intent(out) :: result
+            logical(c_bool)              :: sdl_get_rect_union
         end function sdl_get_rect_union
 
         ! bool SDL_GetRectUnionFloat(const SDL_FRect *A, const SDL_FRect *B, SDL_FRect *result)
@@ -136,9 +136,9 @@ module sdl3_rect
         function sdl_has_rect_intersection(a, b) bind(c, name='SDL_HasRectIntersection')
             import :: c_bool, sdl_rect
             implicit none
-            type(sdl_rect), intent(in) :: a
-            type(sdl_rect), intent(in) :: b
-            logical(c_bool)            :: sdl_has_rect_intersection
+            type(sdl_rect),  intent(in) :: a
+            type(sdl_rect),  intent(in) :: b
+            logical(c_bool)             :: sdl_has_rect_intersection
         end function sdl_has_rect_intersection
 
         ! bool SDL_HasRectIntersectionFloat(const SDL_FRect *A, const SDL_FRect *B)

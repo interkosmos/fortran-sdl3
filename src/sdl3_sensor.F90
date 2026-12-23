@@ -49,10 +49,10 @@ module sdl3_sensor
         function sdl_get_sensor_data(sensor, data, num_values) bind(c, name='SDL_GetSensorData')
             import :: c_bool, c_float, c_int, c_ptr
             implicit none
-            type(c_ptr),    intent(in), value :: sensor
-            real(c_float),  intent(inout)     :: data
-            integer(c_int), intent(in), value :: num_values
-            logical(c_bool)                   :: sdl_get_sensor_data
+            type(c_ptr),     intent(in), value :: sensor
+            real(c_float),   intent(inout)     :: data
+            integer(c_int),  intent(in), value :: num_values
+            logical(c_bool)                    :: sdl_get_sensor_data
         end function sdl_get_sensor_data
 
         ! SDL_Sensor *SDL_GetSensorFromID(SDL_SensorID instance_id)
@@ -67,8 +67,8 @@ module sdl3_sensor
         function sdl_get_sensor_id(sensor) bind(c, name='SDL_GetSensorID')
             import :: c_ptr, sdl_sensor_id
             implicit none
-            type(c_ptr), intent(in), value :: sensor
-            integer(sdl_sensor_id)         :: sdl_get_sensor_id
+            type(c_ptr),            intent(in), value :: sensor
+            integer(sdl_sensor_id)                    :: sdl_get_sensor_id
         end function sdl_get_sensor_id
 
         ! const char *SDL_GetSensorName(SDL_Sensor *sensor)
@@ -91,8 +91,8 @@ module sdl3_sensor
         function sdl_get_sensor_non_portable_type(sensor) bind(c, name='SDL_GetSensorNonPortableType')
             import :: c_int, c_ptr
             implicit none
-            type(c_ptr), intent(in), value :: sensor
-            integer(c_int)                 :: sdl_get_sensor_non_portable_type
+            type(c_ptr),    intent(in), value :: sensor
+            integer(c_int)                    :: sdl_get_sensor_non_portable_type
         end function sdl_get_sensor_non_portable_type
 
         ! int SDL_GetSensorNonPortableTypeForID(SDL_SensorID instance_id)
@@ -107,16 +107,16 @@ module sdl3_sensor
         function sdl_get_sensor_properties(sensor) bind(c, name='SDL_GetSensorProperties')
             import :: c_ptr, sdl_properties_id
             implicit none
-            type(c_ptr), intent(in), value :: sensor
-            integer(sdl_properties_id)     :: sdl_get_sensor_properties
+            type(c_ptr),                intent(in), value :: sensor
+            integer(sdl_properties_id)                    :: sdl_get_sensor_properties
         end function sdl_get_sensor_properties
 
         ! SDL_SensorType SDL_GetSensorType(SDL_Sensor *sensor)
         function sdl_get_sensor_type(sensor) bind(c, name='SDL_GetSensorType')
             import :: c_int, c_ptr
             implicit none
-            type(c_ptr), intent(in), value :: sensor
-            integer(c_int)                 :: sdl_get_sensor_type
+            type(c_ptr),    intent(in), value :: sensor
+            integer(c_int)                    :: sdl_get_sensor_type
         end function sdl_get_sensor_type
 
         ! SDL_SensorType SDL_GetSensorTypeForID(SDL_SensorID instance_id)

@@ -43,13 +43,13 @@ module sdl3_blendmode
         function sdl_compose_custom_blend_mode(src_color_factor, dst_color_factor, color_operation, src_alpha_factor, dst_alpha_factor, alpha_operation) bind(c, name='SDL_ComposeCustomBlendMode')
             import :: c_int, sdl_blend_mode
             implicit none
-            integer(c_int), intent(in), value :: src_color_factor
-            integer(c_int), intent(in), value :: dst_color_factor
-            integer(c_int), intent(in), value :: color_operation
-            integer(c_int), intent(in), value :: src_alpha_factor
-            integer(c_int), intent(in), value :: dst_alpha_factor
-            integer(c_int), intent(in), value :: alpha_operation
-            integer(sdl_blend_mode)           :: sdl_compose_custom_blend_mode
+            integer(c_int),          intent(in), value :: src_color_factor
+            integer(c_int),          intent(in), value :: dst_color_factor
+            integer(c_int),          intent(in), value :: color_operation
+            integer(c_int),          intent(in), value :: src_alpha_factor
+            integer(c_int),          intent(in), value :: dst_alpha_factor
+            integer(c_int),          intent(in), value :: alpha_operation
+            integer(sdl_blend_mode)                    :: sdl_compose_custom_blend_mode
         end function sdl_compose_custom_blend_mode
     end interface
 end module sdl3_blendmode

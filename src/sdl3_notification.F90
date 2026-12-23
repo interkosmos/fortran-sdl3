@@ -69,8 +69,8 @@ module sdl3_notification
 !       function sdl_show_notification_(title, message, image, actions, num_actions) bind(c, name='SDL_ShowNotification')
 !           import :: c_char, c_int, c_ptr, sdl_notification_action, sdl_notification_id
 !           implicit none
-!           character(c_char),             intent(in)           :: title
-!           character(c_char),             intent(in)           :: message
+!           character(kind=c_char),        intent(in)           :: title
+!           character(kind=c_char),        intent(in)           :: message
 !           type(c_ptr),                   intent(in), value    :: image
 !           type(sdl_notification_action), intent(in), optional :: actions(*)
 !           integer(c_int),                intent(in), value    :: num_actions

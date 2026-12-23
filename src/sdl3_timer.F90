@@ -49,20 +49,20 @@ module sdl3_timer
         function sdl_add_timer(interval, callback, user_data) bind(c, name='SDL_AddTimer')
             import :: c_ptr, sdl_timer_callback, sdl_timer_id, uint32
             implicit none
-            integer(uint32), intent(in), value     :: interval
-            procedure(sdl_timer_callback), bind(c) :: callback
-            type(c_ptr),     intent(in), value     :: user_data
-            integer(sdl_timer_id)                  :: sdl_add_timer
+            integer(uint32),               intent(in), value :: interval
+            procedure(sdl_timer_callback), bind(c)           :: callback
+            type(c_ptr),                   intent(in), value :: user_data
+            integer(sdl_timer_id)                            :: sdl_add_timer
         end function sdl_add_timer
 
         ! SDL_TimerID SDL_AddTimerNS(Uint64 interval, SDL_NSTimerCallback callback, void *userdata)
         function sdl_add_timer_ns(interval, callback, user_data) bind(c, name='SDL_AddTimerNS')
             import :: c_ptr, sdl_ns_timer_callback, sdl_timer_id, uint64
             implicit none
-            integer(uint64), intent(in), value        :: interval
-            procedure(sdl_ns_timer_callback), bind(c) :: callback
-            type(c_ptr),     intent(in), value        :: user_data
-            integer(sdl_timer_id)                     :: sdl_add_timer_ns
+            integer(uint64),                  intent(in), value :: interval
+            procedure(sdl_ns_timer_callback), bind(c)           :: callback
+            type(c_ptr),                      intent(in), value :: user_data
+            integer(sdl_timer_id)                               :: sdl_add_timer_ns
         end function sdl_add_timer_ns
 
         ! void SDL_Delay(Uint32 ms)
@@ -90,28 +90,28 @@ module sdl3_timer
         function sdl_get_performance_counter() bind(c, name='SDL_GetPerformanceCounter')
             import :: uint64
             implicit none
-            integer(uint64) :: sdl_get_performance_counter
+            integer(uint64)   :: sdl_get_performance_counter
         end function sdl_get_performance_counter
 
         ! Uint64 SDL_GetPerformanceFrequency(void)
         function sdl_get_performance_frequency() bind(c, name='SDL_GetPerformanceFrequency')
             import :: uint64
             implicit none
-            integer(uint64) :: sdl_get_performance_frequency
+            integer(uint64)   :: sdl_get_performance_frequency
         end function sdl_get_performance_frequency
 
         ! Uint64 SDL_GetTicks(void)
         function sdl_get_ticks() bind(c, name='SDL_GetTicks')
             import :: uint64
             implicit none
-            integer(uint64) :: sdl_get_ticks
+            integer(uint64)   :: sdl_get_ticks
         end function sdl_get_ticks
 
         ! Uint64 SDL_GetTicksNS(void)
         function sdl_get_ticks_ns() bind(c, name='SDL_GetTicksNS')
             import :: uint64
             implicit none
-            integer(uint64) :: sdl_get_ticks_ns
+            integer(uint64)   :: sdl_get_ticks_ns
         end function sdl_get_ticks_ns
 
         ! bool SDL_RemoveTimer(SDL_TimerID id)

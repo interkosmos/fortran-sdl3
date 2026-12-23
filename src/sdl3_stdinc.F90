@@ -111,8 +111,8 @@ contains
             function c_strlen(str) bind(c, name='strlen')
                 import :: c_ptr, c_size_t
                 implicit none
-                type(c_ptr), intent(in), value :: str
-                integer(c_size_t)              :: c_strlen
+                type(c_ptr),       intent(in), value :: str
+                integer(c_size_t)                    :: c_strlen
             end function c_strlen
         end interface
 

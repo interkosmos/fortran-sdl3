@@ -17,21 +17,21 @@ module sdl3_error
         function sdl_clear_error() bind(c, name='SDL_ClearError')
             import :: c_bool
             implicit none
-            logical(c_bool) :: sdl_clear_error
+            logical(c_bool)   :: sdl_clear_error
         end function sdl_clear_error
 
         ! const char *SDL_GetError(void)
         function sdl_get_error_() bind(c, name='SDL_GetError')
             import :: c_ptr
             implicit none
-            type(c_ptr) :: sdl_get_error_
+            type(c_ptr)   :: sdl_get_error_
         end function sdl_get_error_
 
         ! bool SDL_OutOfMemory(void)
         function sdl_out_of_memory() bind(c, name='SDL_OutOfMemory')
             import :: c_bool
             implicit none
-            logical(c_bool) :: sdl_out_of_memory
+            logical(c_bool)   :: sdl_out_of_memory
         end function sdl_out_of_memory
 
         ! bool SDL_SetError(const char *fmt, ...)

@@ -83,8 +83,8 @@ module sdl3_camera
         function sdl_get_camera_id(camera) bind(c, name='SDL_GetCameraID')
             import :: c_ptr, sdl_camera_id
             implicit none
-            type(c_ptr), intent(in), value :: camera
-            integer(sdl_camera_id)         :: sdl_get_camera_id
+            type(c_ptr),            intent(in), value :: camera
+            integer(sdl_camera_id)                    :: sdl_get_camera_id
         end function sdl_get_camera_id
 
         ! const char *SDL_GetCameraName(SDL_CameraID instance_id)
@@ -99,8 +99,8 @@ module sdl3_camera
         function sdl_get_camera_permission_state(camera) bind(c, name='SDL_GetCameraPermissionState')
             import :: c_int, c_ptr
             implicit none
-            type(c_ptr), intent(in), value :: camera
-            integer(c_int)                 :: sdl_get_camera_permission_state
+            type(c_ptr),    intent(in), value :: camera
+            integer(c_int)                    :: sdl_get_camera_permission_state
         end function sdl_get_camera_permission_state
 
         ! SDL_CameraPosition SDL_GetCameraPosition(SDL_CameraID instance_id)
@@ -115,8 +115,8 @@ module sdl3_camera
         function sdl_get_camera_properties(camera) bind(c, name='SDL_GetCameraProperties')
             import :: c_ptr, sdl_properties_id
             implicit none
-            type(c_ptr), intent(in), value :: camera
-            integer(sdl_properties_id)     :: sdl_get_camera_properties
+            type(c_ptr),                intent(in), value :: camera
+            integer(sdl_properties_id)                    :: sdl_get_camera_properties
         end function sdl_get_camera_properties
 
         ! SDL_CameraSpec **SDL_GetCameraSupportedFormats(SDL_CameraID instance_id, int *count)
@@ -140,14 +140,14 @@ module sdl3_camera
         function sdl_get_current_camera_driver_() bind(c, name='SDL_GetCurrentCameraDriver')
             import :: c_ptr
             implicit none
-            type(c_ptr) :: sdl_get_current_camera_driver_
+            type(c_ptr)   :: sdl_get_current_camera_driver_
         end function sdl_get_current_camera_driver_
 
         ! int SDL_GetNumCameraDrivers(void)
         function sdl_get_num_camera_drivers() bind(c, name='SDL_GetNumCameraDrivers')
             import :: c_int
             implicit none
-            integer(c_int) :: sdl_get_num_camera_drivers
+            integer(c_int)   :: sdl_get_num_camera_drivers
         end function sdl_get_num_camera_drivers
 
         ! SDL_Camera *SDL_OpenCamera(SDL_CameraID instance_id, const SDL_CameraSpec *spec)

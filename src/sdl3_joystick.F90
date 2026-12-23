@@ -178,9 +178,9 @@ module sdl3_joystick
         function sdl_get_joystick_axis(joystick, axis) bind(c, name='SDL_GetJoystickAxis')
             import :: c_int, c_ptr, sint16
             implicit none
-            type(c_ptr),    intent(in), value :: joystick
-            integer(c_int), intent(in), value :: axis
-            integer(sint16)                   :: sdl_get_joystick_axis
+            type(c_ptr),     intent(in), value :: joystick
+            integer(c_int),  intent(in), value :: axis
+            integer(sint16)                    :: sdl_get_joystick_axis
         end function sdl_get_joystick_axis
 
         ! bool SDL_GetJoystickAxisInitialState(SDL_Joystick *joystick, int axis, Sint16 *state)
@@ -197,36 +197,36 @@ module sdl3_joystick
         function sdl_get_joystick_ball(joystick, ball, dx, dy) bind(c, name='SDL_GetJoystickBall')
             import :: c_bool, c_int, c_ptr
             implicit none
-            type(c_ptr),    intent(in), value :: joystick
-            integer(c_int), intent(in), value :: ball
-            integer(c_int), intent(out)       :: dx
-            integer(c_int), intent(out)       :: dy
-            logical(c_bool)                   :: sdl_get_joystick_ball
+            type(c_ptr),     intent(in), value :: joystick
+            integer(c_int),  intent(in), value :: ball
+            integer(c_int),  intent(out)       :: dx
+            integer(c_int),  intent(out)       :: dy
+            logical(c_bool)                    :: sdl_get_joystick_ball
         end function sdl_get_joystick_ball
 
         ! bool SDL_GetJoystickButton(SDL_Joystick *joystick, int button)
         function sdl_get_joystick_button(joystick, button) bind(c, name='SDL_GetJoystickButton')
             import :: c_bool, c_int, c_ptr
             implicit none
-            type(c_ptr),    intent(in), value :: joystick
-            integer(c_int), intent(in), value :: button
-            logical(c_bool)                   :: sdl_get_joystick_button
+            type(c_ptr),     intent(in), value :: joystick
+            integer(c_int),  intent(in), value :: button
+            logical(c_bool)                    :: sdl_get_joystick_button
         end function sdl_get_joystick_button
 
         ! SDL_JoystickConnectionState SDL_GetJoystickConnectionState(SDL_Joystick *joystick)
         function sdl_get_joystick_connection_state(joystick) bind(c, name='SDL_GetJoystickConnectionState')
             import :: c_int, c_ptr
             implicit none
-            type(c_ptr), intent(in), value :: joystick
-            integer(c_int)                 :: sdl_get_joystick_connection_state
+            type(c_ptr),    intent(in), value :: joystick
+            integer(c_int)                    :: sdl_get_joystick_connection_state
         end function sdl_get_joystick_connection_state
 
         ! Uint16 SDL_GetJoystickFirmwareVersion(SDL_Joystick *joystick)
         function sdl_get_joystick_firmware_version(joystick) bind(c, name='SDL_GetJoystickFirmwareVersion')
             import :: c_ptr, uint16
             implicit none
-            type(c_ptr), intent(in), value :: joystick
-            integer(uint16)                :: sdl_get_joystick_firmware_version
+            type(c_ptr),     intent(in), value :: joystick
+            integer(uint16)                    :: sdl_get_joystick_firmware_version
         end function sdl_get_joystick_firmware_version
 
         ! SDL_Joystick *SDL_GetJoystickFromID(SDL_JoystickID instance_id)
@@ -249,8 +249,8 @@ module sdl3_joystick
         function sdl_get_joystick_guid(joystick) bind(c, name='SDL_GetJoystickGUID')
             import :: c_ptr, sdl_guid
             implicit none
-            type(c_ptr), intent(in), value :: joystick
-            type(sdl_guid)                 :: sdl_get_joystick_guid
+            type(c_ptr),    intent(in), value :: joystick
+            type(sdl_guid)                    :: sdl_get_joystick_guid
         end function sdl_get_joystick_guid
 
         ! SDL_GUID SDL_GetJoystickGUIDForID(SDL_JoystickID instance_id)
@@ -285,8 +285,8 @@ module sdl3_joystick
         function sdl_get_joystick_id(joystick) bind(c, name='SDL_GetJoystickID')
             import :: c_ptr, sdl_joystick_id
             implicit none
-            type(c_ptr), intent(in), value :: joystick
-            integer(sdl_joystick_id)       :: sdl_get_joystick_id
+            type(c_ptr),              intent(in), value :: joystick
+            integer(sdl_joystick_id)                    :: sdl_get_joystick_id
         end function sdl_get_joystick_id
 
         ! const char *SDL_GetJoystickName(SDL_Joystick *joystick)
@@ -325,8 +325,8 @@ module sdl3_joystick
         function sdl_get_joystick_player_index(joystick) bind(c, name='SDL_GetJoystickPlayerIndex')
             import :: c_int, c_ptr
             implicit none
-            type(c_ptr), intent(in), value :: joystick
-            integer(c_int)                 :: sdl_get_joystick_player_index
+            type(c_ptr),    intent(in), value :: joystick
+            integer(c_int)                    :: sdl_get_joystick_player_index
         end function sdl_get_joystick_player_index
 
         ! int SDL_GetJoystickPlayerIndexForID(SDL_JoystickID instance_id)
@@ -350,8 +350,8 @@ module sdl3_joystick
         function sdl_get_joystick_product(joystick) bind(c, name='SDL_GetJoystickProduct')
             import :: c_ptr, uint16
             implicit none
-            type(c_ptr), intent(in), value :: joystick
-            integer(uint16)                :: sdl_get_joystick_product
+            type(c_ptr),     intent(in), value :: joystick
+            integer(uint16)                    :: sdl_get_joystick_product
         end function sdl_get_joystick_product
 
         ! Uint16 SDL_GetJoystickProductForID(SDL_JoystickID instance_id)
@@ -366,8 +366,8 @@ module sdl3_joystick
         function sdl_get_joystick_product_version(joystick) bind(c, name='SDL_GetJoystickProductVersion')
             import :: c_ptr, uint16
             implicit none
-            type(c_ptr), intent(in), value :: joystick
-            integer(uint16)                :: sdl_get_joystick_product_version
+            type(c_ptr),     intent(in), value :: joystick
+            integer(uint16)                    :: sdl_get_joystick_product_version
         end function sdl_get_joystick_product_version
 
         ! Uint16 SDL_GetJoystickProductVersionForID(SDL_JoystickID instance_id)
@@ -382,8 +382,8 @@ module sdl3_joystick
         function sdl_get_joystick_properties(joystick) bind(c, name='SDL_GetJoystickProperties')
             import :: c_ptr, sdl_properties_id
             implicit none
-            type(c_ptr), intent(in), value :: joystick
-            integer(sdl_properties_id)     :: sdl_get_joystick_properties
+            type(c_ptr),                intent(in), value :: joystick
+            integer(sdl_properties_id)                    :: sdl_get_joystick_properties
         end function sdl_get_joystick_properties
 
         ! const char *SDL_GetJoystickSerial(SDL_Joystick *joystick)
@@ -398,8 +398,8 @@ module sdl3_joystick
         function sdl_get_joystick_type(joystick) bind(c, name='SDL_GetJoystickType')
             import :: c_int, c_ptr
             implicit none
-            type(c_ptr), intent(in), value :: joystick
-            integer(c_int)                 :: sdl_get_joystick_type
+            type(c_ptr),    intent(in), value :: joystick
+            integer(c_int)                    :: sdl_get_joystick_type
         end function sdl_get_joystick_type
 
         ! SDL_JoystickType SDL_GetJoystickTypeForID(SDL_JoystickID instance_id)
@@ -414,8 +414,8 @@ module sdl3_joystick
         function sdl_get_joystick_vendor(joystick) bind(c, name='SDL_GetJoystickVendor')
             import :: c_ptr, uint16
             implicit none
-            type(c_ptr), intent(in), value :: joystick
-            integer(uint16)                :: sdl_get_joystick_vendor
+            type(c_ptr),     intent(in), value :: joystick
+            integer(uint16)                    :: sdl_get_joystick_vendor
         end function sdl_get_joystick_vendor
 
         ! Uint16 SDL_GetJoystickVendorForID(SDL_JoystickID instance_id)
@@ -438,39 +438,39 @@ module sdl3_joystick
         function sdl_get_num_joystick_axes(joystick) bind(c, name='SDL_GetNumJoystickAxes')
             import :: c_int, c_ptr
             implicit none
-            type(c_ptr), intent(in), value :: joystick
-            integer(c_int)                 :: sdl_get_num_joystick_axes
+            type(c_ptr),    intent(in), value :: joystick
+            integer(c_int)                    :: sdl_get_num_joystick_axes
         end function sdl_get_num_joystick_axes
 
         ! int SDL_GetNumJoystickBalls(SDL_Joystick *joystick)
         function sdl_get_num_joystick_balls(joystick) bind(c, name='SDL_GetNumJoystickBalls')
             import :: c_int, c_ptr
             implicit none
-            type(c_ptr), intent(in), value :: joystick
-            integer(c_int)                 :: sdl_get_num_joystick_balls
+            type(c_ptr),    intent(in), value :: joystick
+            integer(c_int)                    :: sdl_get_num_joystick_balls
         end function sdl_get_num_joystick_balls
 
         ! int SDL_GetNumJoystickButtons(SDL_Joystick *joystick)
         function sdl_get_num_joystick_buttons(joystick) bind(c, name='SDL_GetNumJoystickButtons')
             import :: c_int, c_ptr
             implicit none
-            type(c_ptr), intent(in), value :: joystick
-            integer(c_int)                 :: sdl_get_num_joystick_buttons
+            type(c_ptr),    intent(in), value :: joystick
+            integer(c_int)                    :: sdl_get_num_joystick_buttons
         end function sdl_get_num_joystick_buttons
 
         ! int SDL_GetNumJoystickHats(SDL_Joystick *joystick)
         function sdl_get_num_joystick_hats(joystick) bind(c, name='SDL_GetNumJoystickHats')
             import :: c_int, c_ptr
             implicit none
-            type(c_ptr), intent(in), value :: joystick
-            integer(c_int)                 :: sdl_get_num_joystick_hats
+            type(c_ptr),    intent(in), value :: joystick
+            integer(c_int)                    :: sdl_get_num_joystick_hats
         end function sdl_get_num_joystick_hats
 
         ! bool SDL_HasJoystick(void)
         function sdl_has_joystick() bind(c, name='SDL_HasJoystick')
             import :: c_bool
             implicit none
-            logical(c_bool) :: sdl_has_joystick
+            logical(c_bool)   :: sdl_has_joystick
         end function sdl_has_joystick
 
         ! bool SDL_IsJoystickVirtual(SDL_JoystickID instance_id)
@@ -485,15 +485,15 @@ module sdl3_joystick
         function sdl_joystick_connected(joystick) bind(c, name='SDL_JoystickConnected')
             import :: c_bool, c_ptr
             implicit none
-            type(c_ptr), intent(in), value :: joystick
-            logical(c_bool)                :: sdl_joystick_connected
+            type(c_ptr),     intent(in), value :: joystick
+            logical(c_bool)                    :: sdl_joystick_connected
         end function sdl_joystick_connected
 
         ! bool SDL_JoystickEventsEnabled(void)
         function sdl_joystick_events_enabled() bind(c, name='SDL_JoystickEventsEnabled')
             import :: c_bool
             implicit none
-            logical(c_bool) :: sdl_joystick_events_enabled
+            logical(c_bool)   :: sdl_joystick_events_enabled
         end function sdl_joystick_events_enabled
 
         ! void SDL_LockJoysticks(void)
@@ -534,10 +534,10 @@ module sdl3_joystick
         function sdl_send_joystick_effect(joystick, data, size) bind(c, name='SDL_SendJoystickEffect')
             import :: c_bool, c_int, c_ptr
             implicit none
-            type(c_ptr),    intent(in), value :: joystick
-            type(c_ptr),    intent(in), value :: data
-            integer(c_int), intent(in), value :: size
-            logical(c_bool)                   :: sdl_send_joystick_effect
+            type(c_ptr),     intent(in), value :: joystick
+            type(c_ptr),     intent(in), value :: data
+            integer(c_int),  intent(in), value :: size
+            logical(c_bool)                    :: sdl_send_joystick_effect
         end function sdl_send_joystick_effect
 
         ! bool SDL_SendJoystickVirtualSensorData(SDL_Joystick *joystick, SDL_SensorType type, Uint64 sensor_timestamp, const float *data, int num_values)
@@ -563,20 +563,20 @@ module sdl3_joystick
         function sdl_set_joystick_led(joystick, red, green, blue) bind(c, name='SDL_SetJoystickLED')
             import :: c_bool, c_ptr, uint8
             implicit none
-            type(c_ptr),    intent(in), value :: joystick
-            integer(uint8), intent(in), value :: red
-            integer(uint8), intent(in), value :: green
-            integer(uint8), intent(in), value :: blue
-            logical(c_bool)                   :: sdl_set_joystick_led
+            type(c_ptr),     intent(in), value :: joystick
+            integer(uint8),  intent(in), value :: red
+            integer(uint8),  intent(in), value :: green
+            integer(uint8),  intent(in), value :: blue
+            logical(c_bool)                    :: sdl_set_joystick_led
         end function sdl_set_joystick_led
 
         ! bool SDL_SetJoystickPlayerIndex(SDL_Joystick *joystick, int player_index)
         function sdl_set_joystick_player_index(joystick, player_index) bind(c, name='SDL_SetJoystickPlayerIndex')
             import :: c_bool, c_int, c_ptr
             implicit none
-            type(c_ptr),    intent(in), value :: joystick
-            integer(c_int), intent(in), value :: player_index
-            logical(c_bool)                   :: sdl_set_joystick_player_index
+            type(c_ptr),     intent(in), value :: joystick
+            integer(c_int),  intent(in), value :: player_index
+            logical(c_bool)                    :: sdl_set_joystick_player_index
         end function sdl_set_joystick_player_index
 
         ! bool SDL_SetJoystickVirtualAxis(SDL_Joystick *joystick, int axis, Sint16 value)
@@ -614,10 +614,10 @@ module sdl3_joystick
         function sdl_set_joystick_virtual_hat(joystick, hat, value) bind(c, name='SDL_SetJoystickVirtualHat')
             import :: c_bool, c_int, c_ptr, uint8
             implicit none
-            type(c_ptr),    intent(in), value :: joystick
-            integer(c_int), intent(in), value :: hat
-            integer(uint8), intent(in), value :: value
-            logical(c_bool)                   :: sdl_set_joystick_virtual_hat
+            type(c_ptr),     intent(in), value :: joystick
+            integer(c_int),  intent(in), value :: hat
+            integer(uint8),  intent(in), value :: value
+            logical(c_bool)                    :: sdl_set_joystick_virtual_hat
         end function sdl_set_joystick_virtual_hat
 
         ! bool SDL_SetJoystickVirtualTouchpad(SDL_Joystick *joystick, int touchpad, int finger, bool down, float x, float y, float pressure)
@@ -638,7 +638,7 @@ module sdl3_joystick
         function sdl_try_lock_joysticks() bind(c, name='SDL_TryLockJoysticks')
             import :: c_bool
             implicit none
-            logical(c_bool) :: sdl_try_lock_joysticks
+            logical(c_bool)   :: sdl_try_lock_joysticks
         end function sdl_try_lock_joysticks
 
         ! void SDL_UnlockJoysticks(void)

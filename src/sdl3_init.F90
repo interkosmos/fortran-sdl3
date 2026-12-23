@@ -57,8 +57,8 @@ module sdl3_init
         function sdl_get_app_metadata_property_(name) bind(c, name='SDL_GetAppMetadataProperty')
             import :: c_char, c_ptr
             implicit none
-            character(c_char), intent(in) :: name
-            type(c_ptr)                   :: sdl_get_app_metadata_property_
+            character(kind=c_char), intent(in) :: name
+            type(c_ptr)                        :: sdl_get_app_metadata_property_
         end function sdl_get_app_metadata_property_
 
         ! bool SDL_Init(SDL_InitFlags flags)
@@ -81,7 +81,7 @@ module sdl3_init
         function sdl_is_main_thread() bind(c, name='SDL_IsMainThread')
             import :: c_bool
             implicit none
-            logical(c_bool) :: sdl_is_main_thread
+            logical(c_bool)   :: sdl_is_main_thread
         end function sdl_is_main_thread
 
         ! void SDL_Quit(void)
@@ -99,29 +99,29 @@ module sdl3_init
         function sdl_run_on_main_thread(callback, user_data, wait_complete) bind(c, name='SDL_RunOnMainThread')
             import :: c_bool, c_ptr, sdl_main_thread_callback
             implicit none
-            procedure(sdl_main_thread_callback), bind(c) :: callback
-            type(c_ptr),     intent(in), value           :: user_data
-            logical(c_bool), intent(in), value           :: wait_complete
-            logical(c_bool)                              :: sdl_run_on_main_thread
+            procedure(sdl_main_thread_callback), bind(c)           :: callback
+            type(c_ptr),                         intent(in), value :: user_data
+            logical(c_bool),                     intent(in), value :: wait_complete
+            logical(c_bool)                                        :: sdl_run_on_main_thread
         end function sdl_run_on_main_thread
 
         ! bool SDL_SetAppMetadata(const char *appname, const char *appversion, const char *appidentifier)
         function sdl_set_app_metadata_(app_name, app_version, app_identifier) bind(c, name='SDL_SetAppMetadata')
             import :: c_bool, c_char
             implicit none
-            character(c_char), intent(in) :: app_name
-            character(c_char), intent(in) :: app_version
-            character(c_char), intent(in) :: app_identifier
-            logical(c_bool)               :: sdl_set_app_metadata_
+            character(kind=c_char), intent(in) :: app_name
+            character(kind=c_char), intent(in) :: app_version
+            character(kind=c_char), intent(in) :: app_identifier
+            logical(c_bool)                    :: sdl_set_app_metadata_
         end function sdl_set_app_metadata_
 
         ! bool SDL_SetAppMetadataProperty(const char *name, const char *value)
         function sdl_set_app_metadata_property_(name, value) bind(c, name='SDL_SetAppMetadataProperty')
             import :: c_bool, c_char
             implicit none
-            character(c_char), intent(in) :: name
-            character(c_char), intent(in) :: value
-            logical(c_bool)               :: sdl_set_app_metadata_property_
+            character(kind=c_char), intent(in) :: name
+            character(kind=c_char), intent(in) :: value
+            logical(c_bool)                    :: sdl_set_app_metadata_property_
         end function sdl_set_app_metadata_property_
 
         ! SDL_InitFlags SDL_WasInit(SDL_InitFlags flags)

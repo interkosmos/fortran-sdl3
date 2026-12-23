@@ -154,8 +154,8 @@ module sdl3_audio
         function sdl_audio_stream_device_paused(stream) bind(c, name='SDL_AudioStreamDevicePaused')
             import :: c_bool, c_ptr
             implicit none
-            type(c_ptr), intent(in), value :: stream
-            logical(c_bool)                :: sdl_audio_stream_device_paused
+            type(c_ptr),     intent(in), value :: stream
+            logical(c_bool)                    :: sdl_audio_stream_device_paused
         end function sdl_audio_stream_device_paused
 
         ! bool SDL_BindAudioStream(SDL_AudioDeviceID devid, SDL_AudioStream *stream)
@@ -164,7 +164,7 @@ module sdl3_audio
             implicit none
             integer(sdl_audio_device_id), intent(in), value :: dev_id
             type(c_ptr),                  intent(in), value :: stream
-            logical(c_bool) :: sdl_bind_audio_stream
+            logical(c_bool)                                 :: sdl_bind_audio_stream
         end function sdl_bind_audio_stream
 
         ! bool SDL_BindAudioStreams(SDL_AudioDeviceID devid, SDL_AudioStream *const *streams, int num_streams)
@@ -180,8 +180,8 @@ module sdl3_audio
         function sdl_clear_audio_stream(stream) bind(c, name='SDL_ClearAudioStream')
             import :: c_bool, c_ptr
             implicit none
-            type(c_ptr), intent(in), value :: stream
-            logical(c_bool)                :: sdl_clear_audio_stream
+            type(c_ptr),     intent(in), value :: stream
+            logical(c_bool)                    :: sdl_clear_audio_stream
         end function sdl_clear_audio_stream
 
         ! void SDL_CloseAudioDevice(SDL_AudioDeviceID devid)
@@ -224,8 +224,8 @@ module sdl3_audio
         function sdl_flush_audio_stream(stream) bind(c, name='SDL_FlushAudioStream')
             import :: c_bool, c_ptr
             implicit none
-            type(c_ptr), intent(in), value :: stream
-            logical(c_bool)                :: sdl_flush_audio_stream
+            type(c_ptr),     intent(in), value :: stream
+            logical(c_bool)                    :: sdl_flush_audio_stream
         end function sdl_flush_audio_stream
 
         ! int *SDL_GetAudioDeviceChannelMap(SDL_AudioDeviceID devid, int *count)
@@ -299,8 +299,8 @@ module sdl3_audio
         function sdl_get_audio_stream_available(stream) bind(c, name='SDL_GetAudioStreamAvailable')
             import :: c_int, c_ptr
             implicit none
-            type(c_ptr), intent(in), value :: stream
-            integer(c_int)                 :: sdl_get_audio_stream_available
+            type(c_ptr),    intent(in), value :: stream
+            integer(c_int)                    :: sdl_get_audio_stream_available
         end function sdl_get_audio_stream_available
 
         ! int SDL_GetAudioStreamData(SDL_AudioStream *stream, void *buf, int len)
@@ -317,8 +317,8 @@ module sdl3_audio
         function sdl_get_audio_stream_device(stream) bind(c, name='SDL_GetAudioStreamDevice')
             import :: c_ptr, sdl_audio_device_id
             implicit none
-            type(c_ptr), intent(in), value :: stream
-            integer(sdl_audio_device_id)   :: sdl_get_audio_stream_device
+            type(c_ptr),                  intent(in), value :: stream
+            integer(sdl_audio_device_id)                    :: sdl_get_audio_stream_device
         end function sdl_get_audio_stream_device
 
         ! bool SDL_GetAudioStreamFormat(SDL_AudioStream *stream, SDL_AudioSpec *src_spec, SDL_AudioSpec *dst_spec)
@@ -335,16 +335,16 @@ module sdl3_audio
         function sdl_get_audio_stream_frequency_ratio(stream) bind(c, name='SDL_GetAudioStreamFrequencyRatio')
             import :: c_float, c_ptr
             implicit none
-            type(c_ptr), intent(in), value :: stream
-            real(c_float)                  :: sdl_get_audio_stream_frequency_ratio
+            type(c_ptr),   intent(in), value :: stream
+            real(c_float)                    :: sdl_get_audio_stream_frequency_ratio
         end function sdl_get_audio_stream_frequency_ratio
 
         ! float SDL_GetAudioStreamGain(SDL_AudioStream *stream)
         function sdl_get_audio_stream_gain(stream) bind(c, name='SDL_GetAudioStreamGain')
             import :: c_float, c_ptr
             implicit none
-            type(c_ptr), intent(in), value :: stream
-            real(c_float)                  :: sdl_get_audio_stream_gain
+            type(c_ptr),   intent(in), value :: stream
+            real(c_float)                    :: sdl_get_audio_stream_gain
         end function sdl_get_audio_stream_gain
 
         ! int *SDL_GetAudioStreamInputChannelMap(SDL_AudioStream *stream, int *count)
@@ -369,30 +369,30 @@ module sdl3_audio
         function sdl_get_audio_stream_properties(stream) bind(c, name='SDL_GetAudioStreamProperties')
             import :: c_ptr, sdl_properties_id
             implicit none
-            type(c_ptr), intent(in), value :: stream
-            integer(sdl_properties_id)     :: sdl_get_audio_stream_properties
+            type(c_ptr),                intent(in), value :: stream
+            integer(sdl_properties_id)                    :: sdl_get_audio_stream_properties
         end function sdl_get_audio_stream_properties
 
         ! int SDL_GetAudioStreamQueued(SDL_AudioStream *stream)
         function sdl_get_audio_stream_queued(stream) bind(c, name='SDL_GetAudioStreamQueued')
             import :: c_int, c_ptr
             implicit none
-            type(c_ptr), intent(in), value :: stream
-            integer(c_int)                 :: sdl_get_audio_stream_queued
+            type(c_ptr),    intent(in), value :: stream
+            integer(c_int)                    :: sdl_get_audio_stream_queued
         end function sdl_get_audio_stream_queued
 
         ! const char *SDL_GetCurrentAudioDriver(void)
         function sdl_get_current_audio_driver_() bind(c, name='SDL_GetCurrentAudioDriver')
             import :: c_ptr
             implicit none
-            type(c_ptr) :: sdl_get_current_audio_driver_
+            type(c_ptr)   :: sdl_get_current_audio_driver_
         end function sdl_get_current_audio_driver_
 
         ! int SDL_GetNumAudioDrivers(void)
         function sdl_get_num_audio_drivers() bind(c, name='SDL_GetNumAudioDrivers')
             import :: c_int
             implicit none
-            integer(c_int) :: sdl_get_num_audio_drivers
+            integer(c_int)   :: sdl_get_num_audio_drivers
         end function sdl_get_num_audio_drivers
 
         ! int SDL_GetSilenceValueForFormat(SDL_AudioFormat format)
@@ -423,11 +423,11 @@ module sdl3_audio
         function sdl_load_wav(path, spec, audio_buf, audio_len) bind(c, name='SDL_LoadWAV')
             import :: c_bool, c_char, c_ptr, sdl_audio_spec, uint32
             implicit none
-            character(c_char),    intent(in)  :: path
-            type(sdl_audio_spec), intent(out) :: spec
-            type(c_ptr),          intent(out) :: audio_buf
-            integer(uint32),      intent(out) :: audio_len
-            logical(c_bool)                   :: sdl_load_wav
+            character(kind=c_char), intent(in)  :: path
+            type(sdl_audio_spec),   intent(out) :: spec
+            type(c_ptr),            intent(out) :: audio_buf
+            integer(uint32),        intent(out) :: audio_len
+            logical(c_bool)                     :: sdl_load_wav
         end function sdl_load_wav
 
         ! bool SDL_LoadWAV_IO(SDL_IOStream *src, bool closeio, SDL_AudioSpec *spec, Uint8 **audio_buf, Uint32 *audio_len)
@@ -446,8 +446,8 @@ module sdl3_audio
         function sdl_lock_audio_stream(stream) bind(c, name='SDL_LockAudioStream')
             import :: c_bool, c_ptr
             implicit none
-            type(c_ptr), intent(in), value :: stream
-            logical(c_bool)                :: sdl_lock_audio_stream
+            type(c_ptr),     intent(in), value :: stream
+            logical(c_bool)                    :: sdl_lock_audio_stream
         end function sdl_lock_audio_stream
 
         ! bool SDL_MixAudio(Uint8 *dst, const Uint8 *src, SDL_AudioFormat format, Uint32 len, float volume)
@@ -475,11 +475,11 @@ module sdl3_audio
         function sdl_open_audio_device_stream(dev_id, spec, callback, user_data) bind(c, name='SDL_OpenAudioDeviceStream')
             import :: c_ptr, sdl_audio_device_id, sdl_audio_spec, sdl_audio_stream_callback
             implicit none
-            integer(sdl_audio_device_id), intent(in), value :: dev_id
-            type(sdl_audio_spec),         intent(in)        :: spec
-            procedure(sdl_audio_stream_callback), bind(c)   :: callback
-            type(c_ptr),                  intent(in), value :: user_data
-            type(c_ptr)                                     :: sdl_open_audio_device_stream
+            integer(sdl_audio_device_id),         intent(in), value :: dev_id
+            type(sdl_audio_spec),                 intent(in)        :: spec
+            procedure(sdl_audio_stream_callback), bind(c)           :: callback
+            type(c_ptr),                          intent(in), value :: user_data
+            type(c_ptr)                                             :: sdl_open_audio_device_stream
         end function sdl_open_audio_device_stream
 
         ! bool SDL_PauseAudioDevice(SDL_AudioDeviceID devid)
@@ -494,40 +494,40 @@ module sdl3_audio
         function sdl_pause_audio_stream_device(stream) bind(c, name='SDL_PauseAudioStreamDevice')
             import :: c_bool, c_ptr
             implicit none
-            type(c_ptr), intent(in), value :: stream
-            logical(c_bool)                :: sdl_pause_audio_stream_device
+            type(c_ptr),     intent(in), value :: stream
+            logical(c_bool)                    :: sdl_pause_audio_stream_device
         end function sdl_pause_audio_stream_device
 
         ! bool SDL_PutAudioStreamData(SDL_AudioStream *stream, const void *buf, int len)
         function sdl_put_audio_stream_data(stream, buf, len) bind(c, name='SDL_PutAudioStreamData')
             import :: c_bool, c_int, c_ptr
             implicit none
-            type(c_ptr),    intent(in), value :: stream
-            type(c_ptr),    intent(in), value :: buf
-            integer(c_int), intent(in), value :: len
-            logical(c_bool)                   :: sdl_put_audio_stream_data
+            type(c_ptr),     intent(in), value :: stream
+            type(c_ptr),     intent(in), value :: buf
+            integer(c_int),  intent(in), value :: len
+            logical(c_bool)                    :: sdl_put_audio_stream_data
         end function sdl_put_audio_stream_data
 
         ! bool SDL_PutAudioStreamDataNoCopy(SDL_AudioStream *stream, const void *buf, int len, SDL_AudioStreamDataCompleteCallback callback, void *userdata)
         function sdl_put_audio_stream_data_no_copy(stream, buf, len, callback, user_data) bind(c, name='SDL_PutAudioStreamDataNoCopy')
             import :: c_bool, c_int, c_ptr, sdl_audio_stream_data_complete_callback
             implicit none
-            type(c_ptr),    intent(in), value                           :: stream
-            type(c_ptr),    intent(in), value                           :: buf
-            integer(c_int), intent(in), value                           :: len
-            procedure(sdl_audio_stream_data_complete_callback), bind(c) :: callback
-            type(c_ptr),    intent(in), value                           :: user_data
-            logical(c_bool)                                             :: sdl_put_audio_stream_data_no_copy
+            type(c_ptr),                                        intent(in), value :: stream
+            type(c_ptr),                                        intent(in), value :: buf
+            integer(c_int),                                     intent(in), value :: len
+            procedure(sdl_audio_stream_data_complete_callback), bind(c)           :: callback
+            type(c_ptr),                                        intent(in), value :: user_data
+            logical(c_bool)                                                       :: sdl_put_audio_stream_data_no_copy
         end function sdl_put_audio_stream_data_no_copy
 
         ! bool SDL_PutAudioStreamPlanarData(SDL_AudioStream *stream, const void *const *channel_buffers, int num_channels, int num_samples)
         function sdl_put_audio_stream_planar_data(stream, num_channels, num_samples) bind(c, name='SDL_PutAudioStreamPlanarData')
             import :: c_bool, c_int, c_ptr
             implicit none
-            type(c_ptr),    intent(in), value :: stream
-            integer(c_int), intent(in), value :: num_channels
-            integer(c_int), intent(in), value :: num_samples
-            logical(c_bool)                   :: sdl_put_audio_stream_planar_data
+            type(c_ptr),     intent(in), value :: stream
+            integer(c_int),  intent(in), value :: num_channels
+            integer(c_int),  intent(in), value :: num_samples
+            logical(c_bool)                    :: sdl_put_audio_stream_planar_data
         end function sdl_put_audio_stream_planar_data
 
         ! bool SDL_ResumeAudioDevice(SDL_AudioDeviceID devid)
@@ -542,8 +542,8 @@ module sdl3_audio
         function sdl_resume_audio_stream_device(stream) bind(c, name='SDL_ResumeAudioStreamDevice')
             import :: c_bool, c_ptr
             implicit none
-            type(c_ptr), intent(in), value :: stream
-            logical(c_bool)                :: sdl_resume_audio_stream_device
+            type(c_ptr),     intent(in), value :: stream
+            logical(c_bool)                    :: sdl_resume_audio_stream_device
         end function sdl_resume_audio_stream_device
 
         ! bool SDL_SetAudioDeviceGain(SDL_AudioDeviceID devid, float gain)
@@ -559,10 +559,10 @@ module sdl3_audio
         function sdl_set_audio_postmix_callback(dev_id, callback, user_data) bind(c, name='SDL_SetAudioPostmixCallback')
             import :: c_bool, c_ptr, sdl_audio_device_id, sdl_audio_postmix_callback
             implicit none
-            integer(sdl_audio_device_id), intent(in), value :: dev_id
-            procedure(sdl_audio_postmix_callback), bind(c)  :: callback
-            type(c_ptr),                  intent(in), value :: user_data
-            logical(c_bool)                                 :: sdl_set_audio_postmix_callback
+            integer(sdl_audio_device_id),          intent(in), value :: dev_id
+            procedure(sdl_audio_postmix_callback), bind(c)           :: callback
+            type(c_ptr),                           intent(in), value :: user_data
+            logical(c_bool)                                          :: sdl_set_audio_postmix_callback
         end function sdl_set_audio_postmix_callback
 
         ! bool SDL_SetAudioStreamFormat(SDL_AudioStream *stream, const SDL_AudioSpec *src_spec, const SDL_AudioSpec *dst_spec)
@@ -579,58 +579,58 @@ module sdl3_audio
         function sdl_set_audio_stream_frequency_ratio(stream, ratio) bind(c, name='SDL_SetAudioStreamFrequencyRatio')
             import :: c_bool, c_float, c_ptr
             implicit none
-            type(c_ptr),   intent(in), value :: stream
-            real(c_float), intent(in), value :: ratio
-            logical(c_bool)                  :: sdl_set_audio_stream_frequency_ratio
+            type(c_ptr),     intent(in), value :: stream
+            real(c_float),   intent(in), value :: ratio
+            logical(c_bool)                    :: sdl_set_audio_stream_frequency_ratio
         end function sdl_set_audio_stream_frequency_ratio
 
         ! bool SDL_SetAudioStreamGain(SDL_AudioStream *stream, float gain)
         function sdl_set_audio_stream_gain(stream, gain) bind(c, name='SDL_SetAudioStreamGain')
             import :: c_bool, c_float, c_ptr
             implicit none
-            type(c_ptr),   intent(in), value :: stream
-            real(c_float), intent(in), value :: gain
-            logical(c_bool)                  :: sdl_set_audio_stream_gain
+            type(c_ptr),     intent(in), value :: stream
+            real(c_float),   intent(in), value :: gain
+            logical(c_bool)                    :: sdl_set_audio_stream_gain
         end function sdl_set_audio_stream_gain
 
         ! bool SDL_SetAudioStreamGetCallback(SDL_AudioStream *stream, SDL_AudioStreamCallback callback, void *userdata)
         function sdl_set_audio_stream_get_callback(stream, callback, user_data) bind(c, name='SDL_SetAudioStreamGetCallback')
             import :: c_bool, c_ptr, sdl_audio_stream_callback
             implicit none
-            type(c_ptr), intent(in), value                :: stream
-            procedure(sdl_audio_stream_callback), bind(c) :: callback
-            type(c_ptr), intent(in), value                :: user_data
-            logical(c_bool)                               :: sdl_set_audio_stream_get_callback
+            type(c_ptr),                          intent(in), value :: stream
+            procedure(sdl_audio_stream_callback), bind(c)           :: callback
+            type(c_ptr),                          intent(in), value :: user_data
+            logical(c_bool)                                         :: sdl_set_audio_stream_get_callback
         end function sdl_set_audio_stream_get_callback
 
         ! bool SDL_SetAudioStreamInputChannelMap(SDL_AudioStream *stream, const int *chmap, int count)
         function sdl_set_audio_stream_input_channel_map(stream, chmap, count) bind(c, name='SDL_SetAudioStreamInputChannelMap')
             import :: c_bool, c_int, c_ptr
             implicit none
-            type(c_ptr),    intent(in), value :: stream
-            integer(c_int), intent(out)       :: chmap
-            integer(c_int), intent(in), value :: count
-            logical(c_bool)                   :: sdl_set_audio_stream_input_channel_map
+            type(c_ptr),     intent(in), value :: stream
+            integer(c_int),  intent(out)       :: chmap
+            integer(c_int),  intent(in), value :: count
+            logical(c_bool)                    :: sdl_set_audio_stream_input_channel_map
         end function sdl_set_audio_stream_input_channel_map
 
         ! bool SDL_SetAudioStreamOutputChannelMap(SDL_AudioStream *stream, const int *chmap, int count)
         function sdl_set_audio_stream_output_channel_map(stream, chmap, count) bind(c, name='SDL_SetAudioStreamOutputChannelMap')
             import :: c_bool, c_int, c_ptr
             implicit none
-            type(c_ptr),    intent(in), value :: stream
-            integer(c_int), intent(out)       :: chmap
-            integer(c_int), intent(in), value :: count
-            logical(c_bool)                   :: sdl_set_audio_stream_output_channel_map
+            type(c_ptr),     intent(in), value :: stream
+            integer(c_int),  intent(out)       :: chmap
+            integer(c_int),  intent(in), value :: count
+            logical(c_bool)                    :: sdl_set_audio_stream_output_channel_map
         end function sdl_set_audio_stream_output_channel_map
 
         ! bool SDL_SetAudioStreamPutCallback(SDL_AudioStream *stream, SDL_AudioStreamCallback callback, void *userdata)
         function sdl_set_audio_stream_put_callback(stream, callback, user_data) bind(c, name='SDL_SetAudioStreamPutCallback')
             import :: c_bool, c_ptr, sdl_audio_stream_callback
             implicit none
-            type(c_ptr), intent(in), value                :: stream
-            procedure(sdl_audio_stream_callback), bind(c) :: callback
-            type(c_ptr), intent(in), value                :: user_data
-            logical(c_bool)                               :: sdl_set_audio_stream_put_callback
+            type(c_ptr),                          intent(in), value :: stream
+            procedure(sdl_audio_stream_callback), bind(c)           :: callback
+            type(c_ptr),                          intent(in), value :: user_data
+            logical(c_bool)                                         :: sdl_set_audio_stream_put_callback
         end function sdl_set_audio_stream_put_callback
 
         ! void SDL_UnbindAudioStream(SDL_AudioStream *stream)
@@ -651,8 +651,8 @@ module sdl3_audio
         function sdl_unlock_audio_stream(stream) bind(c, name='SDL_UnlockAudioStream')
             import :: c_bool, c_ptr
             implicit none
-            type(c_ptr), intent(in), value :: stream
-            logical(c_bool) :: sdl_unlock_audio_stream
+            type(c_ptr),     intent(in), value :: stream
+            logical(c_bool)                    :: sdl_unlock_audio_stream
         end function sdl_unlock_audio_stream
     end interface
 

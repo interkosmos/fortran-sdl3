@@ -175,16 +175,16 @@ module sdl3_image
         function img_close_animation_decoder(decoder) bind(c, name='IMG_CloseAnimationDecoder')
             import :: c_bool, c_ptr
             implicit none
-            type(c_ptr), intent(in), value :: decoder
-            logical(c_bool)                :: img_close_animation_decoder
+            type(c_ptr),     intent(in), value :: decoder
+            logical(c_bool)                    :: img_close_animation_decoder
         end function img_close_animation_decoder
 
         ! bool IMG_CloseAnimationEncoder(IMG_AnimationEncoder *encoder)
         function img_close_animation_encoder(encoder) bind(c, name='IMG_CloseAnimationEncoder')
             import :: c_bool, c_ptr
             implicit none
-            type(c_ptr), intent(in), value :: encoder
-            logical(c_bool)                :: img_close_animation_encoder
+            type(c_ptr),     intent(in), value :: encoder
+            logical(c_bool)                    :: img_close_animation_encoder
         end function img_close_animation_encoder
 
         ! SDL_Cursor *IMG_CreateAnimatedCursor(IMG_Animation *anim, int hot_x, int hot_y)
@@ -201,8 +201,8 @@ module sdl3_image
         function img_create_animation_decoder(file) bind(c, name='IMG_CreateAnimationDecoder')
             import :: c_char, c_ptr
             implicit none
-            character(c_char), intent(in) :: file
-            type(c_ptr)                   :: img_create_animation_decoder
+            character(kind=c_char), intent(in) :: file
+            type(c_ptr)                        :: img_create_animation_decoder
         end function img_create_animation_decoder
 
         ! IMG_AnimationDecoder *IMG_CreateAnimationDecoderWithProperties(SDL_PropertiesID props)
@@ -217,18 +217,18 @@ module sdl3_image
         function img_create_animation_decoder_io(src, close_io, type) bind(c, name='IMG_CreateAnimationDecoder_IO')
             import :: c_bool, c_char, c_ptr
             implicit none
-            type(c_ptr),       intent(in), value :: src
-            logical(c_bool),   intent(in), value :: close_io
-            character(c_char), intent(in)        :: type
-            type(c_ptr)                          :: img_create_animation_decoder_io
+            type(c_ptr),            intent(in), value :: src
+            logical(c_bool),        intent(in), value :: close_io
+            character(kind=c_char), intent(in)        :: type
+            type(c_ptr)                               :: img_create_animation_decoder_io
         end function img_create_animation_decoder_io
 
         ! IMG_AnimationEncoder *IMG_CreateAnimationEncoder(const char *file)
         function img_create_animation_encoder(file) bind(c, name='IMG_CreateAnimationEncoder')
             import :: c_char, c_ptr
             implicit none
-            character(c_char), intent(in) :: file
-            type(c_ptr)                   :: img_create_animation_encoder
+            character(kind=c_char), intent(in) :: file
+            type(c_ptr)                        :: img_create_animation_encoder
         end function img_create_animation_encoder
 
         ! IMG_AnimationEncoder *IMG_CreateAnimationEncoderWithProperties(SDL_PropertiesID props)
@@ -243,10 +243,10 @@ module sdl3_image
         function img_create_animation_encoder_io(dst, close_io, type) bind(c, name='IMG_CreateAnimationEncoder_IO')
             import :: c_bool, c_char, c_ptr
             implicit none
-            type(c_ptr),       intent(in), value :: dst
-            logical(c_bool),   intent(in), value :: close_io
-            character(c_char), intent(in)        :: type
-            type(c_ptr)                          :: img_create_animation_encoder_io
+            type(c_ptr),            intent(in), value :: dst
+            logical(c_bool),        intent(in), value :: close_io
+            character(kind=c_char), intent(in)        :: type
+            type(c_ptr)                               :: img_create_animation_encoder_io
         end function img_create_animation_encoder_io
 
         ! void IMG_FreeAnimation(IMG_Animation *anim)
@@ -270,183 +270,183 @@ module sdl3_image
         function img_get_animation_decoder_properties(decoder) bind(c, name='IMG_GetAnimationDecoderProperties')
             import :: c_ptr, sdl_properties_id
             implicit none
-            type(c_ptr), intent(in), value :: decoder
-            integer(sdl_properties_id)     :: img_get_animation_decoder_properties
+            type(c_ptr),                intent(in), value :: decoder
+            integer(sdl_properties_id)                    :: img_get_animation_decoder_properties
         end function img_get_animation_decoder_properties
 
         ! IMG_AnimationDecoderStatus IMG_GetAnimationDecoderStatus(IMG_AnimationDecoder *decoder)
         function img_get_animation_decoder_status(decoder) bind(c, name='IMG_GetAnimationDecoderStatus')
             import :: c_int, c_ptr
             implicit none
-            type(c_ptr), intent(in), value :: decoder
-            integer(c_int)                 :: img_get_animation_decoder_status
+            type(c_ptr),    intent(in), value :: decoder
+            integer(c_int)                    :: img_get_animation_decoder_status
         end function img_get_animation_decoder_status
 
         ! SDL_Surface *IMG_GetClipboardImage(void)
         function img_get_clipboard_image() bind(c, name='IMG_GetClipboardImage')
             import :: c_ptr
             implicit none
-            type(c_ptr) :: img_get_clipboard_image
+            type(c_ptr)   :: img_get_clipboard_image
         end function img_get_clipboard_image
 
         ! bool IMG_isANI(SDL_IOStream *src)
         function img_is_ani(src) bind(c, name='IMG_isANI')
             import :: c_bool, c_ptr
             implicit none
-            type(c_ptr), intent(in), value :: src
-            logical(c_bool)                :: img_is_ani
+            type(c_ptr),     intent(in), value :: src
+            logical(c_bool)                    :: img_is_ani
         end function img_is_ani
 
         ! bool IMG_isAVIF(SDL_IOStream *src)
         function img_is_avif(src) bind(c, name='IMG_isAVIF')
             import :: c_bool, c_ptr
             implicit none
-            type(c_ptr), intent(in), value :: src
-            logical(c_bool)                :: img_is_avif
+            type(c_ptr),     intent(in), value :: src
+            logical(c_bool)                    :: img_is_avif
         end function img_is_avif
 
         ! bool IMG_isBMP(SDL_IOStream *src)
         function img_is_bmp(src) bind(c, name='IMG_isBMP')
             import :: c_bool, c_ptr
             implicit none
-            type(c_ptr), intent(in), value :: src
-            logical(c_bool)                :: img_is_bmp
+            type(c_ptr),     intent(in), value :: src
+            logical(c_bool)                    :: img_is_bmp
         end function img_is_bmp
 
         ! bool IMG_isCUR(SDL_IOStream *src)
         function img_is_cur(src) bind(c, name='IMG_isCUR')
             import :: c_bool, c_ptr
             implicit none
-            type(c_ptr), intent(in), value :: src
-            logical(c_bool)                :: img_is_cur
+            type(c_ptr),     intent(in), value :: src
+            logical(c_bool)                    :: img_is_cur
         end function img_is_cur
 
         ! bool IMG_isGIF(SDL_IOStream *src)
         function img_is_gif(src) bind(c, name='IMG_isGIF')
             import :: c_bool, c_ptr
             implicit none
-            type(c_ptr), intent(in), value :: src
-            logical(c_bool)                :: img_is_gif
+            type(c_ptr),     intent(in), value :: src
+            logical(c_bool)                    :: img_is_gif
         end function img_is_gif
 
         ! bool IMG_isICO(SDL_IOStream *src)
         function img_is_ico(src) bind(c, name='IMG_isICO')
             import :: c_bool, c_ptr
             implicit none
-            type(c_ptr), intent(in), value :: src
-            logical(c_bool)                :: img_is_ico
+            type(c_ptr),     intent(in), value :: src
+            logical(c_bool)                    :: img_is_ico
         end function img_is_ico
 
         ! bool IMG_isJPG(SDL_IOStream *src)
         function img_is_jpg(src) bind(c, name='IMG_isJPG')
             import :: c_bool, c_ptr
             implicit none
-            type(c_ptr), intent(in), value :: src
-            logical(c_bool)                :: img_is_jpg
+            type(c_ptr),     intent(in), value :: src
+            logical(c_bool)                    :: img_is_jpg
         end function img_is_jpg
 
         ! bool IMG_isJXL(SDL_IOStream *src)
         function img_is_jxl(src) bind(c, name='IMG_isJXL')
             import :: c_bool, c_ptr
             implicit none
-            type(c_ptr), intent(in), value :: src
-            logical(c_bool)                :: img_is_jxl
+            type(c_ptr),     intent(in), value :: src
+            logical(c_bool)                    :: img_is_jxl
         end function img_is_jxl
 
         ! bool IMG_isLBM(SDL_IOStream *src)
         function img_is_lbm(src) bind(c, name='IMG_isLBM')
             import :: c_bool, c_ptr
             implicit none
-            type(c_ptr), intent(in), value :: src
-            logical(c_bool)                :: img_is_lbm
+            type(c_ptr),     intent(in), value :: src
+            logical(c_bool)                    :: img_is_lbm
         end function img_is_lbm
 
         ! bool IMG_isPCX(SDL_IOStream *src)
         function img_is_pcx(src) bind(c, name='IMG_isPCX')
             import :: c_bool, c_ptr
             implicit none
-            type(c_ptr), intent(in), value :: src
-            logical(c_bool)                :: img_is_pcx
+            type(c_ptr),     intent(in), value :: src
+            logical(c_bool)                    :: img_is_pcx
         end function img_is_pcx
 
         ! bool IMG_isPNG(SDL_IOStream *src)
         function img_is_png(src) bind(c, name='IMG_isPNG')
             import :: c_bool, c_ptr
             implicit none
-            type(c_ptr), intent(in), value :: src
-            logical(c_bool)                :: img_is_png
+            type(c_ptr),     intent(in), value :: src
+            logical(c_bool)                    :: img_is_png
         end function img_is_png
 
         ! bool IMG_isPNM(SDL_IOStream *src)
         function img_is_pnm(src) bind(c, name='IMG_isPNM')
             import :: c_bool, c_ptr
             implicit none
-            type(c_ptr), intent(in), value :: src
-            logical(c_bool)                :: img_is_pnm
+            type(c_ptr),     intent(in), value :: src
+            logical(c_bool)                    :: img_is_pnm
         end function img_is_pnm
 
         ! bool IMG_isQOI(SDL_IOStream *src)
         function img_is_qoi(src) bind(c, name='IMG_isQOI')
             import :: c_bool, c_ptr
             implicit none
-            type(c_ptr), intent(in), value :: src
-            logical(c_bool)                :: img_is_qoi
+            type(c_ptr),     intent(in), value :: src
+            logical(c_bool)                    :: img_is_qoi
         end function img_is_qoi
 
         ! bool IMG_isSVG(SDL_IOStream *src)
         function img_is_svg(src) bind(c, name='IMG_isSVG')
             import :: c_bool, c_ptr
             implicit none
-            type(c_ptr), intent(in), value :: src
-            logical(c_bool)                :: img_is_svg
+            type(c_ptr),     intent(in), value :: src
+            logical(c_bool)                    :: img_is_svg
         end function img_is_svg
 
         ! bool IMG_isTIF(SDL_IOStream *src)
         function img_is_tif(src) bind(c, name='IMG_isTIF')
             import :: c_bool, c_ptr
             implicit none
-            type(c_ptr), intent(in), value :: src
-            logical(c_bool)                :: img_is_tif
+            type(c_ptr),     intent(in), value :: src
+            logical(c_bool)                    :: img_is_tif
         end function img_is_tif
 
         ! bool IMG_isWEBP(SDL_IOStream *src)
         function img_is_webp(src) bind(c, name='IMG_isWEBP')
             import :: c_bool, c_ptr
             implicit none
-            type(c_ptr), intent(in), value :: src
-            logical(c_bool)                :: img_is_webp
+            type(c_ptr),     intent(in), value :: src
+            logical(c_bool)                    :: img_is_webp
         end function img_is_webp
 
         ! bool IMG_isXCF(SDL_IOStream *src)
         function img_is_xcf(src) bind(c, name='IMG_isXCF')
             import :: c_bool, c_ptr
             implicit none
-            type(c_ptr), intent(in), value :: src
-            logical(c_bool)                :: img_is_xcf
+            type(c_ptr),     intent(in), value :: src
+            logical(c_bool)                    :: img_is_xcf
         end function img_is_xcf
 
         ! bool IMG_isXPM(SDL_IOStream *src)
         function img_is_xpm(src) bind(c, name='IMG_isXPM')
             import :: c_bool, c_ptr
             implicit none
-            type(c_ptr), intent(in), value :: src
-            logical(c_bool)                :: img_is_xpm
+            type(c_ptr),     intent(in), value :: src
+            logical(c_bool)                    :: img_is_xpm
         end function img_is_xpm
 
         ! bool IMG_isXV(SDL_IOStream *src)
         function img_is_xv(src) bind(c, name='IMG_isXV')
             import :: c_bool, c_ptr
             implicit none
-            type(c_ptr), intent(in), value :: src
-            logical(c_bool)                :: img_is_xv
+            type(c_ptr),     intent(in), value :: src
+            logical(c_bool)                    :: img_is_xv
         end function img_is_xv
 
         ! SDL_Surface *IMG_Load(const char *file)
         function img_load(file) bind(c, name='IMG_Load')
             import :: c_char, c_ptr
             implicit none
-            character(c_char), intent(in) :: file
-            type(c_ptr)                   :: img_load
+            character(kind=c_char), intent(in) :: file
+            type(c_ptr)                        :: img_load
         end function img_load
 
         ! IMG_Animation *IMG_LoadANIAnimation_IO(SDL_IOStream *src)
@@ -461,8 +461,8 @@ module sdl3_image
         function img_load_animation(file) bind(c, name='IMG_LoadAnimation')
             import :: c_char, c_ptr
             implicit none
-            character(c_char), intent(in) :: file
-            type(c_ptr)                   :: img_load_animation
+            character(kind=c_char), intent(in) :: file
+            type(c_ptr)                        :: img_load_animation
         end function img_load_animation
 
         ! IMG_Animation *IMG_LoadAnimation_IO(SDL_IOStream *src, bool closeio)
@@ -478,10 +478,10 @@ module sdl3_image
         function img_load_animation_typed_io(src, close_io, type) bind(c, name='IMG_LoadAnimationTyped_IO')
             import :: c_bool, c_char, c_ptr
             implicit none
-            type(c_ptr),       intent(in), value :: src
-            logical(c_bool),   intent(in), value :: close_io
-            character(c_char), intent(in)        :: type
-            type(c_ptr)                          :: img_load_animation_typed_io
+            type(c_ptr),            intent(in), value :: src
+            logical(c_bool),        intent(in), value :: close_io
+            character(kind=c_char), intent(in)        :: type
+            type(c_ptr)                               :: img_load_animation_typed_io
         end function img_load_animation_typed_io
 
         ! IMG_Animation *IMG_LoadAPNGAnimation_IO(SDL_IOStream *src)
@@ -506,7 +506,7 @@ module sdl3_image
             implicit none
             type(c_ptr), intent(in), value :: src
             type(c_ptr)                    :: img_load_avif_io
-        end function img_load_avif_io 
+        end function img_load_avif_io
 
         ! SDL_Surface *IMG_LoadBMP_IO(SDL_IOStream *src)
         function img_load_bmp_io(src) bind(c, name='IMG_LoadBMP_IO')
@@ -544,12 +544,12 @@ module sdl3_image
         function img_load_gpu_texture(device, copy_pass, file, width, height) bind(c, name='IMG_LoadGPUTexture')
             import :: c_char, c_int, c_ptr
             implicit none
-            type(c_ptr),       intent(in), value :: device
-            type(c_ptr),       intent(in), value :: copy_pass
-            character(c_char), intent(in)        :: file
-            integer(c_int),    intent(out)       :: width
-            integer(c_int),    intent(out)       :: height
-            type(c_ptr)                          :: img_load_gpu_texture
+            type(c_ptr),            intent(in), value :: device
+            type(c_ptr),            intent(in), value :: copy_pass
+            character(kind=c_char), intent(in)        :: file
+            integer(c_int),         intent(out)       :: width
+            integer(c_int),         intent(out)       :: height
+            type(c_ptr)                               :: img_load_gpu_texture
         end function img_load_gpu_texture
 
         ! SDL_GPUTexture *IMG_LoadGPUTexture_IO(SDL_GPUDevice *device, SDL_GPUCopyPass *copy_pass, SDL_IOStream *src, bool closeio, int *width, int *height)
@@ -569,14 +569,14 @@ module sdl3_image
         function img_load_gpu_texture_typed_io(device, copy_pass, src, close_io, type, width, height) bind(c, name='IMG_LoadGPUTextureTyped_IO')
             import :: c_bool, c_char, c_int, c_ptr
             implicit none
-            type(c_ptr),       intent(in), value :: device
-            type(c_ptr),       intent(in), value :: copy_pass
-            type(c_ptr),       intent(in), value :: src
-            logical(c_bool),   intent(in), value :: close_io
-            character(c_char), intent(in)        :: type
-            integer(c_int),    intent(out)       :: width
-            integer(c_int),    intent(out)       :: height
-            type(c_ptr)                          :: img_load_gpu_texture_typed_io
+            type(c_ptr),            intent(in), value :: device
+            type(c_ptr),            intent(in), value :: copy_pass
+            type(c_ptr),            intent(in), value :: src
+            logical(c_bool),        intent(in), value :: close_io
+            character(kind=c_char), intent(in)        :: type
+            integer(c_int),         intent(out)       :: width
+            integer(c_int),         intent(out)       :: height
+            type(c_ptr)                               :: img_load_gpu_texture_typed_io
         end function img_load_gpu_texture_typed_io
 
         ! SDL_Surface *IMG_LoadICO_IO(SDL_IOStream *src)
@@ -665,20 +665,20 @@ module sdl3_image
         function img_load_texture(renderer, file) bind(c, name='IMG_LoadTexture')
             import :: c_char, c_ptr
             implicit none
-            type(c_ptr),       intent(in), value :: renderer
-            character(c_char), intent(in)        :: file
-            type(c_ptr)                          :: img_load_texture
+            type(c_ptr),            intent(in), value :: renderer
+            character(kind=c_char), intent(in)        :: file
+            type(c_ptr)                               :: img_load_texture
         end function img_load_texture
 
         ! SDL_Texture *IMG_LoadTextureTyped_IO(SDL_Renderer *renderer, SDL_IOStream *src, bool closeio, const char *type)
         function img_load_texture_typed_io(renderer, src, close_io, type) bind(c, name='IMG_LoadTextureTyped_IO')
             import :: c_bool, c_char, c_ptr
             implicit none
-            type(c_ptr),       intent(in), value :: renderer
-            type(c_ptr),       intent(in), value :: src
-            logical(c_bool),   intent(in), value :: close_io
-            character(c_char), intent(in)        :: type
-            type(c_ptr)                          :: img_load_texture_typed_io
+            type(c_ptr),            intent(in), value :: renderer
+            type(c_ptr),            intent(in), value :: src
+            logical(c_bool),        intent(in), value :: close_io
+            character(kind=c_char), intent(in)        :: type
+            type(c_ptr)                               :: img_load_texture_typed_io
         end function img_load_texture_typed_io
 
         ! SDL_Texture *IMG_LoadTexture_IO(SDL_Renderer *renderer, SDL_IOStream *src, bool closeio)
@@ -711,10 +711,10 @@ module sdl3_image
         function img_load_typed_io(src, close_io, type) bind(c, name='IMG_LoadTyped_IO')
             import :: c_bool, c_char, c_ptr
             implicit none
-            type(c_ptr),       intent(in), value :: src
-            logical(c_bool),   intent(in), value :: close_io
-            character(c_char), intent(in)        :: type
-            type(c_ptr)                          :: img_load_typed_io
+            type(c_ptr),            intent(in), value :: src
+            logical(c_bool),        intent(in), value :: close_io
+            character(kind=c_char), intent(in)        :: type
+            type(c_ptr)                               :: img_load_typed_io
         end function img_load_typed_io
 
         ! IMG_Animation *IMG_LoadWEBPAnimation_IO(SDL_IOStream *src)
@@ -770,33 +770,33 @@ module sdl3_image
         function img_read_xpm_from_array(xpm) bind(c, name='IMG_ReadXPMFromArray')
             import :: c_char, c_ptr
             implicit none
-            character(c_char), intent(in) :: xpm(*)
-            type(c_ptr)                   :: img_read_xpm_from_array
+            character(kind=c_char), intent(in) :: xpm(*)
+            type(c_ptr)                        :: img_read_xpm_from_array
         end function img_read_xpm_from_array
 
         ! SDL_Surface *IMG_ReadXPMFromArrayToRGB888(char **xpm)
         function img_read_xpm_from_array_to_rgb888(xpm) bind(c, name='IMG_ReadXPMFromArrayToRGB888')
             import :: c_char, c_ptr
             implicit none
-            character(c_char), intent(in) :: xpm(*)
-            type(c_ptr)                   :: img_read_xpm_from_array_to_rgb888
+            character(kind=c_char), intent(in) :: xpm(*)
+            type(c_ptr)                        :: img_read_xpm_from_array_to_rgb888
         end function img_read_xpm_from_array_to_rgb888
 
         ! bool IMG_ResetAnimationDecoder(IMG_AnimationDecoder *decoder)
         function img_reset_animation_decoder(decoder) bind(c, name='IMG_ResetAnimationDecoder')
             import :: c_bool, c_ptr
             implicit none
-            type(c_ptr), intent(in), value :: decoder
-            logical(c_bool)                :: img_reset_animation_decoder
+            type(c_ptr),     intent(in), value :: decoder
+            logical(c_bool)                    :: img_reset_animation_decoder
         end function img_reset_animation_decoder
 
         ! bool IMG_Save(SDL_Surface *surface, const char *file)
         function img_save(surface, file) bind(c, name='IMG_Save')
             import :: c_bool, c_char, c_ptr
             implicit none
-            type(c_ptr),       intent(in), value :: surface
-            character(c_char), intent(in)        :: file
-            logical(c_bool)                      :: img_save
+            type(c_ptr),            intent(in), value :: surface
+            character(kind=c_char), intent(in)        :: file
+            logical(c_bool)                           :: img_save
         end function img_save
 
         ! bool IMG_SaveANIAnimation_IO(IMG_Animation *anim, SDL_IOStream *dst, bool closeio)
@@ -813,20 +813,20 @@ module sdl3_image
         function img_save_animation(anim, file) bind(c, name='IMG_SaveAnimation')
             import :: c_bool, c_char, c_ptr
             implicit none
-            type(c_ptr),       intent(in), value :: anim
-            character(c_char), intent(in)        :: file
-            logical(c_bool)                      :: img_save_animation
+            type(c_ptr),            intent(in), value :: anim
+            character(kind=c_char), intent(in)        :: file
+            logical(c_bool)                           :: img_save_animation
         end function img_save_animation
 
         ! bool IMG_SaveAnimationTyped_IO(IMG_Animation *anim, SDL_IOStream *dst, bool closeio, const char *type)
         function img_save_animation_typed_io(anim, dst, close_io, type) bind(c, name='IMG_SaveAnimationTyped_IO')
             import :: c_bool, c_char, c_ptr
             implicit none
-            type(c_ptr),       intent(in), value :: anim
-            type(c_ptr),       intent(in), value :: dst
-            logical(c_bool),   intent(in), value :: close_io
-            character(c_char), intent(in)        :: type
-            logical(c_bool)                      :: img_save_animation_typed_io
+            type(c_ptr),            intent(in), value :: anim
+            type(c_ptr),            intent(in), value :: dst
+            logical(c_bool),        intent(in), value :: close_io
+            character(kind=c_char), intent(in)        :: type
+            logical(c_bool)                           :: img_save_animation_typed_io
         end function img_save_animation_typed_io
 
         ! bool IMG_SaveAPNGAnimation_IO(IMG_Animation *anim, SDL_IOStream *dst, bool closeio)
@@ -843,10 +843,10 @@ module sdl3_image
         function img_save_avif(surface, file, quality) bind(c, name='IMG_SaveAVIF')
             import :: c_bool, c_char, c_int, c_ptr
             implicit none
-            type(c_ptr),       intent(in), value :: surface
-            character(c_char), intent(in)        :: file
-            integer(c_int),    intent(in), value :: quality
-            logical(c_bool)                      :: img_save_avif
+            type(c_ptr),            intent(in), value :: surface
+            character(kind=c_char), intent(in)        :: file
+            integer(c_int),         intent(in), value :: quality
+            logical(c_bool)                           :: img_save_avif
         end function img_save_avif
 
         ! bool IMG_SaveAVIFAnimation_IO(IMG_Animation *anim, SDL_IOStream *dst, bool closeio, int quality)
@@ -875,9 +875,9 @@ module sdl3_image
         function img_save_bmp(surface, file) bind(c, name='IMG_SaveBMP')
             import :: c_bool, c_char, c_ptr
             implicit none
-            type(c_ptr),       intent(in), value :: surface
-            character(c_char), intent(in)        :: file
-            logical(c_bool)                      :: img_save_bmp
+            type(c_ptr),            intent(in), value :: surface
+            character(kind=c_char), intent(in)        :: file
+            logical(c_bool)                           :: img_save_bmp
         end function img_save_bmp
 
         ! bool IMG_SaveBMP_IO(SDL_Surface *surface, SDL_IOStream *dst, bool closeio)
@@ -894,9 +894,9 @@ module sdl3_image
         function img_save_cur(surface, file) bind(c, name='IMG_SaveCUR')
             import :: c_bool, c_char, c_ptr
             implicit none
-            type(c_ptr),       intent(in), value :: surface
-            character(c_char), intent(in)        :: file
-            logical(c_bool)                      :: img_save_cur
+            type(c_ptr),            intent(in), value :: surface
+            character(kind=c_char), intent(in)        :: file
+            logical(c_bool)                           :: img_save_cur
         end function img_save_cur
 
         ! bool IMG_SaveCUR_IO(SDL_Surface *surface, SDL_IOStream *dst, bool closeio)
@@ -913,9 +913,9 @@ module sdl3_image
         function img_save_gif(surface, file) bind(c, name='IMG_SaveGIF')
             import :: c_bool, c_char, c_ptr
             implicit none
-            type(c_ptr),       intent(in), value :: surface
-            character(c_char), intent(in)        :: file
-            logical(c_bool)                      :: img_save_gif
+            type(c_ptr),            intent(in), value :: surface
+            character(kind=c_char), intent(in)        :: file
+            logical(c_bool)                           :: img_save_gif
         end function img_save_gif
 
         ! bool IMG_SaveGIFAnimation_IO(IMG_Animation *anim, SDL_IOStream *dst, bool closeio)
@@ -942,9 +942,9 @@ module sdl3_image
         function img_save_ico(surface, file) bind(c, name='IMG_SaveICO')
             import :: c_bool, c_char, c_ptr
             implicit none
-            type(c_ptr),       intent(in), value :: surface
-            character(c_char), intent(in)        :: file
-            logical(c_bool)                      :: img_save_ico
+            type(c_ptr),            intent(in), value :: surface
+            character(kind=c_char), intent(in)        :: file
+            logical(c_bool)                           :: img_save_ico
         end function img_save_ico
 
         ! bool IMG_SaveICO_IO(SDL_Surface *surface, SDL_IOStream *dst, bool closeio)
@@ -961,10 +961,10 @@ module sdl3_image
         function img_save_jpg(surface, file, quality) bind(c, name='IMG_SaveJPG')
             import :: c_bool, c_char, c_int, c_ptr
             implicit none
-            type(c_ptr),       intent(in), value :: surface
-            character(c_char), intent(in)        :: file
-            integer(c_int),    intent(in), value :: quality
-            logical(c_bool)                      :: img_save_jpg
+            type(c_ptr),            intent(in), value :: surface
+            character(kind=c_char), intent(in)        :: file
+            integer(c_int),         intent(in), value :: quality
+            logical(c_bool)                           :: img_save_jpg
         end function img_save_jpg
 
         ! bool IMG_SaveJPG_IO(SDL_Surface *surface, SDL_IOStream *dst, bool closeio, int quality)
@@ -982,9 +982,9 @@ module sdl3_image
         function img_save_png(surface, file) bind(c, name='IMG_SavePNG')
             import :: c_bool, c_char, c_ptr
             implicit none
-            type(c_ptr),       intent(in), value :: surface
-            character(c_char), intent(in)        :: file
-            logical(c_bool)                      :: img_save_png
+            type(c_ptr),            intent(in), value :: surface
+            character(kind=c_char), intent(in)        :: file
+            logical(c_bool)                           :: img_save_png
         end function img_save_png
 
         ! bool IMG_SavePNG_IO(SDL_Surface *surface, SDL_IOStream *dst, bool closeio)
@@ -1001,9 +1001,9 @@ module sdl3_image
         function img_save_tga(surface, file) bind(c, name='IMG_SaveTGA')
             import :: c_bool, c_char, c_ptr
             implicit none
-            type(c_ptr),       intent(in), value :: surface
-            character(c_char), intent(in)        :: file
-            logical(c_bool)                      :: img_save_tga
+            type(c_ptr),            intent(in), value :: surface
+            character(kind=c_char), intent(in)        :: file
+            logical(c_bool)                           :: img_save_tga
         end function img_save_tga
 
         ! bool IMG_SaveTGA_IO(SDL_Surface *surface, SDL_IOStream *dst, bool closeio)
@@ -1020,21 +1020,21 @@ module sdl3_image
         function img_save_typed_io(surface, dst, close_io, type) bind(c, name='IMG_SaveTyped_IO')
             import :: c_bool, c_char, c_ptr
             implicit none
-            type(c_ptr),       intent(in), value :: surface
-            type(c_ptr),       intent(in), value :: dst
-            logical(c_bool),   intent(in), value :: close_io
-            character(c_char), intent(in)        :: type
-            logical(c_bool)                      :: img_save_typed_io
+            type(c_ptr),            intent(in), value :: surface
+            type(c_ptr),            intent(in), value :: dst
+            logical(c_bool),        intent(in), value :: close_io
+            character(kind=c_char), intent(in)        :: type
+            logical(c_bool)                           :: img_save_typed_io
         end function img_save_typed_io
 
         ! bool IMG_SaveWEBP(SDL_Surface *surface, const char *file, float quality)
         function img_save_webp(surface, file, quality) bind(c, name='IMG_SaveWEBP')
             import :: c_bool, c_char, c_float, c_ptr
             implicit none
-            type(c_ptr),       intent(in), value :: surface
-            character(c_char), intent(in)        :: file
-            real(c_float),     intent(in), value :: quality
-            logical(c_bool)                      :: img_save_webp
+            type(c_ptr),            intent(in), value :: surface
+            character(kind=c_char), intent(in)        :: file
+            real(c_float),          intent(in), value :: quality
+            logical(c_bool)                           :: img_save_webp
         end function img_save_webp
 
         ! bool IMG_SaveWEBPAnimation_IO(IMG_Animation *anim, SDL_IOStream *dst, bool closeio, int quality)
@@ -1063,7 +1063,7 @@ module sdl3_image
         function img_version() bind(c, name='IMG_Version')
             import :: c_int
             implicit none
-            integer(c_int) :: img_version
+            integer(c_int)   :: img_version
         end function img_version
     end interface
 end module sdl3_image

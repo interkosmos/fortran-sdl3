@@ -741,9 +741,9 @@ module sdl3_events
         function sdl_add_event_watch(filter, user_data) bind(c, name='SDL_AddEventWatch')
             import :: c_bool, c_ptr, sdl_event_filter
             implicit none
-            procedure(sdl_event_filter), bind(c) :: filter
-            type(c_ptr), intent(in), value       :: user_data
-            logical(c_bool)                      :: sdl_add_event_watch
+            procedure(sdl_event_filter), bind(c)           :: filter
+            type(c_ptr),                 intent(in), value :: user_data
+            logical(c_bool)                                :: sdl_add_event_watch
         end function sdl_add_event_watch
 
         ! bool SDL_EventEnabled(Uint32 type)
@@ -758,8 +758,8 @@ module sdl3_events
         subroutine sdl_filter_events(filter, user_data) bind(c, name='SDL_FilterEvents')
             import :: c_ptr, sdl_event_filter
             implicit none
-            procedure(sdl_event_filter), bind(c) :: filter
-            type(c_ptr), intent(in), value       :: user_data
+            procedure(sdl_event_filter), bind(c)           :: filter
+            type(c_ptr),                 intent(in), value :: user_data
         end subroutine sdl_filter_events
 
         ! void SDL_FlushEvent(Uint32 type)
@@ -781,19 +781,19 @@ module sdl3_events
         function sdl_get_event_description(event, buf, buf_len) bind(c, name='SDL_GetEventDescription')
             import :: c_char, c_int, sdl_event
             implicit none
-            type(sdl_event),   intent(in)        :: event
-            character(c_char), intent(inout)     :: buf
-            integer(c_int),    intent(in), value :: buf_len
-            integer(c_int)                       :: sdl_get_event_description
+            type(sdl_event),        intent(in)        :: event
+            character(kind=c_char), intent(inout)     :: buf
+            integer(c_int),         intent(in), value :: buf_len
+            integer(c_int)                            :: sdl_get_event_description
         end function sdl_get_event_description
 
         ! bool SDL_GetEventFilter(SDL_EventFilter *filter, void **userdata)
         function sdl_get_event_filter(filter, user_data) bind(c, name='SDL_GetEventFilter')
             import :: c_bool, c_funptr, c_ptr
             implicit none
-            type(c_funptr), intent(out) :: filter
-            type(c_ptr),    intent(out) :: user_data
-            logical(c_bool)             :: sdl_get_event_filter
+            type(c_funptr),  intent(out) :: filter
+            type(c_ptr),     intent(out) :: user_data
+            logical(c_bool)              :: sdl_get_event_filter
         end function sdl_get_event_filter
 
         ! SDL_Window *SDL_GetWindowFromEvent(const SDL_Event *event)
@@ -857,16 +857,16 @@ module sdl3_events
         function sdl_register_events(num_events) bind(c, name='SDL_RegisterEvents')
             import :: c_int, uint32
             implicit none
-            integer(c_int), intent(in), value :: num_events
-            integer(uint32)                   :: sdl_register_events
+            integer(c_int),  intent(in), value :: num_events
+            integer(uint32)                    :: sdl_register_events
         end function sdl_register_events
 
         ! void SDL_RemoveEventWatch(SDL_EventFilter filter, void *userdata)
         subroutine sdl_remove_event_watch(filter, user_data) bind(c, name='SDL_RemoveEventWatch')
             import :: c_ptr, sdl_event_filter
             implicit none
-            procedure(sdl_event_filter), bind(c) :: filter
-            type(c_ptr), intent(in), value       :: user_data
+            procedure(sdl_event_filter), bind(c)           :: filter
+            type(c_ptr),                 intent(in), value :: user_data
         end subroutine sdl_remove_event_watch
 
         ! void SDL_SetEventEnabled(Uint32 type, bool enabled)
@@ -881,8 +881,8 @@ module sdl3_events
         subroutine sdl_set_event_filter(filter, user_data) bind(c, name='SDL_SetEventFilter')
             import :: c_ptr, sdl_event_filter
             implicit none
-            procedure(sdl_event_filter), bind(c) :: filter
-            type(c_ptr), intent(in), value       :: user_data
+            procedure(sdl_event_filter), bind(c)           :: filter
+            type(c_ptr),                 intent(in), value :: user_data
         end subroutine sdl_set_event_filter
 
         ! bool SDL_WaitEvent(SDL_Event *event)

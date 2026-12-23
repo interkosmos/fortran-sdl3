@@ -76,7 +76,7 @@ module sdl3_log
         function sdl_get_default_log_output_function() bind(c, name='SDL_GetDefaultLogOutputFunction')
             import :: c_funptr
             implicit none
-            type(c_funptr) :: sdl_get_default_log_output_function
+            type(c_funptr)   :: sdl_get_default_log_output_function
         end function sdl_get_default_log_output_function
 
         ! void SDL_GetLogOutputFunction(SDL_LogOutputFunction *callback, void **userdata)
@@ -99,72 +99,72 @@ module sdl3_log
         subroutine sdl_log_critical_(category, message) bind(c, name='SDL_LogCritical_')
             import :: c_char, c_int
             implicit none
-            integer(c_int),    intent(in), value :: category
-            character(c_char), intent(in)        :: message
+            integer(c_int),         intent(in), value :: category
+            character(kind=c_char), intent(in)        :: message
         end subroutine sdl_log_critical_
 
         ! void SDL_LogDebug_(int category, const char *message)
         subroutine sdl_log_debug_(category, message) bind(c, name='SDL_LogDebug_')
             import :: c_char, c_int
             implicit none
-            integer(c_int),    intent(in), value :: category
-            character(c_char), intent(in)        :: message
+            integer(c_int),         intent(in), value :: category
+            character(kind=c_char), intent(in)        :: message
         end subroutine sdl_log_debug_
 
         ! void SDL_LogError_(int category, const char *message)
         subroutine sdl_log_error_(category, message) bind(c, name='SDL_LogError_')
             import :: c_char, c_int
             implicit none
-            integer(c_int),    intent(in), value :: category
-            character(c_char), intent(in)        :: message
+            integer(c_int),         intent(in), value :: category
+            character(kind=c_char), intent(in)        :: message
         end subroutine sdl_log_error_
 
         ! void SDL_LogInfo_(int category, const char *message)
         subroutine sdl_log_info_(category, message) bind(c, name='SDL_LogInfo_')
             import :: c_char, c_int
             implicit none
-            integer(c_int),    intent(in), value :: category
-            character(c_char), intent(in)        :: message
+            integer(c_int),         intent(in), value :: category
+            character(kind=c_char), intent(in)        :: message
         end subroutine sdl_log_info_
 
         ! void SDL_LogMessage_(int category, SDL_LogPriority priority, const char *message)
         subroutine sdl_log_message_(category, priority, message) bind(c, name='SDL_LogMessage_')
             import :: c_char, c_int
             implicit none
-            integer(c_int),    intent(in), value :: category
-            integer(c_int),    intent(in), value :: priority
-            character(c_char), intent(in)        :: message
+            integer(c_int),         intent(in), value :: category
+            integer(c_int),         intent(in), value :: priority
+            character(kind=c_char), intent(in)        :: message
         end subroutine sdl_log_message_
 
         ! void SDL_LogTrace_(int category, const char *message)
         subroutine sdl_log_trace_(category, message) bind(c, name='SDL_LogTrace_')
             import :: c_char, c_int
             implicit none
-            integer(c_int),    intent(in), value :: category
-            character(c_char), intent(in)        :: message
+            integer(c_int),         intent(in), value :: category
+            character(kind=c_char), intent(in)        :: message
         end subroutine sdl_log_trace_
 
         ! void SDL_LogVerbose_(int category, const char *message)
         subroutine sdl_log_verbose_(category, message) bind(c, name='SDL_LogVerbose_')
             import :: c_char, c_int
             implicit none
-            integer(c_int),    intent(in), value :: category
-            character(c_char), intent(in)        :: message
+            integer(c_int),         intent(in), value :: category
+            character(kind=c_char), intent(in)        :: message
         end subroutine sdl_log_verbose_
 
         ! void SDL_LogWarn_(int category, const char *message)
         subroutine sdl_log_warn_(category, message) bind(c, name='SDL_LogWarn_')
             import :: c_char, c_int
             implicit none
-            integer(c_int),    intent(in), value :: category
-            character(c_char), intent(in)        :: message
+            integer(c_int),         intent(in), value :: category
+            character(kind=c_char), intent(in)        :: message
         end subroutine sdl_log_warn_
 
         ! void SDL_Log_(const char *message)
         subroutine sdl_log_(message) bind(c, name='SDL_Log_')
             import :: c_char
             implicit none
-            character(c_char), intent(in) :: message
+            character(kind=c_char), intent(in) :: message
         end subroutine sdl_log_
 
         ! void SDL_ResetLogPriorities(void)
@@ -198,9 +198,9 @@ module sdl3_log
         function sdl_set_log_priority_prefix(priority, prefix) bind(c, name='SDL_SetLogPriorityPrefix')
             import :: c_bool, c_char, c_int
             implicit none
-            integer(c_int),    intent(in), value :: priority
-            character(c_char), intent(in)        :: prefix
-            logical(c_bool)                      :: sdl_set_log_priority_prefix
+            integer(c_int),         intent(in), value :: priority
+            character(kind=c_char), intent(in)        :: prefix
+            logical(c_bool)                           :: sdl_set_log_priority_prefix
         end function sdl_set_log_priority_prefix
     end interface
 

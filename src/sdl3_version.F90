@@ -14,14 +14,14 @@ module sdl3_version
         function sdl_get_revision_() bind(c, name='SDL_GetRevision')
             import :: c_ptr
             implicit none
-            type(c_ptr) :: sdl_get_revision_
+            type(c_ptr)   :: sdl_get_revision_
         end function sdl_get_revision_
 
         ! int SDL_GetVersion(void)
         function sdl_get_version() bind(c, name='SDL_GetVersion')
             import :: c_int
             implicit none
-            integer(c_int) :: sdl_get_version
+            integer(c_int)   :: sdl_get_version
         end function sdl_get_version
     end interface
 

@@ -1116,7 +1116,7 @@ module sdl3_gpu
             implicit none
             integer(sdl_gpu_shader_format), intent(in), value :: format_flags
             logical(c_bool),                intent(in), value :: debug_mode
-            character(c_char),              intent(in)        :: name
+            character(kind=c_char),         intent(in)        :: name
             type(c_ptr)                                       :: sdl_create_gpu_device
         end function sdl_create_gpu_device
 
@@ -1294,7 +1294,7 @@ module sdl3_gpu
             import :: c_bool, c_char, sdl_gpu_shader_format
             implicit none
             integer(sdl_gpu_shader_format), intent(in), value :: format_flags
-            character(c_char),              intent(in)        :: name
+            character(kind=c_char),         intent(in)        :: name
             logical(c_bool)                                   :: sdl_gpu_supports_shader_formats
         end function sdl_gpu_supports_shader_formats
 
@@ -1321,10 +1321,10 @@ module sdl3_gpu
         function sdl_gpu_texture_supports_sample_count(device, format, sample_count) bind(c, name='SDL_GPUTextureSupportsSampleCount')
             import :: c_bool, c_int, c_ptr
             implicit none
-            type(c_ptr),    intent(in), value :: device
-            integer(c_int), intent(in), value :: format
-            integer(c_int), intent(in), value :: sample_count
-            logical(c_bool)                   :: sdl_gpu_texture_supports_sample_count
+            type(c_ptr),     intent(in), value :: device
+            integer(c_int),  intent(in), value :: format
+            integer(c_int),  intent(in), value :: sample_count
+            logical(c_bool)                    :: sdl_gpu_texture_supports_sample_count
         end function sdl_gpu_texture_supports_sample_count
 
         ! void SDL_GenerateMipmapsForGPUTexture(SDL_GPUCommandBuffer *command_buffer, SDL_GPUTexture *texture)
@@ -1347,8 +1347,8 @@ module sdl3_gpu
         function sdl_get_gpu_device_properties(device) bind(c, name='SDL_GetGPUDeviceProperties')
             import :: c_ptr, sdl_properties_id
             implicit none
-            type(c_ptr), intent(in), value :: device
-            integer(sdl_properties_id)     :: sdl_get_gpu_device_properties
+            type(c_ptr),                intent(in), value :: device
+            integer(sdl_properties_id)                    :: sdl_get_gpu_device_properties
         end function sdl_get_gpu_device_properties
 
         ! const char *SDL_GetGPUDriver(int index)
@@ -1363,17 +1363,17 @@ module sdl3_gpu
         function sdl_get_gpu_shader_formats(device) bind(c, name='SDL_GetGPUShaderFormats')
             import :: c_ptr, sdl_gpu_shader_format
             implicit none
-            type(c_ptr), intent(in), value :: device
-            integer(sdl_gpu_shader_format) :: sdl_get_gpu_shader_formats
+            type(c_ptr),                    intent(in), value :: device
+            integer(sdl_gpu_shader_format)                    :: sdl_get_gpu_shader_formats
         end function sdl_get_gpu_shader_formats
 
         ! SDL_GPUTextureFormat SDL_GetGPUSwapchainTextureFormat(SDL_GPUDevice *device, SDL_Window *window)
         function sdl_get_gpu_swapchain_texture_format(device, window) bind(c, name='SDL_GetGPUSwapchainTextureFormat')
             import :: c_int, c_ptr
             implicit none
-            type(c_ptr), intent(in), value :: device
-            type(c_ptr), intent(in), value :: window
-            integer(c_int)                 :: sdl_get_gpu_swapchain_texture_format
+            type(c_ptr),    intent(in), value :: device
+            type(c_ptr),    intent(in), value :: window
+            integer(c_int)                    :: sdl_get_gpu_swapchain_texture_format
         end function sdl_get_gpu_swapchain_texture_format
 
         ! SDL_GPUTextureFormat SDL_GetGPUTextureFormatFromPixelFormat(SDL_PixelFormat format)
@@ -1388,7 +1388,7 @@ module sdl3_gpu
         function sdl_get_num_gpu_drivers() bind(c, name='SDL_GetNumGPUDrivers')
             import :: c_int
             implicit none
-            integer(c_int) :: sdl_get_num_gpu_drivers
+            integer(c_int)   :: sdl_get_num_gpu_drivers
         end function sdl_get_num_gpu_drivers
 
         ! SDL_PixelFormat SDL_GetPixelFormatFromGPUTextureFormat(SDL_GPUTextureFormat format)
@@ -1403,8 +1403,8 @@ module sdl3_gpu
         subroutine sdl_insert_gpu_debug_label(command_buffer, text) bind(c, name='SDL_InsertGPUDebugLabel')
             import :: c_char, c_ptr
             implicit none
-            type(c_ptr),       intent(in), value :: command_buffer
-            character(c_char), intent(in)        :: text
+            type(c_ptr),            intent(in), value :: command_buffer
+            character(kind=c_char), intent(in)        :: text
         end subroutine sdl_insert_gpu_debug_label
 
         ! void *SDL_MapGPUTransferBuffer(SDL_GPUDevice *device, SDL_GPUTransferBuffer *transfer_buffer, bool cycle)
@@ -1438,8 +1438,8 @@ module sdl3_gpu
         subroutine sdl_push_gpu_debug_group(command_buffer, name) bind(c, name='SDL_PushGPUDebugGroup')
             import :: c_char, c_ptr
             implicit none
-            type(c_ptr),       intent(in), value :: command_buffer
-            character(c_char), intent(in)        :: name
+            type(c_ptr),            intent(in), value :: command_buffer
+            character(kind=c_char), intent(in)        :: name
         end subroutine sdl_push_gpu_debug_group
 
         ! void SDL_PushGPUFragmentUniformData(SDL_GPUCommandBuffer *command_buffer, Uint32 slot_index, const void *data, Uint32 length)
@@ -1466,9 +1466,9 @@ module sdl3_gpu
         function sdl_query_gpu_fence(device, fence) bind(c, name='SDL_QueryGPUFence')
             import :: c_bool, c_ptr
             implicit none
-            type(c_ptr), intent(in), value :: device
-            type(c_ptr), intent(in), value :: fence
-            logical(c_bool)                :: sdl_query_gpu_fence
+            type(c_ptr),     intent(in), value :: device
+            type(c_ptr),     intent(in), value :: fence
+            logical(c_bool)                    :: sdl_query_gpu_fence
         end function sdl_query_gpu_fence
 
         ! void SDL_ReleaseGPUBuffer(SDL_GPUDevice *device, SDL_GPUBuffer *buffer)
@@ -1564,9 +1564,9 @@ module sdl3_gpu
         subroutine sdl_set_gpu_buffer_name(device, buffer, text) bind(c, name='SDL_SetGPUBufferName')
             import :: c_char, c_ptr
             implicit none
-            type(c_ptr),       intent(in), value :: device
-            type(c_ptr),       intent(in), value :: buffer
-            character(c_char), intent(in)        :: text
+            type(c_ptr),            intent(in), value :: device
+            type(c_ptr),            intent(in), value :: buffer
+            character(kind=c_char), intent(in)        :: text
         end subroutine sdl_set_gpu_buffer_name
 
         ! void SDL_SetGPUScissor(SDL_GPURenderPass *render_pass, const SDL_Rect *scissor)
@@ -1589,20 +1589,20 @@ module sdl3_gpu
         function sdl_set_gpu_swapchain_parameters(device, window, swapchain_composition, present_mode) bind(c, name='SDL_SetGPUSwapchainParameters')
             import :: c_bool, c_int, c_ptr
             implicit none
-            type(c_ptr),    intent(in), value :: device
-            type(c_ptr),    intent(in), value :: window
-            integer(c_int), intent(in), value :: swapchain_composition
-            integer(c_int), intent(in), value :: present_mode
-            logical(c_bool)                   :: sdl_set_gpu_swapchain_parameters
+            type(c_ptr),     intent(in), value :: device
+            type(c_ptr),     intent(in), value :: window
+            integer(c_int),  intent(in), value :: swapchain_composition
+            integer(c_int),  intent(in), value :: present_mode
+            logical(c_bool)                    :: sdl_set_gpu_swapchain_parameters
         end function sdl_set_gpu_swapchain_parameters
 
         ! void SDL_SetGPUTextureName(SDL_GPUDevice *device, SDL_GPUTexture *texture, const char *text)
         subroutine sdl_set_gpu_texture_name(device, texture, text) bind(c, name='SDL_SetGPUTextureName')
             import :: c_char, c_ptr
             implicit none
-            type(c_ptr),       intent(in), value :: device
-            type(c_ptr),       intent(in), value :: texture
-            character(c_char), intent(in)        :: text
+            type(c_ptr),            intent(in), value :: device
+            type(c_ptr),            intent(in), value :: texture
+            character(kind=c_char), intent(in)        :: text
         end subroutine sdl_set_gpu_texture_name
 
         ! void SDL_SetGPUViewport(SDL_GPURenderPass *render_pass, const SDL_GPUViewport *viewport)
@@ -1617,8 +1617,8 @@ module sdl3_gpu
         function sdl_submit_gpu_command_buffer(command_buffer) bind(c, name='SDL_SubmitGPUCommandBuffer')
             import :: c_bool, c_ptr
             implicit none
-            type(c_ptr), intent(in), value :: command_buffer
-            logical(c_bool)                :: sdl_submit_gpu_command_buffer
+            type(c_ptr),     intent(in), value :: command_buffer
+            logical(c_bool)                    :: sdl_submit_gpu_command_buffer
         end function sdl_submit_gpu_command_buffer
 
         ! SDL_GPUFence *SDL_SubmitGPUCommandBufferAndAcquireFence(SDL_GPUCommandBuffer *command_buffer)
@@ -1683,37 +1683,37 @@ module sdl3_gpu
         function sdl_wait_for_gpu_idle(device) bind(c, name='SDL_WaitForGPUIdle')
             import :: c_bool, c_ptr
             implicit none
-            type(c_ptr), intent(in), value :: device
-            logical(c_bool)                :: sdl_wait_for_gpu_idle
+            type(c_ptr),     intent(in), value :: device
+            logical(c_bool)                    :: sdl_wait_for_gpu_idle
         end function sdl_wait_for_gpu_idle
 
         ! bool SDL_WaitForGPUSwapchain(SDL_GPUDevice *device, SDL_Window *window)
         function sdl_wait_for_gpu_swapchain(device, window) bind(c, name='SDL_WaitForGPUSwapchain')
             import :: c_bool, c_ptr
             implicit none
-            type(c_ptr), intent(in), value :: device
-            type(c_ptr), intent(in), value :: window
-            logical(c_bool)                :: sdl_wait_for_gpu_swapchain
+            type(c_ptr),     intent(in), value :: device
+            type(c_ptr),     intent(in), value :: window
+            logical(c_bool)                    :: sdl_wait_for_gpu_swapchain
         end function sdl_wait_for_gpu_swapchain
 
         ! bool SDL_WindowSupportsGPUPresentMode(SDL_GPUDevice *device, SDL_Window *window, SDL_GPUPresentMode present_mode)
         function sdl_window_supports_gpu_present_mode(device, window, present_mode) bind(c, name='SDL_WindowSupportsGPUPresentMode')
             import :: c_bool, c_int, c_ptr
             implicit none
-            type(c_ptr),    intent(in), value :: device
-            type(c_ptr),    intent(in), value :: window
-            integer(c_int), intent(in), value :: present_mode
-            logical(c_bool)                   :: sdl_window_supports_gpu_present_mode
+            type(c_ptr),     intent(in), value :: device
+            type(c_ptr),     intent(in), value :: window
+            integer(c_int),  intent(in), value :: present_mode
+            logical(c_bool)                    :: sdl_window_supports_gpu_present_mode
         end function sdl_window_supports_gpu_present_mode
 
         ! bool SDL_WindowSupportsGPUSwapchainComposition(SDL_GPUDevice *device, SDL_Window *window, SDL_GPUSwapchainComposition swapchain_composition)
         function sdl_window_supports_gpu_swapchain_composition(device, window, swapchain_composition) bind(c, name='SDL_WindowSupportsGPUSwapchainComposition')
             import :: c_bool, c_int, c_ptr
             implicit none
-            type(c_ptr),    intent(in), value :: device
-            type(c_ptr),    intent(in), value :: window
-            integer(c_int), intent(in), value :: swapchain_composition
-            logical(c_bool)                   :: sdl_window_supports_gpu_swapchain_composition
+            type(c_ptr),     intent(in), value :: device
+            type(c_ptr),     intent(in), value :: window
+            integer(c_int),  intent(in), value :: swapchain_composition
+            logical(c_bool)                    :: sdl_window_supports_gpu_swapchain_composition
         end function sdl_window_supports_gpu_swapchain_composition
     end interface
 end module sdl3_gpu

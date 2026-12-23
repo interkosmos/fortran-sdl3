@@ -333,9 +333,9 @@ module sdl3_render
         function sdl_create_renderer(window, name) bind(c, name='SDL_CreateRenderer')
             import :: c_char, c_ptr
             implicit none
-            type(c_ptr),       intent(in), value :: window
-            character(c_char), intent(in)        :: name
-            type(c_ptr)                          :: sdl_create_renderer
+            type(c_ptr),            intent(in), value :: window
+            character(kind=c_char), intent(in)        :: name
+            type(c_ptr)                               :: sdl_create_renderer
         end function sdl_create_renderer
 
         ! SDL_Renderer *SDL_CreateRendererWithProperties(SDL_PropertiesID props)
@@ -388,7 +388,7 @@ module sdl3_render
         function sdl_create_window_and_renderer(title, width, height, window_flags, window, renderer) bind(c, name='SDL_CreateWindowAndRenderer')
             import :: c_bool, c_char, c_int, c_ptr, sdl_window_flags
             implicit none
-            character(c_char),         intent(in)        :: title
+            character(kind=c_char),    intent(in)        :: title
             integer(c_int),            intent(in), value :: width
             integer(c_int),            intent(in), value :: height
             integer(sdl_window_flags), intent(in), value :: window_flags
@@ -422,27 +422,27 @@ module sdl3_render
         function sdl_flush_renderer(renderer) bind(c, name='SDL_FlushRenderer')
             import :: c_bool, c_ptr
             implicit none
-            type(c_ptr), intent(in), value :: renderer
-            logical(c_bool)                :: sdl_flush_renderer
+            type(c_ptr),     intent(in), value :: renderer
+            logical(c_bool)                    :: sdl_flush_renderer
         end function sdl_flush_renderer
 
         ! bool SDL_GetCurrentRenderOutputSize(SDL_Renderer *renderer, int *w, int *h)
         function sdl_get_current_render_output_size(renderer, w, h) bind(c, name='SDL_GetCurrentRenderOutputSize')
             import :: c_bool, c_int, c_ptr
             implicit none
-            type(c_ptr),    intent(in), value :: renderer
-            integer(c_int), intent(out)       :: w
-            integer(c_int), intent(out)       :: h
-            logical(c_bool)                   :: sdl_get_current_render_output_size
+            type(c_ptr),     intent(in), value :: renderer
+            integer(c_int),  intent(out)       :: w
+            integer(c_int),  intent(out)       :: h
+            logical(c_bool)                    :: sdl_get_current_render_output_size
         end function sdl_get_current_render_output_size
 
         ! bool SDL_GetDefaultTextureScaleMode(SDL_Renderer *renderer, SDL_ScaleMode *scale_mode)
         function sdl_get_default_texture_scale_mode(renderer, scale_mode) bind(c, name='SDL_GetDefaultTextureScaleMode')
             import :: c_bool, c_int, c_ptr
             implicit none
-            type(c_ptr),    intent(in), value :: renderer
-            integer(c_int), intent(out)       :: scale_mode
-            logical(c_bool)                   :: sdl_get_default_texture_scale_mode
+            type(c_ptr),     intent(in), value :: renderer
+            integer(c_int),  intent(out)       :: scale_mode
+            logical(c_bool)                    :: sdl_get_default_texture_scale_mode
         end function sdl_get_default_texture_scale_mode
 
         ! SDL_GPUDevice *SDL_GetGPURendererDevice(SDL_Renderer *renderer)
@@ -457,25 +457,25 @@ module sdl3_render
         function sdl_get_num_render_drivers() bind(c, name='SDL_GetNumRenderDrivers')
             import :: c_int
             implicit none
-            integer(c_int) :: sdl_get_num_render_drivers
+            integer(c_int)   :: sdl_get_num_render_drivers
         end function sdl_get_num_render_drivers
 
         ! bool SDL_GetRenderClipRect(SDL_Renderer *renderer, SDL_Rect *rect)
         function sdl_get_render_clip_rect(renderer, rect) bind(c, name='SDL_GetRenderClipRect')
             import :: c_bool, c_ptr, sdl_rect
             implicit none
-            type(c_ptr),    intent(in), value :: renderer
-            type(sdl_rect), intent(out)       :: rect
-            logical(c_bool)                   :: sdl_get_render_clip_rect
+            type(c_ptr),     intent(in), value :: renderer
+            type(sdl_rect),  intent(out)       :: rect
+            logical(c_bool)                    :: sdl_get_render_clip_rect
         end function sdl_get_render_clip_rect
 
         ! bool SDL_GetRenderColorScale(SDL_Renderer *renderer, float *scale)
         function sdl_get_render_color_scale(renderer, scale) bind(c, name='SDL_GetRenderColorScale')
             import :: c_bool, c_float, c_ptr
             implicit none
-            type(c_ptr),   intent(in), value :: renderer
-            real(c_float), intent(out)       :: scale
-            logical(c_bool)                  :: sdl_get_render_color_scale
+            type(c_ptr),     intent(in), value :: renderer
+            real(c_float),   intent(out)       :: scale
+            logical(c_bool)                    :: sdl_get_render_color_scale
         end function sdl_get_render_color_scale
 
         ! bool SDL_GetRenderDrawBlendMode(SDL_Renderer *renderer, SDL_BlendMode *blendMode)
@@ -491,24 +491,24 @@ module sdl3_render
         function sdl_get_render_draw_color(renderer, r, g, b, a) bind(c, name='SDL_GetRenderDrawColor')
             import :: c_bool, c_ptr, uint8
             implicit none
-            type(c_ptr),    intent(in), value :: renderer
-            integer(uint8), intent(out)       :: r
-            integer(uint8), intent(out)       :: g
-            integer(uint8), intent(out)       :: b
-            integer(uint8), intent(out)       :: a
-            logical(c_bool)                   :: sdl_get_render_draw_color
+            type(c_ptr),     intent(in), value :: renderer
+            integer(uint8),  intent(out)       :: r
+            integer(uint8),  intent(out)       :: g
+            integer(uint8),  intent(out)       :: b
+            integer(uint8),  intent(out)       :: a
+            logical(c_bool)                    :: sdl_get_render_draw_color
         end function sdl_get_render_draw_color
 
         ! bool SDL_GetRenderDrawColorFloat(SDL_Renderer *renderer, float *r, float *g, float *b, float *a)
         function sdl_get_render_draw_color_float(renderer, r, g, b, a) bind(c, name='SDL_GetRenderDrawColorFloat')
             import :: c_bool, c_float, c_ptr
             implicit none
-            type(c_ptr),   intent(in), value :: renderer
-            real(c_float), intent(out)       :: r
-            real(c_float), intent(out)       :: g
-            real(c_float), intent(out)       :: b
-            real(c_float), intent(out)       :: a
-            logical(c_bool)                  :: sdl_get_render_draw_color_float
+            type(c_ptr),     intent(in), value :: renderer
+            real(c_float),   intent(out)       :: r
+            real(c_float),   intent(out)       :: g
+            real(c_float),   intent(out)       :: b
+            real(c_float),   intent(out)       :: a
+            logical(c_bool)                    :: sdl_get_render_draw_color_float
         end function sdl_get_render_draw_color_float
 
         ! const char *SDL_GetRenderDriver(int index)
@@ -523,11 +523,11 @@ module sdl3_render
         function sdl_get_render_logical_presentation(renderer, w, h, mode) bind(c, name='SDL_GetRenderLogicalPresentation')
             import :: c_bool, c_int, c_ptr
             implicit none
-            type(c_ptr),    intent(in), value :: renderer
-            integer(c_int), intent(out)       :: w
-            integer(c_int), intent(out)       :: h
-            integer(c_int), intent(out)       :: mode
-            logical(c_bool)                   :: sdl_get_render_logical_presentation
+            type(c_ptr),     intent(in), value :: renderer
+            integer(c_int),  intent(out)       :: w
+            integer(c_int),  intent(out)       :: h
+            integer(c_int),  intent(out)       :: mode
+            logical(c_bool)                    :: sdl_get_render_logical_presentation
         end function sdl_get_render_logical_presentation
 
         ! bool SDL_GetRenderLogicalPresentationRect(SDL_Renderer *renderer, SDL_FRect *rect)
@@ -559,29 +559,29 @@ module sdl3_render
         function sdl_get_render_output_size(renderer, w, h) bind(c, name='SDL_GetRenderOutputSize')
             import :: c_bool, c_int, c_ptr
             implicit none
-            type(c_ptr),    intent(in), value :: renderer
-            integer(c_int), intent(out)       :: w
-            integer(c_int), intent(out)       :: h
-            logical(c_bool)                   :: sdl_get_render_output_size
+            type(c_ptr),     intent(in), value :: renderer
+            integer(c_int),  intent(out)       :: w
+            integer(c_int),  intent(out)       :: h
+            logical(c_bool)                    :: sdl_get_render_output_size
         end function sdl_get_render_output_size
 
         ! bool SDL_GetRenderSafeArea(SDL_Renderer *renderer, SDL_Rect *rect)
         function sdl_get_render_safe_area(renderer, rect) bind(c, name='SDL_GetRenderSafeArea')
             import :: c_bool, c_ptr, sdl_rect
             implicit none
-            type(c_ptr),    intent(in), value :: renderer
-            type(sdl_rect), intent(out)       :: rect
-            logical(c_bool)                   :: sdl_get_render_safe_area
+            type(c_ptr),     intent(in), value :: renderer
+            type(sdl_rect),  intent(out)       :: rect
+            logical(c_bool)                    :: sdl_get_render_safe_area
         end function sdl_get_render_safe_area
 
         ! bool SDL_GetRenderScale(SDL_Renderer *renderer, float *scaleX, float *scaleY)
         function sdl_get_render_scale(renderer, scale_x, scale_y) bind(c, name='SDL_GetRenderScale')
             import :: c_bool, c_float, c_ptr
             implicit none
-            type(c_ptr),   intent(in), value :: renderer
-            real(c_float), intent(out)       :: scale_x
-            real(c_float), intent(out)       :: scale_y
-            logical(c_bool)                  :: sdl_get_render_scale
+            type(c_ptr),     intent(in), value :: renderer
+            real(c_float),   intent(out)       :: scale_x
+            real(c_float),   intent(out)       :: scale_y
+            logical(c_bool)                    :: sdl_get_render_scale
         end function sdl_get_render_scale
 
         ! SDL_Texture *SDL_GetRenderTarget(SDL_Renderer *renderer)
@@ -596,28 +596,28 @@ module sdl3_render
         function sdl_get_render_texture_address_mode(renderer, u_mode, v_mode) bind(c, name='SDL_GetRenderTextureAddressMode')
             import :: c_bool, c_int, c_ptr
             implicit none
-            type(c_ptr),    intent(in), value :: renderer
-            integer(c_int), intent(out)       :: u_mode
-            integer(c_int), intent(out)       :: v_mode
-            logical(c_bool)                   :: sdl_get_render_texture_address_mode
+            type(c_ptr),     intent(in), value :: renderer
+            integer(c_int),  intent(out)       :: u_mode
+            integer(c_int),  intent(out)       :: v_mode
+            logical(c_bool)                    :: sdl_get_render_texture_address_mode
         end function sdl_get_render_texture_address_mode
 
         ! bool SDL_GetRenderVSync(SDL_Renderer *renderer, int *vsync)
         function sdl_get_render_vsync(renderer, vsync) bind(c, name='SDL_GetRenderVSync')
             import :: c_bool, c_int, c_ptr
             implicit none
-            type(c_ptr),    intent(in), value :: renderer
-            integer(c_int), intent(out)       :: vsync
-            logical(c_bool)                   :: sdl_get_render_vsync
+            type(c_ptr),     intent(in), value :: renderer
+            integer(c_int),  intent(out)       :: vsync
+            logical(c_bool)                    :: sdl_get_render_vsync
         end function sdl_get_render_vsync
 
         ! bool SDL_GetRenderViewport(SDL_Renderer *renderer, SDL_Rect *rect)
         function sdl_get_render_viewport(renderer, rect) bind(c, name='SDL_GetRenderViewport')
             import :: c_bool, c_ptr, sdl_rect
             implicit none
-            type(c_ptr),    intent(in), value :: renderer
-            type(sdl_rect), intent(out)       :: rect
-            logical(c_bool)                   :: sdl_get_render_viewport
+            type(c_ptr),     intent(in), value :: renderer
+            type(sdl_rect),  intent(out)       :: rect
+            logical(c_bool)                    :: sdl_get_render_viewport
         end function sdl_get_render_viewport
 
         ! SDL_Window *SDL_GetRenderWindow(SDL_Renderer *renderer)
@@ -656,26 +656,26 @@ module sdl3_render
         function sdl_get_renderer_properties(renderer) bind(c, name='SDL_GetRendererProperties')
             import :: c_ptr, sdl_properties_id
             implicit none
-            type(c_ptr), intent(in), value :: renderer
-            integer(sdl_properties_id)     :: sdl_get_renderer_properties
+            type(c_ptr),                intent(in), value :: renderer
+            integer(sdl_properties_id)                    :: sdl_get_renderer_properties
         end function sdl_get_renderer_properties
 
         ! bool SDL_GetTextureAlphaMod(SDL_Texture *texture, Uint8 *alpha)
         function sdl_get_texture_alpha_mod(texture, alpha) bind(c, name='SDL_GetTextureAlphaMod')
             import :: c_bool, c_ptr, uint8
             implicit none
-            type(c_ptr),    intent(in), value :: texture
-            integer(uint8), intent(out)       :: alpha
-            logical(c_bool)                   :: sdl_get_texture_alpha_mod
+            type(c_ptr),     intent(in), value :: texture
+            integer(uint8),  intent(out)       :: alpha
+            logical(c_bool)                    :: sdl_get_texture_alpha_mod
         end function sdl_get_texture_alpha_mod
 
         ! bool SDL_GetTextureAlphaModFloat(SDL_Texture *texture, float *alpha)
         function sdl_get_texture_alpha_mod_float(texture, alpha) bind(c, name='SDL_GetTextureAlphaModFloat')
             import :: c_bool, c_float, c_ptr
             implicit none
-            type(c_ptr),   intent(in), value :: texture
-            real(c_float), intent(out)       :: alpha
-            logical(c_bool)                  :: sdl_get_texture_alpha_mod_float
+            type(c_ptr),     intent(in), value :: texture
+            real(c_float),   intent(out)       :: alpha
+            logical(c_bool)                    :: sdl_get_texture_alpha_mod_float
         end function sdl_get_texture_alpha_mod_float
 
         ! bool SDL_GetTextureBlendMode(SDL_Texture *texture, SDL_BlendMode *blendMode)
@@ -691,22 +691,22 @@ module sdl3_render
         function sdl_get_texture_color_mod(texture, r, g, b) bind(c, name='SDL_GetTextureColorMod')
             import :: c_bool, c_ptr, uint8
             implicit none
-            type(c_ptr),    intent(in), value :: texture
-            integer(uint8), intent(out)       :: r
-            integer(uint8), intent(out)       :: g
-            integer(uint8), intent(out)       :: b
-            logical(c_bool)                   :: sdl_get_texture_color_mod
+            type(c_ptr),     intent(in), value :: texture
+            integer(uint8),  intent(out)       :: r
+            integer(uint8),  intent(out)       :: g
+            integer(uint8),  intent(out)       :: b
+            logical(c_bool)                    :: sdl_get_texture_color_mod
         end function sdl_get_texture_color_mod
 
         ! bool SDL_GetTextureColorModFloat(SDL_Texture *texture, float *r, float *g, float *b)
         function sdl_get_texture_color_mod_float(texture, r, g, b) bind(c, name='SDL_GetTextureColorModFloat')
             import :: c_bool, c_float, c_ptr
             implicit none
-            type(c_ptr),   intent(in), value :: texture
-            real(c_float), intent(out)       :: r
-            real(c_float), intent(out)       :: g
-            real(c_float), intent(out)       :: b
-            logical(c_bool)                 :: sdl_get_texture_color_mod_float
+            type(c_ptr),     intent(in), value :: texture
+            real(c_float),   intent(out)       :: r
+            real(c_float),   intent(out)       :: g
+            real(c_float),   intent(out)       :: b
+            logical(c_bool)                    :: sdl_get_texture_color_mod_float
         end function sdl_get_texture_color_mod_float
 
         ! SDL_Palette *SDL_GetTexturePalette(SDL_Texture *texture)
@@ -721,16 +721,16 @@ module sdl3_render
         function sdl_get_texture_properties(texture) bind(c, name='SDL_GetTextureProperties')
             import :: c_ptr, sdl_properties_id
             implicit none
-            type(c_ptr), intent(in), value :: texture
-            integer(sdl_properties_id)     :: sdl_get_texture_properties
+            type(c_ptr),                intent(in), value :: texture
+            integer(sdl_properties_id)                    :: sdl_get_texture_properties
         end function sdl_get_texture_properties
 
         ! bool SDL_GetTextureScaleMode(SDL_Texture *texture, SDL_ScaleMode *scaleMode)
         function sdl_get_texture_scale_mode(texture, scale_mode) bind(c, name='SDL_GetTextureScaleMode')
             import :: c_bool, c_int, c_ptr
             implicit none
-            type(c_ptr),    intent(in), value  :: texture
-            integer(c_int), intent(out)        :: scale_mode
+            type(c_ptr),     intent(in), value :: texture
+            integer(c_int),  intent(out)       :: scale_mode
             logical(c_bool)                    :: sdl_get_texture_scale_mode
         end function sdl_get_texture_scale_mode
 
@@ -738,82 +738,82 @@ module sdl3_render
         function sdl_get_texture_size(texture, w, h) bind(c, name='SDL_GetTextureSize')
             import :: c_bool, c_float, c_ptr
             implicit none
-            type(c_ptr),   intent(in), value :: texture
-            real(c_float), intent(out)       :: w
-            real(c_float), intent(out)       :: h
-            logical(c_bool)                  :: sdl_get_texture_size
+            type(c_ptr),     intent(in), value :: texture
+            real(c_float),   intent(out)       :: w
+            real(c_float),   intent(out)       :: h
+            logical(c_bool)                    :: sdl_get_texture_size
         end function sdl_get_texture_size
 
         ! bool SDL_LockTexture(SDL_Texture *texture, const SDL_Rect *rect, void **pixels, int *pitch)
         function sdl_lock_texture(texture, rect, pixels, pitch) bind(c, name='SDL_LockTexture')
             import :: c_bool, c_int, c_ptr, sdl_rect
             implicit none
-            type(c_ptr),    intent(in), value    :: texture
-            type(sdl_rect), intent(in), optional :: rect
-            type(c_ptr),    intent(out)          :: pixels
-            integer(c_int), intent(out)          :: pitch
-            logical(c_bool)                      :: sdl_lock_texture
+            type(c_ptr),     intent(in), value    :: texture
+            type(sdl_rect),  intent(in), optional :: rect
+            type(c_ptr),     intent(out)          :: pixels
+            integer(c_int),  intent(out)          :: pitch
+            logical(c_bool)                       :: sdl_lock_texture
         end function sdl_lock_texture
 
         ! bool SDL_LockTextureToSurface(SDL_Texture *texture, const SDL_Rect *rect, SDL_Surface **surface)
         function sdl_lock_texture_to_surface(texture, rect, surface) bind(c, name='SDL_LockTextureToSurface')
             import :: c_bool, c_ptr, sdl_rect
             implicit none
-            type(c_ptr),    intent(in), value :: texture
-            type(sdl_rect), intent(in)        :: rect
-            type(c_ptr),    intent(out)       :: surface
-            logical(c_bool)                   :: sdl_lock_texture_to_surface
+            type(c_ptr),     intent(in), value :: texture
+            type(sdl_rect),  intent(in)        :: rect
+            type(c_ptr),     intent(out)       :: surface
+            logical(c_bool)                    :: sdl_lock_texture_to_surface
         end function sdl_lock_texture_to_surface
 
         ! bool SDL_RenderClear(SDL_Renderer *renderer)
         function sdl_render_clear(renderer) bind(c, name='SDL_RenderClear')
             import :: c_bool, c_ptr
             implicit none
-            type(c_ptr), intent(in), value :: renderer
-            logical(c_bool)                :: sdl_render_clear
+            type(c_ptr),     intent(in), value :: renderer
+            logical(c_bool)                    :: sdl_render_clear
         end function sdl_render_clear
 
         ! bool SDL_RenderClipEnabled(SDL_Renderer *renderer)
         function sdl_render_clip_enabled(renderer) bind(c, name='SDL_RenderClipEnabled')
             import :: c_bool, c_ptr
             implicit none
-            type(c_ptr), intent(in), value :: renderer
-            logical(c_bool)                :: sdl_render_clip_enabled
+            type(c_ptr),     intent(in), value :: renderer
+            logical(c_bool)                    :: sdl_render_clip_enabled
         end function sdl_render_clip_enabled
 
         ! bool SDL_RenderCoordinatesFromWindow(SDL_Renderer *renderer, float window_x, float window_y, float *x, float *y)
         function sdl_render_coordinates_from_window(renderer, window_x, window_y, x, y) bind(c, name='SDL_RenderCoordinatesFromWindow')
             import :: c_bool, c_float, c_ptr
             implicit none
-            type(c_ptr),   intent(in), value :: renderer
-            real(c_float), intent(in), value :: window_x
-            real(c_float), intent(in), value :: window_y
-            real(c_float), intent(out)       :: x
-            real(c_float), intent(out)       :: y
-            logical(c_bool)                  :: sdl_render_coordinates_from_window
+            type(c_ptr),     intent(in), value :: renderer
+            real(c_float),   intent(in), value :: window_x
+            real(c_float),   intent(in), value :: window_y
+            real(c_float),   intent(out)       :: x
+            real(c_float),   intent(out)       :: y
+            logical(c_bool)                    :: sdl_render_coordinates_from_window
         end function sdl_render_coordinates_from_window
 
         ! bool SDL_RenderCoordinatesToWindow(SDL_Renderer *renderer, float x, float y, float *window_x, float *window_y)
         function sdl_render_coordinates_to_window(renderer, x, y, window_x, window_y) bind(c, name='SDL_RenderCoordinatesToWindow')
             import :: c_bool, c_float, c_ptr
             implicit none
-            type(c_ptr),   intent(in), value :: renderer
-            real(c_float), intent(in), value :: x
-            real(c_float), intent(in), value :: y
-            real(c_float), intent(out)       :: window_x
-            real(c_float), intent(out)       :: window_y
-            logical(c_bool)                  :: sdl_render_coordinates_to_window
+            type(c_ptr),     intent(in), value :: renderer
+            real(c_float),   intent(in), value :: x
+            real(c_float),   intent(in), value :: y
+            real(c_float),   intent(out)       :: window_x
+            real(c_float),   intent(out)       :: window_y
+            logical(c_bool)                    :: sdl_render_coordinates_to_window
         end function sdl_render_coordinates_to_window
 
         ! bool SDL_RenderDebugText(SDL_Renderer *renderer, float x, float y, const char *str)
         function sdl_render_debug_text(renderer, x, y, str) bind(c, name='SDL_RenderDebugText')
             import :: c_bool, c_char, c_float, c_ptr
             implicit none
-            type(c_ptr),       intent(in), value :: renderer
-            real(c_float),     intent(in), value :: x
-            real(c_float),     intent(in), value :: y
-            character(c_char), intent(in)        :: str
-            logical(c_bool)                      :: sdl_render_debug_text
+            type(c_ptr),            intent(in), value :: renderer
+            real(c_float),          intent(in), value :: x
+            real(c_float),          intent(in), value :: y
+            character(kind=c_char), intent(in)        :: str
+            logical(c_bool)                           :: sdl_render_debug_text
         end function sdl_render_debug_text
 
         ! bool SDL_RenderFillRect(SDL_Renderer *renderer, const SDL_FRect *rect)
@@ -871,12 +871,12 @@ module sdl3_render
         function sdl_render_line(renderer, x1, y1, x2, y2) bind(c, name='SDL_RenderLine')
             import :: c_bool, c_float, c_ptr
             implicit none
-            type(c_ptr),   intent(in), value :: renderer
-            real(c_float), intent(in), value :: x1
-            real(c_float), intent(in), value :: y1
-            real(c_float), intent(in), value :: x2
-            real(c_float), intent(in), value :: y2
-            logical(c_bool)                  :: sdl_render_line
+            type(c_ptr),     intent(in), value :: renderer
+            real(c_float),   intent(in), value :: x1
+            real(c_float),   intent(in), value :: y1
+            real(c_float),   intent(in), value :: x2
+            real(c_float),   intent(in), value :: y2
+            logical(c_bool)                    :: sdl_render_line
         end function sdl_render_line
 
         ! bool SDL_RenderLines(SDL_Renderer *renderer, const SDL_FPoint *points, int count)
@@ -893,10 +893,10 @@ module sdl3_render
         function sdl_render_point(renderer, x, y) bind(c, name='SDL_RenderPoint')
             import :: c_bool, c_float, c_ptr
             implicit none
-            type(c_ptr),   intent(in), value :: renderer
-            real(c_float), intent(in), value :: x
-            real(c_float), intent(in), value :: y
-            logical(c_bool)                  :: sdl_render_point
+            type(c_ptr),     intent(in), value :: renderer
+            real(c_float),   intent(in), value :: x
+            real(c_float),   intent(in), value :: y
+            logical(c_bool)                    :: sdl_render_point
         end function sdl_render_point
 
         ! bool SDL_RenderPoints(SDL_Renderer *renderer, const SDL_FPoint *points, int count)
@@ -913,8 +913,8 @@ module sdl3_render
         function sdl_render_present(renderer) bind(c, name='SDL_RenderPresent')
             import :: c_bool, c_ptr
             implicit none
-            type(c_ptr), intent(in), value :: renderer
-            logical(c_bool)                :: sdl_render_present
+            type(c_ptr),     intent(in), value :: renderer
+            logical(c_bool)                    :: sdl_render_present
         end function sdl_render_present
 
         ! SDL_Surface *SDL_RenderReadPixels(SDL_Renderer *renderer, const SDL_Rect *rect)
@@ -1032,26 +1032,26 @@ module sdl3_render
         function sdl_render_viewport_set(renderer) bind(c, name='SDL_RenderViewportSet')
             import :: c_bool, c_ptr
             implicit none
-            type(c_ptr), intent(in), value :: renderer
-            logical(c_bool)                :: sdl_render_viewport_set
+            type(c_ptr),     intent(in), value :: renderer
+            logical(c_bool)                    :: sdl_render_viewport_set
         end function sdl_render_viewport_set
 
         ! bool SDL_SetDefaultTextureScaleMode(SDL_Renderer *renderer, SDL_ScaleMode scale_mode)
         function sdl_set_default_texture_scale_mode(renderer, scale_mode) bind(c, name='SDL_SetDefaultTextureScaleMode')
             import :: c_bool, c_int, c_ptr
             implicit none
-            type(c_ptr),    intent(in), value :: renderer
-            integer(c_int), intent(in), value :: scale_mode
-            logical(c_bool)                   :: sdl_set_default_texture_scale_mode
+            type(c_ptr),     intent(in), value :: renderer
+            integer(c_int),  intent(in), value :: scale_mode
+            logical(c_bool)                    :: sdl_set_default_texture_scale_mode
         end function sdl_set_default_texture_scale_mode
 
         ! bool SDL_SetGPURenderState(SDL_Renderer *renderer, SDL_GPURenderState *state)
         function sdl_set_gpu_render_state(renderer, state) bind(c, name='SDL_SetGPURenderState')
             import :: c_bool, c_ptr
             implicit none
-            type(c_ptr), intent(in), value :: renderer
-            type(c_ptr), intent(in), value :: state
-            logical(c_bool)                :: sdl_set_gpu_render_state
+            type(c_ptr),     intent(in), value :: renderer
+            type(c_ptr),     intent(in), value :: state
+            logical(c_bool)                    :: sdl_set_gpu_render_state
         end function sdl_set_gpu_render_state
 
         ! bool SDL_SetGPURenderStateFragmentUniforms(SDL_GPURenderState *state, Uint32 slot_index, const void *data, Uint32 length)
@@ -1079,36 +1079,36 @@ module sdl3_render
         function sdl_set_gpu_render_state_storage_buffers(state, num_storage_buffers) bind(c, name='SDL_SetGPURenderStateStorageBuffers')
             import :: c_bool, c_int, c_ptr
             implicit none
-            type(c_ptr),    intent(in), value :: state
-            integer(c_int), intent(in), value :: num_storage_buffers
-            logical(c_bool)                   :: sdl_set_gpu_render_state_storage_buffers
+            type(c_ptr),     intent(in), value :: state
+            integer(c_int),  intent(in), value :: num_storage_buffers
+            logical(c_bool)                    :: sdl_set_gpu_render_state_storage_buffers
         end function sdl_set_gpu_render_state_storage_buffers
 
         ! bool SDL_SetGPURenderStateStorageTextures(SDL_GPURenderState *state, int num_storage_textures, SDL_GPUTexture *const *storage_textures)
         function sdl_set_gpu_render_state_storage_textures(state, num_storage_textures) bind(c, name='SDL_SetGPURenderStateStorageTextures')
             import :: c_bool, c_int, c_ptr
             implicit none
-            type(c_ptr),    intent(in), value :: state
-            integer(c_int), intent(in), value :: num_storage_textures
-            logical(c_bool)                   :: sdl_set_gpu_render_state_storage_textures
+            type(c_ptr),     intent(in), value :: state
+            integer(c_int),  intent(in), value :: num_storage_textures
+            logical(c_bool)                    :: sdl_set_gpu_render_state_storage_textures
         end function sdl_set_gpu_render_state_storage_textures
 
         ! bool SDL_SetRenderClipRect(SDL_Renderer *renderer, const SDL_Rect *rect)
         function sdl_set_render_clip_rect(renderer, rect) bind(c, name='SDL_SetRenderClipRect')
             import :: c_bool, c_ptr, sdl_rect
             implicit none
-            type(c_ptr),    intent(in), value :: renderer
-            type(sdl_rect), intent(in)        :: rect
-            logical(c_bool)                   :: sdl_set_render_clip_rect
+            type(c_ptr),     intent(in), value :: renderer
+            type(sdl_rect),  intent(in)        :: rect
+            logical(c_bool)                    :: sdl_set_render_clip_rect
         end function sdl_set_render_clip_rect
 
         ! bool SDL_SetRenderColorScale(SDL_Renderer *renderer, float scale)
         function sdl_set_render_color_scale(renderer, scale) bind(c, name='SDL_SetRenderColorScale')
             import :: c_bool, c_float, c_ptr
             implicit none
-            type(c_ptr),   intent(in), value :: renderer
-            real(c_float), intent(in), value :: scale
-            logical(c_bool)                  :: sdl_set_render_color_scale
+            type(c_ptr),     intent(in), value :: renderer
+            real(c_float),   intent(in), value :: scale
+            logical(c_bool)                    :: sdl_set_render_color_scale
         end function sdl_set_render_color_scale
 
         ! bool SDL_SetRenderDrawBlendMode(SDL_Renderer *renderer, SDL_BlendMode blendMode)
@@ -1124,100 +1124,100 @@ module sdl3_render
         function sdl_set_render_draw_color(renderer, r, g, b, a) bind(c, name='SDL_SetRenderDrawColor')
             import :: c_bool, c_ptr, uint8
             implicit none
-            type(c_ptr),    intent(in), value :: renderer
-            integer(uint8), intent(in), value :: r
-            integer(uint8), intent(in), value :: g
-            integer(uint8), intent(in), value :: b
-            integer(uint8), intent(in), value :: a
-            logical(c_bool)                   :: sdl_set_render_draw_color
+            type(c_ptr),     intent(in), value :: renderer
+            integer(uint8),  intent(in), value :: r
+            integer(uint8),  intent(in), value :: g
+            integer(uint8),  intent(in), value :: b
+            integer(uint8),  intent(in), value :: a
+            logical(c_bool)                    :: sdl_set_render_draw_color
         end function sdl_set_render_draw_color
 
         ! bool SDL_SetRenderDrawColorFloat(SDL_Renderer *renderer, float r, float g, float b, float a)
         function sdl_set_render_draw_color_float(renderer, r, g, b, a) bind(c, name='SDL_SetRenderDrawColorFloat')
             import :: c_bool, c_float, c_ptr
             implicit none
-            type(c_ptr),   intent(in), value :: renderer
-            real(c_float), intent(in), value :: r
-            real(c_float), intent(in), value :: g
-            real(c_float), intent(in), value :: b
-            real(c_float), intent(in), value :: a
-            logical(c_bool)                  :: sdl_set_render_draw_color_float
+            type(c_ptr),     intent(in), value :: renderer
+            real(c_float),   intent(in), value :: r
+            real(c_float),   intent(in), value :: g
+            real(c_float),   intent(in), value :: b
+            real(c_float),   intent(in), value :: a
+            logical(c_bool)                    :: sdl_set_render_draw_color_float
         end function sdl_set_render_draw_color_float
 
         ! bool SDL_SetRenderLogicalPresentation(SDL_Renderer *renderer, int w, int h, SDL_RendererLogicalPresentation mode)
         function sdl_set_render_logical_presentation(renderer, w, h, mode) bind(c, name='SDL_SetRenderLogicalPresentation')
             import :: c_bool, c_int, c_ptr
             implicit none
-            type(c_ptr),    intent(in), value :: renderer
-            integer(c_int), intent(in), value :: w
-            integer(c_int), intent(in), value :: h
-            integer(c_int), intent(in), value :: mode
-            logical(c_bool)                   :: sdl_set_render_logical_presentation
+            type(c_ptr),     intent(in), value :: renderer
+            integer(c_int),  intent(in), value :: w
+            integer(c_int),  intent(in), value :: h
+            integer(c_int),  intent(in), value :: mode
+            logical(c_bool)                    :: sdl_set_render_logical_presentation
         end function sdl_set_render_logical_presentation
 
         ! bool SDL_SetRenderScale(SDL_Renderer *renderer, float scaleX, float scaleY)
         function sdl_set_render_scale(renderer, scale_x, scale_y) bind(c, name='SDL_SetRenderScale')
             import :: c_bool, c_float, c_ptr
             implicit none
-            type(c_ptr),   intent(in), value :: renderer
-            real(c_float), intent(in), value :: scale_x
-            real(c_float), intent(in), value :: scale_y
-            logical(c_bool)                  :: sdl_set_render_scale
+            type(c_ptr),     intent(in), value :: renderer
+            real(c_float),   intent(in), value :: scale_x
+            real(c_float),   intent(in), value :: scale_y
+            logical(c_bool)                    :: sdl_set_render_scale
         end function sdl_set_render_scale
 
         ! bool SDL_SetRenderTarget(SDL_Renderer *renderer, SDL_Texture *texture)
         function sdl_set_render_target(renderer, texture) bind(c, name='SDL_SetRenderTarget')
             import :: c_bool, c_ptr
             implicit none
-            type(c_ptr), intent(in), value :: renderer
-            type(c_ptr), intent(in), value :: texture
-            logical(c_bool)                :: sdl_set_render_target
+            type(c_ptr),     intent(in), value :: renderer
+            type(c_ptr),     intent(in), value :: texture
+            logical(c_bool)                    :: sdl_set_render_target
         end function sdl_set_render_target
 
         ! bool SDL_SetRenderTextureAddressMode(SDL_Renderer *renderer, SDL_TextureAddressMode u_mode, SDL_TextureAddressMode v_mode)
         function sdl_set_render_texture_address_mode(renderer, u_mode, v_mode) bind(c, name='SDL_SetRenderTextureAddressMode')
             import :: c_bool, c_int, c_ptr
             implicit none
-            type(c_ptr),    intent(in), value :: renderer
-            integer(c_int), intent(in), value :: u_mode
-            integer(c_int), intent(in), value :: v_mode
-            logical(c_bool)                   :: sdl_set_render_texture_address_mode
+            type(c_ptr),     intent(in), value :: renderer
+            integer(c_int),  intent(in), value :: u_mode
+            integer(c_int),  intent(in), value :: v_mode
+            logical(c_bool)                    :: sdl_set_render_texture_address_mode
         end function sdl_set_render_texture_address_mode
 
         ! bool SDL_SetRenderVSync(SDL_Renderer *renderer, int vsync)
         function sdl_set_render_vsync(renderer, vsync) bind(c, name='SDL_SetRenderVSync')
             import :: c_bool, c_int, c_ptr
             implicit none
-            type(c_ptr),    intent(in), value :: renderer
-            integer(c_int), intent(in), value :: vsync
-            logical(c_bool)                   :: sdl_set_render_vsync
+            type(c_ptr),     intent(in), value :: renderer
+            integer(c_int),  intent(in), value :: vsync
+            logical(c_bool)                    :: sdl_set_render_vsync
         end function sdl_set_render_vsync
 
         ! bool SDL_SetRenderViewport(SDL_Renderer *renderer, const SDL_Rect *rect)
         function sdl_set_render_viewport(renderer, rect) bind(c, name='SDL_SetRenderViewport')
             import :: c_bool, c_ptr, sdl_rect
             implicit none
-            type(c_ptr),    intent(in), value :: renderer
-            type(sdl_rect), intent(in)        :: rect
-            logical(c_bool)                   :: sdl_set_render_viewport
+            type(c_ptr),     intent(in), value :: renderer
+            type(sdl_rect),  intent(in)        :: rect
+            logical(c_bool)                    :: sdl_set_render_viewport
         end function sdl_set_render_viewport
 
         ! bool SDL_SetTextureAlphaMod(SDL_Texture *texture, Uint8 alpha)
         function sdl_set_texture_alpha_mod(texture, alpha) bind(c, name='SDL_SetTextureAlphaMod')
             import :: c_bool, c_ptr, uint8
             implicit none
-            type(c_ptr),    intent(in), value :: texture
-            integer(uint8), intent(in), value :: alpha
-            logical(c_bool)                   :: sdl_set_texture_alpha_mod
+            type(c_ptr),     intent(in), value :: texture
+            integer(uint8),  intent(in), value :: alpha
+            logical(c_bool)                    :: sdl_set_texture_alpha_mod
         end function sdl_set_texture_alpha_mod
 
         ! bool SDL_SetTextureAlphaModFloat(SDL_Texture *texture, float alpha)
         function sdl_set_texture_alpha_mod_float(texture, alpha) bind(c, name='SDL_SetTextureAlphaModFloat')
             import :: c_bool, c_float, c_ptr
             implicit none
-            type(c_ptr),   intent(in), value :: texture
-            real(c_float), intent(in), value :: alpha
-            logical(c_bool)                  :: sdl_set_texture_alpha_mod_float
+            type(c_ptr),     intent(in), value :: texture
+            real(c_float),   intent(in), value :: alpha
+            logical(c_bool)                    :: sdl_set_texture_alpha_mod_float
         end function sdl_set_texture_alpha_mod_float
 
         ! bool SDL_SetTextureBlendMode(SDL_Texture *texture, SDL_BlendMode blendMode)
@@ -1233,22 +1233,22 @@ module sdl3_render
         function sdl_set_texture_color_mod(texture, r, g, b) bind(c, name='SDL_SetTextureColorMod')
             import :: c_bool, c_ptr, uint8
             implicit none
-            type(c_ptr),    intent(in), value :: texture
-            integer(uint8), intent(in), value :: r
-            integer(uint8), intent(in), value :: g
-            integer(uint8), intent(in), value :: b
-            logical(c_bool)                   :: sdl_set_texture_color_mod
+            type(c_ptr),     intent(in), value :: texture
+            integer(uint8),  intent(in), value :: r
+            integer(uint8),  intent(in), value :: g
+            integer(uint8),  intent(in), value :: b
+            logical(c_bool)                    :: sdl_set_texture_color_mod
         end function sdl_set_texture_color_mod
 
         ! bool SDL_SetTextureColorModFloat(SDL_Texture *texture, float r, float g, float b)
         function sdl_set_texture_color_mod_float(texture, r, g, b) bind(c, name='SDL_SetTextureColorModFloat')
             import :: c_bool, c_float, c_ptr
             implicit none
-            type(c_ptr),   intent(in), value :: texture
-            real(c_float), intent(in), value :: r
-            real(c_float), intent(in), value :: g
-            real(c_float), intent(in), value :: b
-            logical(c_bool)                  :: sdl_set_texture_color_mod_float
+            type(c_ptr),     intent(in), value :: texture
+            real(c_float),   intent(in), value :: r
+            real(c_float),   intent(in), value :: g
+            real(c_float),   intent(in), value :: b
+            logical(c_bool)                    :: sdl_set_texture_color_mod_float
         end function sdl_set_texture_color_mod_float
 
         ! bool SDL_SetTexturePalette(SDL_Texture *texture, SDL_Palette *palette)
@@ -1264,9 +1264,9 @@ module sdl3_render
         function sdl_set_texture_scale_mode(texture, scale_mode) bind(c, name='SDL_SetTextureScaleMode')
             import :: c_bool, c_int, c_ptr
             implicit none
-            type(c_ptr),    intent(in), value :: texture
-            integer(c_int), intent(in), value :: scale_mode
-            logical(c_bool)                   :: sdl_set_texture_scale_mode
+            type(c_ptr),     intent(in), value :: texture
+            integer(c_int),  intent(in), value :: scale_mode
+            logical(c_bool)                    :: sdl_set_texture_scale_mode
         end function sdl_set_texture_scale_mode
 
         ! void SDL_UnlockTexture(SDL_Texture *texture)
@@ -1280,39 +1280,39 @@ module sdl3_render
         function sdl_update_nv_texture(texture, rect, yplane, ypitch, u_vplane, u_vpitch) bind(c, name='SDL_UpdateNVTexture')
             import :: c_bool, c_int, c_ptr, sdl_rect, uint8
             implicit none
-            type(c_ptr),    intent(in), value :: texture
-            type(sdl_rect), intent(in)        :: rect
-            integer(uint8), intent(out)       :: yplane
-            integer(c_int), intent(in), value :: ypitch
-            integer(uint8), intent(out)       :: u_vplane
-            integer(c_int), intent(in), value :: u_vpitch
-            logical(c_bool)                   :: sdl_update_nv_texture
+            type(c_ptr),     intent(in), value :: texture
+            type(sdl_rect),  intent(in)        :: rect
+            integer(uint8),  intent(out)       :: yplane
+            integer(c_int),  intent(in), value :: ypitch
+            integer(uint8),  intent(out)       :: u_vplane
+            integer(c_int),  intent(in), value :: u_vpitch
+            logical(c_bool)                    :: sdl_update_nv_texture
         end function sdl_update_nv_texture
 
         ! bool SDL_UpdateTexture(SDL_Texture *texture, const SDL_Rect *rect, const void *pixels, int pitch)
         function sdl_update_texture(texture, rect, pixels, pitch) bind(c, name='SDL_UpdateTexture')
             import :: c_bool, c_int, c_ptr, sdl_rect
             implicit none
-            type(c_ptr),    intent(in), value :: texture
-            type(sdl_rect), intent(in)        :: rect
-            type(c_ptr),    intent(in), value :: pixels
-            integer(c_int), intent(in), value :: pitch
-            logical(c_bool)                   :: sdl_update_texture
+            type(c_ptr),     intent(in), value :: texture
+            type(sdl_rect),  intent(in)        :: rect
+            type(c_ptr),     intent(in), value :: pixels
+            integer(c_int),  intent(in), value :: pitch
+            logical(c_bool)                    :: sdl_update_texture
         end function sdl_update_texture
 
         ! bool SDL_UpdateYUVTexture(SDL_Texture *texture, const SDL_Rect *rect, const Uint8 *Yplane, int Ypitch, const Uint8 *Uplane, int Upitch, const Uint8 *Vplane, int Vpitch)
         function sdl_update_yuv_texture(texture, rect, yplane, ypitch, uplane, upitch, vplane, vpitch) bind(c, name='SDL_UpdateYUVTexture')
             import :: c_bool, c_int, c_ptr, sdl_rect, uint8
             implicit none
-            type(c_ptr),    intent(in), value :: texture
-            type(sdl_rect), intent(in)        :: rect
-            integer(uint8), intent(out)       :: yplane
-            integer(c_int), intent(in), value :: ypitch
-            integer(uint8), intent(out)       :: uplane
-            integer(c_int), intent(in), value :: upitch
-            integer(uint8), intent(out)       :: vplane
-            integer(c_int), intent(in), value :: vpitch
-            logical(c_bool)                   :: sdl_update_yuv_texture
+            type(c_ptr),     intent(in), value :: texture
+            type(sdl_rect),  intent(in)        :: rect
+            integer(uint8),  intent(out)       :: yplane
+            integer(c_int),  intent(in), value :: ypitch
+            integer(uint8),  intent(out)       :: uplane
+            integer(c_int),  intent(in), value :: upitch
+            integer(uint8),  intent(out)       :: vplane
+            integer(c_int),  intent(in), value :: vpitch
+            logical(c_bool)                    :: sdl_update_yuv_texture
         end function sdl_update_yuv_texture
     end interface
 end module sdl3_render

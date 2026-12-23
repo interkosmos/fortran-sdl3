@@ -123,123 +123,123 @@ module sdl3_surface
         function sdl_add_surface_alternate_image(surface, image) bind(c, name='SDL_AddSurfaceAlternateImage')
             import :: c_bool, c_ptr
             implicit none
-            type(c_ptr), intent(in), value :: surface
-            type(c_ptr), intent(in), value :: image
-            logical(c_bool)                :: sdl_add_surface_alternate_image
+            type(c_ptr),     intent(in), value :: surface
+            type(c_ptr),     intent(in), value :: image
+            logical(c_bool)                    :: sdl_add_surface_alternate_image
         end function sdl_add_surface_alternate_image
 
         ! bool SDL_BlitSurface(SDL_Surface *src, const SDL_Rect *srcrect, SDL_Surface *dst, const SDL_Rect *dstrect)
         function sdl_blit_surface(src, src_rect, dst, dst_rect) bind(c, name='SDL_BlitSurface')
             import :: c_bool, c_ptr, sdl_rect
             implicit none
-            type(c_ptr),    intent(in), value    :: src
-            type(sdl_rect), intent(in), optional :: src_rect
-            type(c_ptr),    intent(in), value    :: dst
-            type(sdl_rect), intent(in), optional :: dst_rect
-            logical(c_bool)                      :: sdl_blit_surface
+            type(c_ptr),     intent(in), value    :: src
+            type(sdl_rect),  intent(in), optional :: src_rect
+            type(c_ptr),     intent(in), value    :: dst
+            type(sdl_rect),  intent(in), optional :: dst_rect
+            logical(c_bool)                       :: sdl_blit_surface
         end function sdl_blit_surface
 
         ! bool SDL_BlitSurface9Grid(SDL_Surface *src, const SDL_Rect *srcrect, int left_width, int right_width, int top_height, int bottom_height, float scale, SDL_ScaleMode scaleMode, SDL_Surface *dst, const SDL_Rect *dstrect)
         function sdl_blit_surface9_grid(src, src_rect, left_width, right_width, top_height, bottom_height, scale, scale_mode, dst, dst_rect) bind(c, name='SDL_BlitSurface9Grid')
             import :: c_bool, c_float, c_int, c_ptr, sdl_rect
             implicit none
-            type(c_ptr),    intent(in), value :: src
-            type(sdl_rect), intent(in)        :: src_rect
-            integer(c_int), intent(in), value :: left_width
-            integer(c_int), intent(in), value :: right_width
-            integer(c_int), intent(in), value :: top_height
-            integer(c_int), intent(in), value :: bottom_height
-            real(c_float),  intent(in), value :: scale
-            integer(c_int), intent(in), value :: scale_mode
-            type(c_ptr),    intent(in), value :: dst
-            type(sdl_rect), intent(in)        :: dst_rect
-            logical(c_bool)                   :: sdl_blit_surface9_grid
+            type(c_ptr),     intent(in), value :: src
+            type(sdl_rect),  intent(in)        :: src_rect
+            integer(c_int),  intent(in), value :: left_width
+            integer(c_int),  intent(in), value :: right_width
+            integer(c_int),  intent(in), value :: top_height
+            integer(c_int),  intent(in), value :: bottom_height
+            real(c_float),   intent(in), value :: scale
+            integer(c_int),  intent(in), value :: scale_mode
+            type(c_ptr),     intent(in), value :: dst
+            type(sdl_rect),  intent(in)        :: dst_rect
+            logical(c_bool)                    :: sdl_blit_surface9_grid
         end function sdl_blit_surface9_grid
 
         ! bool SDL_BlitSurfaceScaled(SDL_Surface *src, const SDL_Rect *srcrect, SDL_Surface *dst, const SDL_Rect *dstrect, SDL_ScaleMode scaleMode)
         function sdl_blit_surface_scaled(src, src_rect, dst, dst_rect, scale_mode) bind(c, name='SDL_BlitSurfaceScaled')
             import :: c_bool, c_int, c_ptr, sdl_rect
             implicit none
-            type(c_ptr),    intent(in), value    :: src
-            type(sdl_rect), intent(in), optional :: src_rect
-            type(c_ptr),    intent(in), value    :: dst
-            type(sdl_rect), intent(in), optional :: dst_rect
-            integer(c_int), intent(in), value    :: scale_mode
-            logical(c_bool)                      :: sdl_blit_surface_scaled
+            type(c_ptr),     intent(in), value    :: src
+            type(sdl_rect),  intent(in), optional :: src_rect
+            type(c_ptr),     intent(in), value    :: dst
+            type(sdl_rect),  intent(in), optional :: dst_rect
+            integer(c_int),  intent(in), value    :: scale_mode
+            logical(c_bool)                       :: sdl_blit_surface_scaled
         end function sdl_blit_surface_scaled
 
         ! bool SDL_BlitSurfaceTiled(SDL_Surface *src, const SDL_Rect *srcrect, SDL_Surface *dst, const SDL_Rect *dstrect)
         function sdl_blit_surface_tiled(src, src_rect, dst, dst_rect) bind(c, name='SDL_BlitSurfaceTiled')
             import :: c_bool, c_ptr, sdl_rect
             implicit none
-            type(c_ptr),    intent(in), value :: src
-            type(sdl_rect), intent(in)        :: src_rect
-            type(c_ptr),    intent(in), value :: dst
-            type(sdl_rect), intent(in)        :: dst_rect
-            logical(c_bool)                   :: sdl_blit_surface_tiled
+            type(c_ptr),     intent(in), value :: src
+            type(sdl_rect),  intent(in)        :: src_rect
+            type(c_ptr),     intent(in), value :: dst
+            type(sdl_rect),  intent(in)        :: dst_rect
+            logical(c_bool)                    :: sdl_blit_surface_tiled
         end function sdl_blit_surface_tiled
 
         ! bool SDL_BlitSurfaceTiledWithScale(SDL_Surface *src, const SDL_Rect *srcrect, float scale, SDL_ScaleMode scaleMode, SDL_Surface *dst, const SDL_Rect *dstrect)
         function sdl_blit_surface_tiled_with_scale(src, src_rect, scale, scale_mode, dst, dst_rect) bind(c, name='SDL_BlitSurfaceTiledWithScale')
             import :: c_bool, c_float, c_int, c_ptr, sdl_rect
             implicit none
-            type(c_ptr),    intent(in), value :: src
-            type(sdl_rect), intent(in)        :: src_rect
-            real(c_float),  intent(in), value :: scale
-            integer(c_int), intent(in), value :: scale_mode
-            type(c_ptr),    intent(in), value :: dst
-            type(sdl_rect), intent(in)        :: dst_rect
-            logical(c_bool)                   :: sdl_blit_surface_tiled_with_scale
+            type(c_ptr),     intent(in), value :: src
+            type(sdl_rect),  intent(in)        :: src_rect
+            real(c_float),   intent(in), value :: scale
+            integer(c_int),  intent(in), value :: scale_mode
+            type(c_ptr),     intent(in), value :: dst
+            type(sdl_rect),  intent(in)        :: dst_rect
+            logical(c_bool)                    :: sdl_blit_surface_tiled_with_scale
         end function sdl_blit_surface_tiled_with_scale
 
         ! bool SDL_BlitSurfaceUnchecked(SDL_Surface *src, const SDL_Rect *srcrect, SDL_Surface *dst, const SDL_Rect *dstrect)
         function sdl_blit_surface_unchecked(src, src_rect, dst, dst_rect) bind(c, name='SDL_BlitSurfaceUnchecked')
             import :: c_bool, c_ptr, sdl_rect
             implicit none
-            type(c_ptr),    intent(in), value :: src
-            type(sdl_rect), intent(in)        :: src_rect
-            type(c_ptr),    intent(in), value :: dst
-            type(sdl_rect), intent(in)        :: dst_rect
-            logical(c_bool)                   :: sdl_blit_surface_unchecked
+            type(c_ptr),     intent(in), value :: src
+            type(sdl_rect),  intent(in)        :: src_rect
+            type(c_ptr),     intent(in), value :: dst
+            type(sdl_rect),  intent(in)        :: dst_rect
+            logical(c_bool)                    :: sdl_blit_surface_unchecked
         end function sdl_blit_surface_unchecked
 
         ! bool SDL_BlitSurfaceUncheckedScaled(SDL_Surface *src, const SDL_Rect *srcrect, SDL_Surface *dst, const SDL_Rect *dstrect, SDL_ScaleMode scaleMode)
         function sdl_blit_surface_unchecked_scaled(src, src_rect, dst, dst_rect, scale_mode) bind(c, name='SDL_BlitSurfaceUncheckedScaled')
             import :: c_bool, c_int, c_ptr, sdl_rect
             implicit none
-            type(c_ptr),    intent(in), value :: src
-            type(sdl_rect), intent(in)        :: src_rect
-            type(c_ptr),    intent(in), value :: dst
-            type(sdl_rect), intent(in)        :: dst_rect
-            integer(c_int), intent(in), value :: scale_mode
-            logical(c_bool)                   :: sdl_blit_surface_unchecked_scaled
+            type(c_ptr),     intent(in), value :: src
+            type(sdl_rect),  intent(in)        :: src_rect
+            type(c_ptr),     intent(in), value :: dst
+            type(sdl_rect),  intent(in)        :: dst_rect
+            integer(c_int),  intent(in), value :: scale_mode
+            logical(c_bool)                    :: sdl_blit_surface_unchecked_scaled
         end function sdl_blit_surface_unchecked_scaled
 
         ! bool SDL_ClearSurface(SDL_Surface *surface, float r, float g, float b, float a)
         function sdl_clear_surface(surface, r, g, b, a) bind(c, name='SDL_ClearSurface')
             import :: c_bool, c_float, c_ptr
             implicit none
-            type(c_ptr),   intent(in), value :: surface
-            real(c_float), intent(in), value :: r
-            real(c_float), intent(in), value :: g
-            real(c_float), intent(in), value :: b
-            real(c_float), intent(in), value :: a
-            logical(c_bool)                  :: sdl_clear_surface
+            type(c_ptr),     intent(in), value :: surface
+            real(c_float),   intent(in), value :: r
+            real(c_float),   intent(in), value :: g
+            real(c_float),   intent(in), value :: b
+            real(c_float),   intent(in), value :: a
+            logical(c_bool)                    :: sdl_clear_surface
         end function sdl_clear_surface
 
         ! bool SDL_ConvertPixels(int width, int height, SDL_PixelFormat src_format, const void *src, int src_pitch, SDL_PixelFormat dst_format, void *dst, int dst_pitch)
         function sdl_convert_pixels(width, height, src_format, src, src_pitch, dst_format, dst, dst_pitch) bind(c, name='SDL_ConvertPixels')
             import :: c_bool, c_int, c_ptr
             implicit none
-            integer(c_int), intent(in), value :: width
-            integer(c_int), intent(in), value :: height
-            integer(c_int), intent(in), value :: src_format
-            type(c_ptr),    intent(in), value :: src
-            integer(c_int), intent(in), value :: src_pitch
-            integer(c_int), intent(in), value :: dst_format
-            type(c_ptr),    intent(in), value :: dst
-            integer(c_int), intent(in), value :: dst_pitch
-            logical(c_bool)                   :: sdl_convert_pixels
+            integer(c_int),  intent(in), value :: width
+            integer(c_int),  intent(in), value :: height
+            integer(c_int),  intent(in), value :: src_format
+            type(c_ptr),     intent(in), value :: src
+            integer(c_int),  intent(in), value :: src_pitch
+            integer(c_int),  intent(in), value :: dst_format
+            type(c_ptr),     intent(in), value :: dst
+            integer(c_int),  intent(in), value :: dst_pitch
+            logical(c_bool)                    :: sdl_convert_pixels
         end function sdl_convert_pixels
 
         ! bool SDL_ConvertPixelsAndColorspace(int width, int height, SDL_PixelFormat src_format, SDL_Colorspace src_colorspace, SDL_PropertiesID src_properties, const void *src, int src_pitch, SDL_PixelFormat dst_format, SDL_Colorspace dst_colorspace, SDL_PropertiesID dst_properties, void *dst, int dst_pitch)
@@ -352,18 +352,18 @@ module sdl3_surface
         function sdl_flip_surface(surface, flip) bind(c, name='SDL_FlipSurface')
             import :: c_bool, c_int, c_ptr
             implicit none
-            type(c_ptr),    intent(in), value :: surface
-            integer(c_int), intent(in), value :: flip
-            logical(c_bool)                   :: sdl_flip_surface
+            type(c_ptr),     intent(in), value :: surface
+            integer(c_int),  intent(in), value :: flip
+            logical(c_bool)                    :: sdl_flip_surface
         end function sdl_flip_surface
 
         ! bool SDL_GetSurfaceAlphaMod(SDL_Surface *surface, Uint8 *alpha)
         function sdl_get_surface_alpha_mod(surface, alpha) bind(c, name='SDL_GetSurfaceAlphaMod')
             import :: c_bool, c_ptr, uint8
             implicit none
-            type(c_ptr),    intent(in), value :: surface
-            integer(uint8), intent(out)       :: alpha
-            logical(c_bool)                   :: sdl_get_surface_alpha_mod
+            type(c_ptr),     intent(in), value :: surface
+            integer(uint8),  intent(out)       :: alpha
+            logical(c_bool)                    :: sdl_get_surface_alpha_mod
         end function sdl_get_surface_alpha_mod
 
         ! bool SDL_GetSurfaceBlendMode(SDL_Surface *surface, SDL_BlendMode *blendMode)
@@ -379,9 +379,9 @@ module sdl3_surface
         function sdl_get_surface_clip_rect(surface, rect) bind(c, name='SDL_GetSurfaceClipRect')
             import :: c_bool, c_ptr, sdl_rect
             implicit none
-            type(c_ptr),    intent(in), value :: surface
-            type(sdl_rect), intent(out)       :: rect
-            logical(c_bool)                   :: sdl_get_surface_clip_rect
+            type(c_ptr),     intent(in), value :: surface
+            type(sdl_rect),  intent(out)       :: rect
+            logical(c_bool)                    :: sdl_get_surface_clip_rect
         end function sdl_get_surface_clip_rect
 
         ! bool SDL_GetSurfaceColorKey(SDL_Surface *surface, Uint32 *key)
@@ -397,19 +397,19 @@ module sdl3_surface
         function sdl_get_surface_color_mod(surface, r, g, b) bind(c, name='SDL_GetSurfaceColorMod')
             import :: c_bool, c_ptr, uint8
             implicit none
-            type(c_ptr),    intent(in), value :: surface
-            integer(uint8), intent(out)       :: r
-            integer(uint8), intent(out)       :: g
-            integer(uint8), intent(out)       :: b
-            logical(c_bool)                   :: sdl_get_surface_color_mod
+            type(c_ptr),     intent(in), value :: surface
+            integer(uint8),  intent(out)       :: r
+            integer(uint8),  intent(out)       :: g
+            integer(uint8),  intent(out)       :: b
+            logical(c_bool)                    :: sdl_get_surface_color_mod
         end function sdl_get_surface_color_mod
 
         ! SDL_Colorspace SDL_GetSurfaceColorspace(SDL_Surface *surface)
         function sdl_get_surface_colorspace(surface) bind(c, name='SDL_GetSurfaceColorspace')
             import :: c_int, c_ptr
             implicit none
-            type(c_ptr), intent(in), value :: surface
-            integer(c_int)                 :: sdl_get_surface_colorspace
+            type(c_ptr),    intent(in), value :: surface
+            integer(c_int)                    :: sdl_get_surface_colorspace
         end function sdl_get_surface_colorspace
 
         ! SDL_Surface **SDL_GetSurfaceImages(SDL_Surface *surface, int *count)
@@ -433,16 +433,16 @@ module sdl3_surface
         function sdl_get_surface_properties(surface) bind(c, name='SDL_GetSurfaceProperties')
             import :: c_ptr, sdl_properties_id
             implicit none
-            type(c_ptr), intent(in), value :: surface
-            integer(sdl_properties_id)     :: sdl_get_surface_properties
+            type(c_ptr),                intent(in), value :: surface
+            integer(sdl_properties_id)                    :: sdl_get_surface_properties
         end function sdl_get_surface_properties
 
         ! SDL_Surface *SDL_LoadBMP(const char *file)
         function sdl_load_bmp(file) bind(c, name='SDL_LoadBMP')
             import :: c_char, c_ptr
             implicit none
-            character(c_char), intent(in) :: file
-            type(c_ptr)                   :: sdl_load_bmp
+            character(kind=c_char), intent(in) :: file
+            type(c_ptr)                        :: sdl_load_bmp
         end function sdl_load_bmp
 
         ! SDL_Surface *SDL_LoadBMP_IO(SDL_IOStream *src, bool closeio)
@@ -458,8 +458,8 @@ module sdl3_surface
         function sdl_load_jpg(file) bind(c, name='SDL_LoadJPG')
             import :: c_char, c_ptr
             implicit none
-            character(c_char), intent(in) :: file
-            type(c_ptr)                   :: sdl_load_jpg
+            character(kind=c_char), intent(in) :: file
+            type(c_ptr)                        :: sdl_load_jpg
         end function sdl_load_jpg
 
         ! SDL_Surface *SDL_LoadJPG_IO(SDL_IOStream *src, bool closeio)
@@ -475,8 +475,8 @@ module sdl3_surface
         function sdl_load_png(file) bind(c, name='SDL_LoadPNG')
             import :: c_char, c_ptr
             implicit none
-            character(c_char), intent(in) :: file
-            type(c_ptr)                   :: sdl_load_png
+            character(kind=c_char), intent(in) :: file
+            type(c_ptr)                        :: sdl_load_png
         end function sdl_load_png
 
         ! SDL_Surface *SDL_LoadPNG_IO(SDL_IOStream *src, bool closeio)
@@ -492,8 +492,8 @@ module sdl3_surface
         function sdl_load_surface(file) bind(c, name='SDL_LoadSurface')
             import :: c_char, c_ptr
             implicit none
-            character(c_char), intent(in) :: file
-            type(c_ptr)                   :: sdl_load_surface
+            character(kind=c_char), intent(in) :: file
+            type(c_ptr)                        :: sdl_load_surface
         end function sdl_load_surface
 
         ! SDL_Surface *SDL_LoadSurface_IO(SDL_IOStream *src, bool closeio)
@@ -509,31 +509,31 @@ module sdl3_surface
         function sdl_lock_surface(surface) bind(c, name='SDL_LockSurface')
             import :: c_bool, c_ptr
             implicit none
-            type(c_ptr), intent(in), value :: surface
-            logical(c_bool)                :: sdl_lock_surface
+            type(c_ptr),     intent(in), value :: surface
+            logical(c_bool)                    :: sdl_lock_surface
         end function sdl_lock_surface
 
         ! Uint32 SDL_MapSurfaceRGB(SDL_Surface *surface, Uint8 r, Uint8 g, Uint8 b)
         function sdl_map_surface_rgb(surface, r, g, b) bind(c, name='SDL_MapSurfaceRGB')
             import :: c_ptr, uint32, uint8
             implicit none
-            type(c_ptr),    intent(in), value :: surface
-            integer(uint8), intent(in), value :: r
-            integer(uint8), intent(in), value :: g
-            integer(uint8), intent(in), value :: b
-            integer(uint32)                   :: sdl_map_surface_rgb
+            type(c_ptr),     intent(in), value :: surface
+            integer(uint8),  intent(in), value :: r
+            integer(uint8),  intent(in), value :: g
+            integer(uint8),  intent(in), value :: b
+            integer(uint32)                    :: sdl_map_surface_rgb
         end function sdl_map_surface_rgb
 
         ! Uint32 SDL_MapSurfaceRGBA(SDL_Surface *surface, Uint8 r, Uint8 g, Uint8 b, Uint8 a)
         function sdl_map_surface_rgba(surface, r, g, b, a) bind(c, name='SDL_MapSurfaceRGBA')
             import :: c_ptr, uint32, uint8
             implicit none
-            type(c_ptr),    intent(in), value :: surface
-            integer(uint8), intent(in), value :: r
-            integer(uint8), intent(in), value :: g
-            integer(uint8), intent(in), value :: b
-            integer(uint8), intent(in), value :: a
-            integer(uint32)                   :: sdl_map_surface_rgba
+            type(c_ptr),     intent(in), value :: surface
+            integer(uint8),  intent(in), value :: r
+            integer(uint8),  intent(in), value :: g
+            integer(uint8),  intent(in), value :: b
+            integer(uint8),  intent(in), value :: a
+            integer(uint32)                    :: sdl_map_surface_rgba
         end function sdl_map_surface_rgba
 
         ! bool SDL_PremultiplyAlpha(int width, int height, SDL_PixelFormat src_format, const void *src, int src_pitch, SDL_PixelFormat dst_format, void *dst, int dst_pitch, bool linear)
@@ -565,28 +565,28 @@ module sdl3_surface
         function sdl_read_surface_pixel(surface, x, y, r, g, b, a) bind(c, name='SDL_ReadSurfacePixel')
             import :: c_bool, c_int, c_ptr, uint8
             implicit none
-            type(c_ptr),    intent(in), value :: surface
-            integer(c_int), intent(in), value :: x
-            integer(c_int), intent(in), value :: y
-            integer(uint8), intent(out)       :: r
-            integer(uint8), intent(out)       :: g
-            integer(uint8), intent(out)       :: b
-            integer(uint8), intent(out)       :: a
-            logical(c_bool)                   :: sdl_read_surface_pixel
+            type(c_ptr),     intent(in), value :: surface
+            integer(c_int),  intent(in), value :: x
+            integer(c_int),  intent(in), value :: y
+            integer(uint8),  intent(out)       :: r
+            integer(uint8),  intent(out)       :: g
+            integer(uint8),  intent(out)       :: b
+            integer(uint8),  intent(out)       :: a
+            logical(c_bool)                    :: sdl_read_surface_pixel
         end function sdl_read_surface_pixel
 
         ! bool SDL_ReadSurfacePixelFloat(SDL_Surface *surface, int x, int y, float *r, float *g, float *b, float *a)
         function sdl_read_surface_pixel_float(surface, x, y, r, g, b, a) bind(c, name='SDL_ReadSurfacePixelFloat')
             import :: c_bool, c_float, c_int, c_ptr
             implicit none
-            type(c_ptr),    intent(in), value :: surface
-            integer(c_int), intent(in), value :: x
-            integer(c_int), intent(in), value :: y
-            real(c_float),  intent(out)       :: r
-            real(c_float),  intent(out)       :: g
-            real(c_float),  intent(out)       :: b
-            real(c_float),  intent(out)       :: a
-            logical(c_bool)                   :: sdl_read_surface_pixel_float
+            type(c_ptr),     intent(in), value :: surface
+            integer(c_int),  intent(in), value :: x
+            integer(c_int),  intent(in), value :: y
+            real(c_float),   intent(out)       :: r
+            real(c_float),   intent(out)       :: g
+            real(c_float),   intent(out)       :: b
+            real(c_float),   intent(out)       :: a
+            logical(c_bool)                    :: sdl_read_surface_pixel_float
         end function sdl_read_surface_pixel_float
 
         ! void SDL_RemoveSurfaceAlternateImages(SDL_Surface *surface)
@@ -609,9 +609,9 @@ module sdl3_surface
         function sdl_save_bmp(surface, file) bind(c, name='SDL_SaveBMP')
             import :: c_bool, c_char, c_ptr
             implicit none
-            type(c_ptr),       intent(in), value :: surface
-            character(c_char), intent(in)        :: file
-            logical(c_bool)                      :: sdl_save_bmp
+            type(c_ptr),            intent(in), value :: surface
+            character(kind=c_char), intent(in)        :: file
+            logical(c_bool)                           :: sdl_save_bmp
         end function sdl_save_bmp
 
         ! bool SDL_SaveBMP_IO(SDL_Surface *surface, SDL_IOStream *dst, bool closeio)
@@ -628,9 +628,9 @@ module sdl3_surface
         function sdl_save_png(surface, file) bind(c, name='SDL_SavePNG')
             import :: c_bool, c_char, c_ptr
             implicit none
-            type(c_ptr),       intent(in), value :: surface
-            character(c_char), intent(in)        :: file
-            logical(c_bool)                      :: sdl_save_png
+            type(c_ptr),            intent(in), value :: surface
+            character(kind=c_char), intent(in)        :: file
+            logical(c_bool)                           :: sdl_save_png
         end function sdl_save_png
 
         ! bool SDL_SavePNG_IO(SDL_Surface *surface, SDL_IOStream *dst, bool closeio)
@@ -658,9 +658,9 @@ module sdl3_surface
         function sdl_set_surface_alpha_mod(surface, alpha) bind(c, name='SDL_SetSurfaceAlphaMod')
             import :: c_bool, c_ptr, uint8
             implicit none
-            type(c_ptr),    intent(in), value :: surface
-            integer(uint8), intent(in), value :: alpha
-            logical(c_bool)                   :: sdl_set_surface_alpha_mod
+            type(c_ptr),     intent(in), value :: surface
+            integer(uint8),  intent(in), value :: alpha
+            logical(c_bool)                    :: sdl_set_surface_alpha_mod
         end function sdl_set_surface_alpha_mod
 
         ! bool SDL_SetSurfaceBlendMode(SDL_Surface *surface, SDL_BlendMode blendMode)
@@ -676,9 +676,9 @@ module sdl3_surface
         function sdl_set_surface_clip_rect(surface, rect) bind(c, name='SDL_SetSurfaceClipRect')
             import :: c_bool, c_ptr, sdl_rect
             implicit none
-            type(c_ptr),    intent(in), value :: surface
-            type(sdl_rect), intent(in)        :: rect
-            logical(c_bool)                   :: sdl_set_surface_clip_rect
+            type(c_ptr),     intent(in), value :: surface
+            type(sdl_rect),  intent(in)        :: rect
+            logical(c_bool)                    :: sdl_set_surface_clip_rect
         end function sdl_set_surface_clip_rect
 
         ! bool SDL_SetSurfaceColorKey(SDL_Surface *surface, bool enabled, Uint32 key)
@@ -695,20 +695,20 @@ module sdl3_surface
         function sdl_set_surface_color_mod(surface, r, g, b) bind(c, name='SDL_SetSurfaceColorMod')
             import :: c_bool, c_ptr, uint8
             implicit none
-            type(c_ptr),    intent(in), value :: surface
-            integer(uint8), intent(in), value :: r
-            integer(uint8), intent(in), value :: g
-            integer(uint8), intent(in), value :: b
-            logical(c_bool)                   :: sdl_set_surface_color_mod
+            type(c_ptr),     intent(in), value :: surface
+            integer(uint8),  intent(in), value :: r
+            integer(uint8),  intent(in), value :: g
+            integer(uint8),  intent(in), value :: b
+            logical(c_bool)                    :: sdl_set_surface_color_mod
         end function sdl_set_surface_color_mod
 
         ! bool SDL_SetSurfaceColorspace(SDL_Surface *surface, SDL_Colorspace colorspace)
         function sdl_set_surface_colorspace(surface, colorspace) bind(c, name='SDL_SetSurfaceColorspace')
             import :: c_bool, c_int, c_ptr
             implicit none
-            type(c_ptr),    intent(in), value :: surface
-            integer(c_int), intent(in), value :: colorspace
-            logical(c_bool)                   :: sdl_set_surface_colorspace
+            type(c_ptr),     intent(in), value :: surface
+            integer(c_int),  intent(in), value :: colorspace
+            logical(c_bool)                    :: sdl_set_surface_colorspace
         end function sdl_set_surface_colorspace
 
         ! bool SDL_SetSurfacePalette(SDL_Surface *surface, SDL_Palette *palette)
@@ -733,36 +733,36 @@ module sdl3_surface
         function sdl_stretch_surface(src, src_rect, dst, dst_rect, scale_mode) bind(c, name='SDL_StretchSurface')
             import :: c_bool, c_int, c_ptr, sdl_rect
             implicit none
-            type(c_ptr),    intent(in), value :: src
-            type(sdl_rect), intent(in)        :: src_rect
-            type(c_ptr),    intent(in), value :: dst
-            type(sdl_rect), intent(in)        :: dst_rect
-            integer(c_int), intent(in), value :: scale_mode
-            logical(c_bool)                   :: sdl_stretch_surface
+            type(c_ptr),     intent(in), value :: src
+            type(sdl_rect),  intent(in)        :: src_rect
+            type(c_ptr),     intent(in), value :: dst
+            type(sdl_rect),  intent(in)        :: dst_rect
+            integer(c_int),  intent(in), value :: scale_mode
+            logical(c_bool)                    :: sdl_stretch_surface
         end function sdl_stretch_surface
 
         ! bool SDL_SurfaceHasAlternateImages(SDL_Surface *surface)
         function sdl_surface_has_alternate_images(surface) bind(c, name='SDL_SurfaceHasAlternateImages')
             import :: c_bool, c_ptr
             implicit none
-            type(c_ptr), intent(in), value :: surface
-            logical(c_bool)                :: sdl_surface_has_alternate_images
+            type(c_ptr),     intent(in), value :: surface
+            logical(c_bool)                    :: sdl_surface_has_alternate_images
         end function sdl_surface_has_alternate_images
 
         ! bool SDL_SurfaceHasColorKey(SDL_Surface *surface)
         function sdl_surface_has_color_key(surface) bind(c, name='SDL_SurfaceHasColorKey')
             import :: c_bool, c_ptr
             implicit none
-            type(c_ptr), intent(in), value :: surface
-            logical(c_bool)                :: sdl_surface_has_color_key
+            type(c_ptr),     intent(in), value :: surface
+            logical(c_bool)                    :: sdl_surface_has_color_key
         end function sdl_surface_has_color_key
 
         ! bool SDL_SurfaceHasRLE(SDL_Surface *surface)
         function sdl_surface_has_rle(surface) bind(c, name='SDL_SurfaceHasRLE')
             import :: c_bool, c_ptr
             implicit none
-            type(c_ptr), intent(in), value :: surface
-            logical(c_bool)                :: sdl_surface_has_rle
+            type(c_ptr),     intent(in), value :: surface
+            logical(c_bool)                    :: sdl_surface_has_rle
         end function sdl_surface_has_rle
 
         ! void SDL_UnlockSurface(SDL_Surface *surface)
@@ -776,28 +776,28 @@ module sdl3_surface
         function sdl_write_surface_pixel(surface, x, y, r, g, b, a) bind(c, name='SDL_WriteSurfacePixel')
             import :: c_bool, c_int, c_ptr, uint8
             implicit none
-            type(c_ptr),    intent(in), value :: surface
-            integer(c_int), intent(in), value :: x
-            integer(c_int), intent(in), value :: y
-            integer(uint8), intent(in), value :: r
-            integer(uint8), intent(in), value :: g
-            integer(uint8), intent(in), value :: b
-            integer(uint8), intent(in), value :: a
-            logical(c_bool)                   :: sdl_write_surface_pixel
+            type(c_ptr),     intent(in), value :: surface
+            integer(c_int),  intent(in), value :: x
+            integer(c_int),  intent(in), value :: y
+            integer(uint8),  intent(in), value :: r
+            integer(uint8),  intent(in), value :: g
+            integer(uint8),  intent(in), value :: b
+            integer(uint8),  intent(in), value :: a
+            logical(c_bool)                    :: sdl_write_surface_pixel
         end function sdl_write_surface_pixel
 
         ! bool SDL_WriteSurfacePixelFloat(SDL_Surface *surface, int x, int y, float r, float g, float b, float a)
         function sdl_write_surface_pixel_float(surface, x, y, r, g, b, a) bind(c, name='SDL_WriteSurfacePixelFloat')
             import :: c_bool, c_float, c_int, c_ptr
             implicit none
-            type(c_ptr),    intent(in), value :: surface
-            integer(c_int), intent(in), value :: x
-            integer(c_int), intent(in), value :: y
-            real(c_float),  intent(in), value :: r
-            real(c_float),  intent(in), value :: g
-            real(c_float),  intent(in), value :: b
-            real(c_float),  intent(in), value :: a
-            logical(c_bool)                   :: sdl_write_surface_pixel_float
+            type(c_ptr),     intent(in), value :: surface
+            integer(c_int),  intent(in), value :: x
+            integer(c_int),  intent(in), value :: y
+            real(c_float),   intent(in), value :: r
+            real(c_float),   intent(in), value :: g
+            real(c_float),   intent(in), value :: b
+            real(c_float),   intent(in), value :: a
+            logical(c_bool)                    :: sdl_write_surface_pixel_float
         end function sdl_write_surface_pixel_float
     end interface
 end module sdl3_surface

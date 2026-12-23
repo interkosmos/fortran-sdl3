@@ -45,16 +45,16 @@ module sdl3_clipboard
         function sdl_clear_clipboard_data() bind(c, name='SDL_ClearClipboardData')
             import :: c_bool
             implicit none
-            logical(c_bool) :: sdl_clear_clipboard_data
+            logical(c_bool)   :: sdl_clear_clipboard_data
         end function sdl_clear_clipboard_data
 
         ! void *SDL_GetClipboardData(const char *mime_type, size_t *size)
         function sdl_get_clipboard_data(mime_type, size) bind(c, name='SDL_GetClipboardData')
             import :: c_char, c_ptr, c_size_t
             implicit none
-            character(c_char), intent(in)  :: mime_type
-            integer(c_size_t), intent(out) :: size
-            type(c_ptr)                    :: sdl_get_clipboard_data
+            character(kind=c_char), intent(in)  :: mime_type
+            integer(c_size_t),      intent(out) :: size
+            type(c_ptr)                         :: sdl_get_clipboard_data
         end function sdl_get_clipboard_data
 
         ! char **SDL_GetClipboardMimeTypes(size_t *num_mime_types)
@@ -69,36 +69,36 @@ module sdl3_clipboard
         function sdl_get_clipboard_text_() bind(c, name='SDL_GetClipboardText')
             import :: c_ptr
             implicit none
-            type(c_ptr) :: sdl_get_clipboard_text_
+            type(c_ptr)   :: sdl_get_clipboard_text_
         end function sdl_get_clipboard_text_
 
         ! char *SDL_GetPrimarySelectionText(void)
         function sdl_get_primary_selection_text_() bind(c, name='SDL_GetPrimarySelectionText')
             import :: c_ptr
             implicit none
-            type(c_ptr) :: sdl_get_primary_selection_text_
+            type(c_ptr)   :: sdl_get_primary_selection_text_
         end function sdl_get_primary_selection_text_
 
         ! bool SDL_HasClipboardData(const char *mime_type)
         function sdl_has_clipboard_data(mime_type) bind(c, name='SDL_HasClipboardData')
             import :: c_bool, c_char
             implicit none
-            character(c_char), intent(in) :: mime_type
-            logical(c_bool)               :: sdl_has_clipboard_data
+            character(kind=c_char), intent(in) :: mime_type
+            logical(c_bool)                    :: sdl_has_clipboard_data
         end function sdl_has_clipboard_data
 
         ! bool SDL_HasClipboardText(void)
         function sdl_has_clipboard_text() bind(c, name='SDL_HasClipboardText')
             import :: c_bool
             implicit none
-            logical(c_bool) :: sdl_has_clipboard_text
+            logical(c_bool)   :: sdl_has_clipboard_text
         end function sdl_has_clipboard_text
 
         ! bool SDL_HasPrimarySelectionText(void)
         function sdl_has_primary_selection_text() bind(c, name='SDL_HasPrimarySelectionText')
             import :: c_bool
             implicit none
-            logical(c_bool) :: sdl_has_primary_selection_text
+            logical(c_bool)   :: sdl_has_primary_selection_text
         end function sdl_has_primary_selection_text
 
         ! bool SDL_SetClipboardData(SDL_ClipboardDataCallback callback, SDL_ClipboardCleanupCallback cleanup, void *userdata, const char *const *mime_types, size_t num_mime_types)
@@ -116,16 +116,16 @@ module sdl3_clipboard
         function sdl_set_clipboard_text(text) bind(c, name='SDL_SetClipboardText')
             import :: c_bool, c_char
             implicit none
-            character(c_char), intent(in) :: text
-            logical(c_bool)               :: sdl_set_clipboard_text
+            character(kind=c_char), intent(in) :: text
+            logical(c_bool)                    :: sdl_set_clipboard_text
         end function sdl_set_clipboard_text
 
         ! bool SDL_SetPrimarySelectionText(const char *text)
         function sdl_set_primary_selection_text(text) bind(c, name='SDL_SetPrimarySelectionText')
             import :: c_bool, c_char
             implicit none
-            character(c_char), intent(in) :: text
-            logical(c_bool)               :: sdl_set_primary_selection_text
+            character(kind=c_char), intent(in) :: text
+            logical(c_bool)                    :: sdl_set_primary_selection_text
         end function sdl_set_primary_selection_text
     end interface
 

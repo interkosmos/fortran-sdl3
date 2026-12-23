@@ -413,7 +413,7 @@ module sdl3_video
         function sdl_create_window(title, w, h, flags) bind(c, name='SDL_CreateWindow')
             import :: c_char, c_int, c_ptr, sdl_window_flags
             implicit none
-            character(c_char),         intent(in)        :: title
+            character(kind=c_char),    intent(in)        :: title
             integer(c_int),            intent(in), value :: w
             integer(c_int),            intent(in), value :: h
             integer(sdl_window_flags), intent(in), value :: flags
@@ -439,37 +439,37 @@ module sdl3_video
         function sdl_destroy_window_surface(window) bind(c, name='SDL_DestroyWindowSurface')
             import :: c_bool, c_ptr
             implicit none
-            type(c_ptr), intent(in), value :: window
-            logical(c_bool)                :: sdl_destroy_window_surface
+            type(c_ptr),     intent(in), value :: window
+            logical(c_bool)                    :: sdl_destroy_window_surface
         end function sdl_destroy_window_surface
 
         ! bool SDL_DisableScreenSaver(void)
         function sdl_disable_screen_saver() bind(c, name='SDL_DisableScreenSaver')
             import :: c_bool
             implicit none
-            logical(c_bool) :: sdl_disable_screen_saver
+            logical(c_bool)   :: sdl_disable_screen_saver
         end function sdl_disable_screen_saver
 
         ! SDL_EGLConfig SDL_EGL_GetCurrentConfig(void)
         function sdl_egl_get_current_config() bind(c, name='SDL_EGL_GetCurrentConfig')
             import :: c_ptr
             implicit none
-            type(c_ptr) :: sdl_egl_get_current_config
+            type(c_ptr)   :: sdl_egl_get_current_config
         end function sdl_egl_get_current_config
 
         ! SDL_EGLDisplay SDL_EGL_GetCurrentDisplay(void)
         function sdl_egl_get_current_display() bind(c, name='SDL_EGL_GetCurrentDisplay')
             import :: c_ptr
             implicit none
-            type(c_ptr) :: sdl_egl_get_current_display
+            type(c_ptr)   :: sdl_egl_get_current_display
         end function sdl_egl_get_current_display
 
         ! SDL_FunctionPointer SDL_EGL_GetProcAddress(const char *proc)
         function sdl_egl_get_proc_address_(proc) bind(c, name='SDL_EGL_GetProcAddress')
             import :: c_char, c_funptr
             implicit none
-            character(c_char), intent(in) :: proc
-            type(c_funptr)                :: sdl_egl_get_proc_address_
+            character(kind=c_char), intent(in) :: proc
+            type(c_funptr)                     :: sdl_egl_get_proc_address_
         end function sdl_egl_get_proc_address_
 
         ! SDL_EGLSurface SDL_EGL_GetWindowSurface(SDL_Window *window)
@@ -484,26 +484,26 @@ module sdl3_video
         subroutine sdl_egl_set_attribute_callbacks(platform_attrib_callback, surface_attrib_callback, context_attrib_callback, user_data) bind(c, name='SDL_EGL_SetAttributeCallbacks')
             import :: c_ptr, sdl_egl_attrib_array_callback, sdl_egl_int_array_callback
             implicit none
-            procedure(sdl_egl_attrib_array_callback), bind(c) :: platform_attrib_callback
-            procedure(sdl_egl_int_array_callback),    bind(c) :: surface_attrib_callback
-            procedure(sdl_egl_int_array_callback),    bind(c) :: context_attrib_callback
-            type(c_ptr), intent(in), value                    :: user_data
+            procedure(sdl_egl_attrib_array_callback), bind(c)           :: platform_attrib_callback
+            procedure(sdl_egl_int_array_callback),    bind(c)           :: surface_attrib_callback
+            procedure(sdl_egl_int_array_callback),    bind(c)           :: context_attrib_callback
+            type(c_ptr),                              intent(in), value :: user_data
         end subroutine sdl_egl_set_attribute_callbacks
 
         ! bool SDL_EnableScreenSaver(void)
         function sdl_enable_screen_saver() bind(c, name='SDL_EnableScreenSaver')
             import :: c_bool
             implicit none
-            logical(c_bool) :: sdl_enable_screen_saver
+            logical(c_bool)   :: sdl_enable_screen_saver
         end function sdl_enable_screen_saver
 
         ! bool SDL_FlashWindow(SDL_Window *window, SDL_FlashOperation operation)
         function sdl_flash_window(window, operation) bind(c, name='SDL_FlashWindow')
             import :: c_bool, c_int, c_ptr
             implicit none
-            type(c_ptr),    intent(in), value :: window
-            integer(c_int), intent(in), value :: operation
-            logical(c_bool)                   :: sdl_flash_window
+            type(c_ptr),     intent(in), value :: window
+            integer(c_int),  intent(in), value :: operation
+            logical(c_bool)                    :: sdl_flash_window
         end function sdl_flash_window
 
         ! bool SDL_GetClosestFullscreenDisplayMode(SDL_DisplayID displayID, int w, int h, float refresh_rate, bool include_high_density_modes, SDL_DisplayMode *closest)
@@ -539,7 +539,7 @@ module sdl3_video
         function sdl_get_current_video_driver() bind(c, name='SDL_GetCurrentVideoDriver')
             import :: c_ptr
             implicit none
-            type(c_ptr) :: sdl_get_current_video_driver
+            type(c_ptr)   :: sdl_get_current_video_driver
         end function sdl_get_current_video_driver
 
         ! const SDL_DisplayMode *SDL_GetDesktopDisplayMode(SDL_DisplayID displayID)
@@ -571,24 +571,24 @@ module sdl3_video
         function sdl_get_display_for_point(point) bind(c, name='SDL_GetDisplayForPoint')
             import :: sdl_display_id, sdl_point
             implicit none
-            type(sdl_point), intent(in) :: point
-            integer(sdl_display_id)     :: sdl_get_display_for_point
+            type(sdl_point),         intent(in) :: point
+            integer(sdl_display_id)             :: sdl_get_display_for_point
         end function sdl_get_display_for_point
 
         ! SDL_DisplayID SDL_GetDisplayForRect(const SDL_Rect *rect)
         function sdl_get_display_for_rect(rect) bind(c, name='SDL_GetDisplayForRect')
             import :: sdl_display_id, sdl_rect
             implicit none
-            type(sdl_rect), intent(in) :: rect
-            integer(sdl_display_id)    :: sdl_get_display_for_rect
+            type(sdl_rect),          intent(in) :: rect
+            integer(sdl_display_id)             :: sdl_get_display_for_rect
         end function sdl_get_display_for_rect
 
         ! SDL_DisplayID SDL_GetDisplayForWindow(SDL_Window *window)
         function sdl_get_display_for_window(window) bind(c, name='SDL_GetDisplayForWindow')
             import :: c_ptr, sdl_display_id
             implicit none
-            type(c_ptr), intent(in), value :: window
-            integer(sdl_display_id)        :: sdl_get_display_for_window
+            type(c_ptr),             intent(in), value :: window
+            integer(sdl_display_id)                    :: sdl_get_display_for_window
         end function sdl_get_display_for_window
 
         ! const char *SDL_GetDisplayName(SDL_DisplayID displayID)
@@ -603,8 +603,8 @@ module sdl3_video
         function sdl_get_display_properties(display_id) bind(c, name='SDL_GetDisplayProperties')
             import :: sdl_display_id, sdl_properties_id
             implicit none
-            integer(sdl_display_id), intent(in), value :: display_id
-            integer(sdl_properties_id)                 :: sdl_get_display_properties
+            integer(sdl_display_id),    intent(in), value :: display_id
+            integer(sdl_properties_id)                    :: sdl_get_display_properties
         end function sdl_get_display_properties
 
         ! bool SDL_GetDisplayUsableBounds(SDL_DisplayID displayID, SDL_Rect *rect)
@@ -637,7 +637,7 @@ module sdl3_video
         function sdl_get_grabbed_window() bind(c, name='SDL_GetGrabbedWindow')
             import :: c_ptr
             implicit none
-            type(c_ptr) :: sdl_get_grabbed_window
+            type(c_ptr)   :: sdl_get_grabbed_window
         end function sdl_get_grabbed_window
 
         ! SDL_DisplayOrientation SDL_GetNaturalDisplayOrientation(SDL_DisplayID displayID)
@@ -652,21 +652,21 @@ module sdl3_video
         function sdl_get_num_video_drivers() bind(c, name='SDL_GetNumVideoDrivers')
             import :: c_int
             implicit none
-            integer(c_int) :: sdl_get_num_video_drivers
+            integer(c_int)   :: sdl_get_num_video_drivers
         end function sdl_get_num_video_drivers
 
         ! SDL_DisplayID SDL_GetPrimaryDisplay(void)
         function sdl_get_primary_display() bind(c, name='SDL_GetPrimaryDisplay')
             import :: sdl_display_id
             implicit none
-            integer(sdl_display_id) :: sdl_get_primary_display
+            integer(sdl_display_id)   :: sdl_get_primary_display
         end function sdl_get_primary_display
 
         ! SDL_SystemTheme SDL_GetSystemTheme(void)
         function sdl_get_system_theme() bind(c, name='SDL_GetSystemTheme')
             import :: c_int
             implicit none
-            integer(c_int) :: sdl_get_system_theme
+            integer(c_int)   :: sdl_get_system_theme
         end function sdl_get_system_theme
 
         ! const char *SDL_GetVideoDriver(int index)
@@ -681,38 +681,38 @@ module sdl3_video
         function sdl_get_window_aspect_ratio(window, min_aspect, max_aspect) bind(c, name='SDL_GetWindowAspectRatio')
             import :: c_bool, c_float, c_ptr
             implicit none
-            type(c_ptr),   intent(in), value :: window
-            real(c_float), intent(out)       :: min_aspect
-            real(c_float), intent(out)       :: max_aspect
-            logical(c_bool)                  :: sdl_get_window_aspect_ratio
+            type(c_ptr),     intent(in), value :: window
+            real(c_float),   intent(out)       :: min_aspect
+            real(c_float),   intent(out)       :: max_aspect
+            logical(c_bool)                    :: sdl_get_window_aspect_ratio
         end function sdl_get_window_aspect_ratio
 
         ! bool SDL_GetWindowBordersSize(SDL_Window *window, int *top, int *left, int *bottom, int *right)
         function sdl_get_window_borders_size(window, top, left, bottom, right) bind(c, name='SDL_GetWindowBordersSize')
             import :: c_bool, c_int, c_ptr
             implicit none
-            type(c_ptr),    intent(in), value :: window
-            integer(c_int), intent(out)       :: top
-            integer(c_int), intent(out)       :: left
-            integer(c_int), intent(out)       :: bottom
-            integer(c_int), intent(out)       :: right
-            logical(c_bool)                   :: sdl_get_window_borders_size
+            type(c_ptr),     intent(in), value :: window
+            integer(c_int),  intent(out)       :: top
+            integer(c_int),  intent(out)       :: left
+            integer(c_int),  intent(out)       :: bottom
+            integer(c_int),  intent(out)       :: right
+            logical(c_bool)                    :: sdl_get_window_borders_size
         end function sdl_get_window_borders_size
 
         ! float SDL_GetWindowDisplayScale(SDL_Window *window)
         function sdl_get_window_display_scale(window) bind(c, name='SDL_GetWindowDisplayScale')
             import :: c_float, c_ptr
             implicit none
-            type(c_ptr), intent(in), value :: window
-            real(c_float)                  :: sdl_get_window_display_scale
+            type(c_ptr),   intent(in), value :: window
+            real(c_float)                    :: sdl_get_window_display_scale
         end function sdl_get_window_display_scale
 
         ! SDL_WindowFlags SDL_GetWindowFlags(SDL_Window *window)
         function sdl_get_window_flags(window) bind(c, name='SDL_GetWindowFlags')
             import :: c_ptr, sdl_window_flags
             implicit none
-            type(c_ptr), intent(in), value :: window
-            integer(sdl_window_flags)      :: sdl_get_window_flags
+            type(c_ptr),               intent(in), value :: window
+            integer(sdl_window_flags)                    :: sdl_get_window_flags
         end function sdl_get_window_flags
 
         ! SDL_Window *SDL_GetWindowFromID(SDL_WindowID id)
@@ -735,53 +735,53 @@ module sdl3_video
         function sdl_get_window_icc_profile(window, size) bind(c, name='SDL_GetWindowICCProfile')
             import :: c_ptr, c_size_t
             implicit none
-            type(c_ptr), intent(in), value :: window
-            integer(c_size_t), intent(out) :: size
-            type(c_ptr)                    :: sdl_get_window_icc_profile
+            type(c_ptr),       intent(in), value :: window
+            integer(c_size_t), intent(out)       :: size
+            type(c_ptr)                          :: sdl_get_window_icc_profile
         end function sdl_get_window_icc_profile
 
         ! SDL_WindowID SDL_GetWindowID(SDL_Window *window)
         function sdl_get_window_id(window) bind(c, name='SDL_GetWindowID')
             import :: c_ptr, sdl_window_id
             implicit none
-            type(c_ptr), intent(in), value :: window
-            integer(sdl_window_id)         :: sdl_get_window_id
+            type(c_ptr),            intent(in), value :: window
+            integer(sdl_window_id)                    :: sdl_get_window_id
         end function sdl_get_window_id
 
         ! bool SDL_GetWindowKeyboardGrab(SDL_Window *window)
         function sdl_get_window_keyboard_grab(window) bind(c, name='SDL_GetWindowKeyboardGrab')
             import :: c_bool, c_ptr
             implicit none
-            type(c_ptr), intent(in), value :: window
-            logical(c_bool)                :: sdl_get_window_keyboard_grab
+            type(c_ptr),     intent(in), value :: window
+            logical(c_bool)                    :: sdl_get_window_keyboard_grab
         end function sdl_get_window_keyboard_grab
 
         ! bool SDL_GetWindowMaximumSize(SDL_Window *window, int *w, int *h)
         function sdl_get_window_maximum_size(window, w, h) bind(c, name='SDL_GetWindowMaximumSize')
             import :: c_bool, c_int, c_ptr
             implicit none
-            type(c_ptr),    intent(in), value :: window
-            integer(c_int), intent(out)       :: w
-            integer(c_int), intent(out)       :: h
-            logical(c_bool)                   :: sdl_get_window_maximum_size
+            type(c_ptr),     intent(in), value :: window
+            integer(c_int),  intent(out)       :: w
+            integer(c_int),  intent(out)       :: h
+            logical(c_bool)                    :: sdl_get_window_maximum_size
         end function sdl_get_window_maximum_size
 
         ! bool SDL_GetWindowMinimumSize(SDL_Window *window, int *w, int *h)
         function sdl_get_window_minimum_size(window, w, h) bind(c, name='SDL_GetWindowMinimumSize')
             import :: c_bool, c_int, c_ptr
             implicit none
-            type(c_ptr),    intent(in), value :: window
-            integer(c_int), intent(out)       :: w
-            integer(c_int), intent(out)       :: h
-            logical(c_bool)                   :: sdl_get_window_minimum_size
+            type(c_ptr),     intent(in), value :: window
+            integer(c_int),  intent(out)       :: w
+            integer(c_int),  intent(out)       :: h
+            logical(c_bool)                    :: sdl_get_window_minimum_size
         end function sdl_get_window_minimum_size
 
         ! bool SDL_GetWindowMouseGrab(SDL_Window *window)
         function sdl_get_window_mouse_grab(window) bind(c, name='SDL_GetWindowMouseGrab')
             import :: c_bool, c_ptr
             implicit none
-            type(c_ptr), intent(in), value :: window
-            logical(c_bool)                :: sdl_get_window_mouse_grab
+            type(c_ptr),     intent(in), value :: window
+            logical(c_bool)                    :: sdl_get_window_mouse_grab
         end function sdl_get_window_mouse_grab
 
         ! const SDL_Rect *SDL_GetWindowMouseRect(SDL_Window *window)
@@ -796,8 +796,8 @@ module sdl3_video
         function sdl_get_window_opacity(window) bind(c, name='SDL_GetWindowOpacity')
             import :: c_float, c_ptr
             implicit none
-            type(c_ptr), intent(in), value :: window
-            real(c_float)                  :: sdl_get_window_opacity
+            type(c_ptr),   intent(in), value :: window
+            real(c_float)                    :: sdl_get_window_opacity
         end function sdl_get_window_opacity
 
         ! SDL_Window *SDL_GetWindowParent(SDL_Window *window)
@@ -812,79 +812,79 @@ module sdl3_video
         function sdl_get_window_pixel_density(window) bind(c, name='SDL_GetWindowPixelDensity')
             import :: c_float, c_ptr
             implicit none
-            type(c_ptr), intent(in), value :: window
-            real(c_float)                  :: sdl_get_window_pixel_density
+            type(c_ptr),   intent(in), value :: window
+            real(c_float)                    :: sdl_get_window_pixel_density
         end function sdl_get_window_pixel_density
 
         ! SDL_PixelFormat SDL_GetWindowPixelFormat(SDL_Window *window)
         function sdl_get_window_pixel_format(window) bind(c, name='SDL_GetWindowPixelFormat')
             import :: c_int, c_ptr
             implicit none
-            type(c_ptr), intent(in), value :: window
-            integer(c_int)                 :: sdl_get_window_pixel_format
+            type(c_ptr),    intent(in), value :: window
+            integer(c_int)                    :: sdl_get_window_pixel_format
         end function sdl_get_window_pixel_format
 
         ! bool SDL_GetWindowPosition(SDL_Window *window, int *x, int *y)
         function sdl_get_window_position(window, x, y) bind(c, name='SDL_GetWindowPosition')
             import :: c_bool, c_int, c_ptr
             implicit none
-            type(c_ptr),    intent(in), value :: window
-            integer(c_int), intent(out)       :: x
-            integer(c_int), intent(out)       :: y
-            logical(c_bool)                   :: sdl_get_window_position
+            type(c_ptr),     intent(in), value :: window
+            integer(c_int),  intent(out)       :: x
+            integer(c_int),  intent(out)       :: y
+            logical(c_bool)                    :: sdl_get_window_position
         end function sdl_get_window_position
 
         ! SDL_ProgressState SDL_GetWindowProgressState(SDL_Window *window)
         function sdl_get_window_progress_state(window) bind(c, name='SDL_GetWindowProgressState')
             import :: c_int, c_ptr
             implicit none
-            type(c_ptr), intent(in), value :: window
-            integer(c_int)                 :: sdl_get_window_progress_state
+            type(c_ptr),    intent(in), value :: window
+            integer(c_int)                    :: sdl_get_window_progress_state
         end function sdl_get_window_progress_state
 
         ! float SDL_GetWindowProgressValue(SDL_Window *window)
         function sdl_get_window_progress_value(window) bind(c, name='SDL_GetWindowProgressValue')
             import :: c_float, c_ptr
             implicit none
-            type(c_ptr), intent(in), value :: window
-            real(c_float)                  :: sdl_get_window_progress_value
+            type(c_ptr),   intent(in), value :: window
+            real(c_float)                    :: sdl_get_window_progress_value
         end function sdl_get_window_progress_value
 
         ! SDL_PropertiesID SDL_GetWindowProperties(SDL_Window *window)
         function sdl_get_window_properties(window) bind(c, name='SDL_GetWindowProperties')
             import :: c_ptr, sdl_properties_id
             implicit none
-            type(c_ptr), intent(in), value :: window
-            integer(sdl_properties_id)     :: sdl_get_window_properties
+            type(c_ptr),                intent(in), value :: window
+            integer(sdl_properties_id)                    :: sdl_get_window_properties
         end function sdl_get_window_properties
 
         ! bool SDL_GetWindowSafeArea(SDL_Window *window, SDL_Rect *rect)
         function sdl_get_window_safe_area(window, rect) bind(c, name='SDL_GetWindowSafeArea')
             import :: c_bool, c_ptr, sdl_rect
             implicit none
-            type(c_ptr),    intent(in), value :: window
-            type(sdl_rect), intent(in)        :: rect
-            logical(c_bool)                   :: sdl_get_window_safe_area
+            type(c_ptr),     intent(in), value :: window
+            type(sdl_rect),  intent(in)        :: rect
+            logical(c_bool)                    :: sdl_get_window_safe_area
         end function sdl_get_window_safe_area
 
         ! bool SDL_GetWindowSize(SDL_Window *window, int *w, int *h)
         function sdl_get_window_size(window, w, h) bind(c, name='SDL_GetWindowSize')
             import :: c_bool, c_int, c_ptr
             implicit none
-            type(c_ptr),    intent(in), value :: window
-            integer(c_int), intent(out)       :: w
-            integer(c_int), intent(out)       :: h
-            logical(c_bool)                   :: sdl_get_window_size
+            type(c_ptr),     intent(in), value :: window
+            integer(c_int),  intent(out)       :: w
+            integer(c_int),  intent(out)       :: h
+            logical(c_bool)                    :: sdl_get_window_size
         end function sdl_get_window_size
 
         ! bool SDL_GetWindowSizeInPixels(SDL_Window *window, int *w, int *h)
         function sdl_get_window_size_in_pixels(window, w, h) bind(c, name='SDL_GetWindowSizeInPixels')
             import :: c_bool, c_int, c_ptr
             implicit none
-            type(c_ptr),    intent(in), value :: window
-            integer(c_int), intent(out)       :: w
-            integer(c_int), intent(out)       :: h
-            logical(c_bool)                   :: sdl_get_window_size_in_pixels
+            type(c_ptr),     intent(in), value :: window
+            integer(c_int),  intent(out)       :: w
+            integer(c_int),  intent(out)       :: h
+            logical(c_bool)                    :: sdl_get_window_size_in_pixels
         end function sdl_get_window_size_in_pixels
 
         ! SDL_Surface *SDL_GetWindowSurface(SDL_Window *window)
@@ -899,9 +899,9 @@ module sdl3_video
         function sdl_get_window_surface_vsync(window, vsync) bind(c, name='SDL_GetWindowSurfaceVSync')
             import :: c_bool, c_int, c_ptr
             implicit none
-            type(c_ptr),    intent(in), value :: window
-            integer(c_int), intent(out)       :: vsync
-            logical(c_bool)                   :: sdl_get_window_surface_vsync
+            type(c_ptr),     intent(in), value :: window
+            integer(c_int),  intent(out)       :: vsync
+            logical(c_bool)                    :: sdl_get_window_surface_vsync
         end function sdl_get_window_surface_vsync
 
         ! const char *SDL_GetWindowTitle(SDL_Window *window)
@@ -932,72 +932,72 @@ module sdl3_video
         function sdl_gl_destroy_context(context) bind(c, name='SDL_GL_DestroyContext')
             import :: c_bool, c_ptr
             implicit none
-            type(c_ptr), intent(in), value :: context
-            logical(c_bool)                :: sdl_gl_destroy_context
+            type(c_ptr),     intent(in), value :: context
+            logical(c_bool)                    :: sdl_gl_destroy_context
         end function sdl_gl_destroy_context
 
         ! bool SDL_GL_ExtensionSupported(const char *extension)
         function sdl_gl_extension_supported(extension) bind(c, name='SDL_GL_ExtensionSupported')
             import :: c_bool, c_char
             implicit none
-            character(c_char), intent(in) :: extension
-            logical(c_bool)               :: sdl_gl_extension_supported
+            character(kind=c_char), intent(in) :: extension
+            logical(c_bool)                    :: sdl_gl_extension_supported
         end function sdl_gl_extension_supported
 
         ! bool SDL_GL_GetAttribute(SDL_GLAttr attr, int *value)
         function sdl_gl_get_attribute(attr, value) bind(c, name='SDL_GL_GetAttribute')
             import :: c_bool, c_int
             implicit none
-            integer(c_int), intent(in), value :: attr
-            integer(c_int), intent(out)       :: value
-            logical(c_bool)                   :: sdl_gl_get_attribute
+            integer(c_int),  intent(in), value :: attr
+            integer(c_int),  intent(out)       :: value
+            logical(c_bool)                    :: sdl_gl_get_attribute
         end function sdl_gl_get_attribute
 
         ! SDL_GLContext SDL_GL_GetCurrentContext(void)
         function sdl_gl_get_current_context() bind(c, name='SDL_GL_GetCurrentContext')
             import :: c_ptr
             implicit none
-            type(c_ptr) :: sdl_gl_get_current_context
+            type(c_ptr)   :: sdl_gl_get_current_context
         end function sdl_gl_get_current_context
 
         ! SDL_Window *SDL_GL_GetCurrentWindow(void)
         function sdl_gl_get_current_window() bind(c, name='SDL_GL_GetCurrentWindow')
             import :: c_ptr
             implicit none
-            type(c_ptr) :: sdl_gl_get_current_window
+            type(c_ptr)   :: sdl_gl_get_current_window
         end function sdl_gl_get_current_window
 
         ! SDL_FunctionPointer SDL_GL_GetProcAddress(const char *proc)
         function sdl_gl_get_proc_address_(proc) bind(c, name='SDL_GL_GetProcAddress')
             import :: c_char, c_funptr
             implicit none
-            character(c_char), intent(in) :: proc
-            type(c_funptr)                :: sdl_gl_get_proc_address_
+            character(kind=c_char), intent(in) :: proc
+            type(c_funptr)                     :: sdl_gl_get_proc_address_
         end function sdl_gl_get_proc_address_
 
         ! bool SDL_GL_GetSwapInterval(int *interval)
         function sdl_gl_get_swap_interval(interval) bind(c, name='SDL_GL_GetSwapInterval')
             import :: c_bool, c_int
             implicit none
-            integer(c_int), intent(out) :: interval
-            logical(c_bool)             :: sdl_gl_get_swap_interval
+            integer(c_int),  intent(out) :: interval
+            logical(c_bool)              :: sdl_gl_get_swap_interval
         end function sdl_gl_get_swap_interval
 
         ! bool SDL_GL_LoadLibrary(const char *path)
         function sdl_gl_load_library(path) bind(c, name='SDL_GL_LoadLibrary')
             import :: c_bool, c_char
             implicit none
-            character(c_char), intent(in) :: path
-            logical(c_bool)               :: sdl_gl_load_library
+            character(kind=c_char), intent(in) :: path
+            logical(c_bool)                    :: sdl_gl_load_library
         end function sdl_gl_load_library
 
         ! bool SDL_GL_MakeCurrent(SDL_Window *window, SDL_GLContext context)
         function sdl_gl_make_current(window, context) bind(c, name='SDL_GL_MakeCurrent')
             import :: c_bool, c_ptr
             implicit none
-            type(c_ptr), intent(in), value :: window
-            type(c_ptr), intent(in), value :: context
-            logical(c_bool)                :: sdl_gl_make_current
+            type(c_ptr),     intent(in), value :: window
+            type(c_ptr),     intent(in), value :: context
+            logical(c_bool)                    :: sdl_gl_make_current
         end function sdl_gl_make_current
 
         ! void SDL_GL_ResetAttributes(void)
@@ -1008,25 +1008,25 @@ module sdl3_video
         function sdl_gl_set_attribute(attr, value) bind(c, name='SDL_GL_SetAttribute')
             import :: c_bool, c_int
             implicit none
-            integer(c_int), intent(in), value :: attr
-            integer(c_int), intent(in), value :: value
-            logical(c_bool)                   :: sdl_gl_set_attribute
+            integer(c_int),  intent(in), value :: attr
+            integer(c_int),  intent(in), value :: value
+            logical(c_bool)                    :: sdl_gl_set_attribute
         end function sdl_gl_set_attribute
 
         ! bool SDL_GL_SetSwapInterval(int interval)
         function sdl_gl_set_swap_interval(interval) bind(c, name='SDL_GL_SetSwapInterval')
             import :: c_bool, c_int
             implicit none
-            integer(c_int), intent(in), value :: interval
-            logical(c_bool)                   :: sdl_gl_set_swap_interval
+            integer(c_int),  intent(in), value :: interval
+            logical(c_bool)                    :: sdl_gl_set_swap_interval
         end function sdl_gl_set_swap_interval
 
         ! bool SDL_GL_SwapWindow(SDL_Window *window)
         function sdl_gl_swap_window(window) bind(c, name='SDL_GL_SwapWindow')
             import :: c_bool, c_ptr
             implicit none
-            type(c_ptr), intent(in), value :: window
-            logical(c_bool)                :: sdl_gl_swap_window
+            type(c_ptr),     intent(in), value :: window
+            logical(c_bool)                    :: sdl_gl_swap_window
         end function sdl_gl_swap_window
 
         ! void SDL_GL_UnloadLibrary(void)
@@ -1037,47 +1037,47 @@ module sdl3_video
         function sdl_hide_window(window) bind(c, name='SDL_HideWindow')
             import :: c_bool, c_ptr
             implicit none
-            type(c_ptr), intent(in), value :: window
-            logical(c_bool)                :: sdl_hide_window
+            type(c_ptr),     intent(in), value :: window
+            logical(c_bool)                    :: sdl_hide_window
         end function sdl_hide_window
 
         ! bool SDL_MaximizeWindow(SDL_Window *window)
         function sdl_maximize_window(window) bind(c, name='SDL_MaximizeWindow')
             import :: c_bool, c_ptr
             implicit none
-            type(c_ptr), intent(in), value :: window
-            logical(c_bool)                :: sdl_maximize_window
+            type(c_ptr),     intent(in), value :: window
+            logical(c_bool)                    :: sdl_maximize_window
         end function sdl_maximize_window
 
         ! bool SDL_MinimizeWindow(SDL_Window *window)
         function sdl_minimize_window(window) bind(c, name='SDL_MinimizeWindow')
             import :: c_bool, c_ptr
             implicit none
-            type(c_ptr), intent(in), value :: window
-            logical(c_bool)                :: sdl_minimize_window
+            type(c_ptr),     intent(in), value :: window
+            logical(c_bool)                    :: sdl_minimize_window
         end function sdl_minimize_window
 
         ! bool SDL_RaiseWindow(SDL_Window *window)
         function sdl_raise_window(window) bind(c, name='SDL_RaiseWindow')
             import :: c_bool, c_ptr
             implicit none
-            type(c_ptr), intent(in), value :: window
-            logical(c_bool)                :: sdl_raise_window
+            type(c_ptr),     intent(in), value :: window
+            logical(c_bool)                    :: sdl_raise_window
         end function sdl_raise_window
 
         ! bool SDL_RestoreWindow(SDL_Window *window)
         function sdl_restore_window(window) bind(c, name='SDL_RestoreWindow')
             import :: c_bool, c_ptr
             implicit none
-            type(c_ptr), intent(in), value :: window
-            logical(c_bool)                :: sdl_restore_window
+            type(c_ptr),     intent(in), value :: window
+            logical(c_bool)                    :: sdl_restore_window
         end function sdl_restore_window
 
         ! bool SDL_ScreenSaverEnabled(void)
         function sdl_screen_saver_enabled() bind(c, name='SDL_ScreenSaverEnabled')
             import :: c_bool
             implicit none
-            logical(c_bool) :: sdl_screen_saver_enabled
+            logical(c_bool)   :: sdl_screen_saver_enabled
         end function sdl_screen_saver_enabled
 
         ! bool SDL_SetWindowAlwaysOnTop(SDL_Window *window, bool on_top)
@@ -1093,10 +1093,10 @@ module sdl3_video
         function sdl_set_window_aspect_ratio(window, min_aspect, max_aspect) bind(c, name='SDL_SetWindowAspectRatio')
             import :: c_bool, c_float, c_ptr
             implicit none
-            type(c_ptr),   intent(in), value :: window
-            real(c_float), intent(in), value :: min_aspect
-            real(c_float), intent(in), value :: max_aspect
-            logical(c_bool)                  :: sdl_set_window_aspect_ratio
+            type(c_ptr),     intent(in), value :: window
+            real(c_float),   intent(in), value :: min_aspect
+            real(c_float),   intent(in), value :: max_aspect
+            logical(c_bool)                    :: sdl_set_window_aspect_ratio
         end function sdl_set_window_aspect_ratio
 
         ! bool SDL_SetWindowBordered(SDL_Window *window, bool bordered)
@@ -1148,19 +1148,19 @@ module sdl3_video
         function sdl_set_window_hit_test(window, callback, callback_data) bind(c, name='SDL_SetWindowHitTest')
             import :: c_bool, c_ptr, sdl_hit_test
             implicit none
-            type(c_ptr), intent(in), value   :: window
-            procedure(sdl_hit_test), bind(c) :: callback
-            type(c_ptr), intent(in), value   :: callback_data
-            logical(c_bool)                  :: sdl_set_window_hit_test
+            type(c_ptr),             intent(in), value :: window
+            procedure(sdl_hit_test), bind(c)           :: callback
+            type(c_ptr),             intent(in), value :: callback_data
+            logical(c_bool)                            :: sdl_set_window_hit_test
         end function sdl_set_window_hit_test
 
         ! bool SDL_SetWindowIcon(SDL_Window *window, SDL_Surface *icon)
         function sdl_set_window_icon(window, icon) bind(c, name='SDL_SetWindowIcon')
             import :: c_bool, c_ptr
             implicit none
-            type(c_ptr), intent(in), value :: window
-            type(c_ptr), intent(in), value :: icon
-            logical(c_bool)                :: sdl_set_window_icon
+            type(c_ptr),     intent(in), value :: window
+            type(c_ptr),     intent(in), value :: icon
+            logical(c_bool)                    :: sdl_set_window_icon
         end function sdl_set_window_icon
 
         ! bool SDL_SetWindowKeyboardGrab(SDL_Window *window, bool grabbed)
@@ -1176,20 +1176,20 @@ module sdl3_video
         function sdl_set_window_maximum_size(window, max_w, max_h) bind(c, name='SDL_SetWindowMaximumSize')
             import :: c_bool, c_int, c_ptr
             implicit none
-            type(c_ptr),    intent(in), value :: window
-            integer(c_int), intent(in), value :: max_w
-            integer(c_int), intent(in), value :: max_h
-            logical(c_bool)                   :: sdl_set_window_maximum_size
+            type(c_ptr),     intent(in), value :: window
+            integer(c_int),  intent(in), value :: max_w
+            integer(c_int),  intent(in), value :: max_h
+            logical(c_bool)                    :: sdl_set_window_maximum_size
         end function sdl_set_window_maximum_size
 
         ! bool SDL_SetWindowMinimumSize(SDL_Window *window, int min_w, int min_h)
         function sdl_set_window_minimum_size(window, min_w, min_h) bind(c, name='SDL_SetWindowMinimumSize')
             import :: c_bool, c_int, c_ptr
             implicit none
-            type(c_ptr),    intent(in), value :: window
-            integer(c_int), intent(in), value :: min_w
-            integer(c_int), intent(in), value :: min_h
-            logical(c_bool)                   :: sdl_set_window_minimum_size
+            type(c_ptr),     intent(in), value :: window
+            integer(c_int),  intent(in), value :: min_w
+            integer(c_int),  intent(in), value :: min_h
+            logical(c_bool)                    :: sdl_set_window_minimum_size
         end function sdl_set_window_minimum_size
 
         ! bool SDL_SetWindowModal(SDL_Window *window, bool modal)
@@ -1214,55 +1214,55 @@ module sdl3_video
         function sdl_set_window_mouse_rect(window, rect) bind(c, name='SDL_SetWindowMouseRect')
             import :: c_bool, c_ptr, sdl_rect
             implicit none
-            type(c_ptr),    intent(in), value :: window
-            type(sdl_rect), intent(in)        :: rect
-            logical(c_bool)                   :: sdl_set_window_mouse_rect
+            type(c_ptr),     intent(in), value :: window
+            type(sdl_rect),  intent(in)        :: rect
+            logical(c_bool)                    :: sdl_set_window_mouse_rect
         end function sdl_set_window_mouse_rect
 
         ! bool SDL_SetWindowOpacity(SDL_Window *window, float opacity)
         function sdl_set_window_opacity(window, opacity) bind(c, name='SDL_SetWindowOpacity')
             import :: c_bool, c_float, c_ptr
             implicit none
-            type(c_ptr),   intent(in), value :: window
-            real(c_float), intent(in), value :: opacity
-            logical(c_bool)                  :: sdl_set_window_opacity
+            type(c_ptr),     intent(in), value :: window
+            real(c_float),   intent(in), value :: opacity
+            logical(c_bool)                    :: sdl_set_window_opacity
         end function sdl_set_window_opacity
 
         ! bool SDL_SetWindowParent(SDL_Window *window, SDL_Window *parent)
         function sdl_set_window_parent(window, parent) bind(c, name='SDL_SetWindowParent')
             import :: c_bool, c_ptr
             implicit none
-            type(c_ptr), intent(in), value :: window
-            type(c_ptr), intent(in), value :: parent
-            logical(c_bool)                :: sdl_set_window_parent
+            type(c_ptr),     intent(in), value :: window
+            type(c_ptr),     intent(in), value :: parent
+            logical(c_bool)                    :: sdl_set_window_parent
         end function sdl_set_window_parent
 
         ! bool SDL_SetWindowPosition(SDL_Window *window, int x, int y)
         function sdl_set_window_position(window, x, y) bind(c, name='SDL_SetWindowPosition')
             import :: c_bool, c_int, c_ptr
             implicit none
-            type(c_ptr),    intent(in), value :: window
-            integer(c_int), intent(in), value :: x
-            integer(c_int), intent(in), value :: y
-            logical(c_bool)                   :: sdl_set_window_position
+            type(c_ptr),     intent(in), value :: window
+            integer(c_int),  intent(in), value :: x
+            integer(c_int),  intent(in), value :: y
+            logical(c_bool)                    :: sdl_set_window_position
         end function sdl_set_window_position
 
         ! bool SDL_SetWindowProgressState(SDL_Window *window, SDL_ProgressState state)
         function sdl_set_window_progress_state(window, state) bind(c, name='SDL_SetWindowProgressState')
             import :: c_bool, c_int, c_ptr
             implicit none
-            type(c_ptr),    intent(in), value :: window
-            integer(c_int), intent(in), value :: state
-            logical(c_bool)                   :: sdl_set_window_progress_state
+            type(c_ptr),     intent(in), value :: window
+            integer(c_int),  intent(in), value :: state
+            logical(c_bool)                    :: sdl_set_window_progress_state
         end function sdl_set_window_progress_state
 
         ! bool SDL_SetWindowProgressValue(SDL_Window *window, float value)
         function sdl_set_window_progress_value(window, value) bind(c, name='SDL_SetWindowProgressValue')
             import :: c_bool, c_float, c_ptr
             implicit none
-            type(c_ptr),   intent(in), value :: window
-            real(c_float), intent(in), value :: value
-            logical(c_bool)                  :: sdl_set_window_progress_value
+            type(c_ptr),     intent(in), value :: window
+            real(c_float),   intent(in), value :: value
+            logical(c_bool)                    :: sdl_set_window_progress_value
         end function sdl_set_window_progress_value
 
         ! bool SDL_SetWindowResizable(SDL_Window *window, bool resizable)
@@ -1278,89 +1278,89 @@ module sdl3_video
         function sdl_set_window_shape(window, shape) bind(c, name='SDL_SetWindowShape')
             import :: c_bool, c_ptr
             implicit none
-            type(c_ptr), intent(in), value :: window
-            type(c_ptr), intent(in), value :: shape
-            logical(c_bool)                :: sdl_set_window_shape
+            type(c_ptr),     intent(in), value :: window
+            type(c_ptr),     intent(in), value :: shape
+            logical(c_bool)                    :: sdl_set_window_shape
         end function sdl_set_window_shape
 
         ! bool SDL_SetWindowSize(SDL_Window *window, int w, int h)
         function sdl_set_window_size(window, w, h) bind(c, name='SDL_SetWindowSize')
             import :: c_bool, c_int, c_ptr
             implicit none
-            type(c_ptr),    intent(in), value :: window
-            integer(c_int), intent(in), value :: w
-            integer(c_int), intent(in), value :: h
-            logical(c_bool)                   :: sdl_set_window_size
+            type(c_ptr),     intent(in), value :: window
+            integer(c_int),  intent(in), value :: w
+            integer(c_int),  intent(in), value :: h
+            logical(c_bool)                    :: sdl_set_window_size
         end function sdl_set_window_size
 
         ! bool SDL_SetWindowSurfaceVSync(SDL_Window *window, int vsync)
         function sdl_set_window_surface_vsync(window, vsync) bind(c, name='SDL_SetWindowSurfaceVSync')
             import :: c_bool, c_int, c_ptr
             implicit none
-            type(c_ptr),    intent(in), value :: window
-            integer(c_int), intent(in), value :: vsync
-            logical(c_bool)                   :: sdl_set_window_surface_vsync
+            type(c_ptr),     intent(in), value :: window
+            integer(c_int),  intent(in), value :: vsync
+            logical(c_bool)                    :: sdl_set_window_surface_vsync
         end function sdl_set_window_surface_vsync
 
         ! bool SDL_SetWindowTitle(SDL_Window *window, const char *title)
         function sdl_set_window_title(window, title) bind(c, name='SDL_SetWindowTitle')
             import :: c_bool, c_char, c_ptr
             implicit none
-            type(c_ptr),       intent(in), value :: window
-            character(c_char), intent(in)        :: title
-            logical(c_bool)                      :: sdl_set_window_title
+            type(c_ptr),            intent(in), value :: window
+            character(kind=c_char), intent(in)        :: title
+            logical(c_bool)                           :: sdl_set_window_title
         end function sdl_set_window_title
 
         ! bool SDL_ShowWindow(SDL_Window *window)
         function sdl_show_window(window) bind(c, name='SDL_ShowWindow')
             import :: c_bool, c_ptr
             implicit none
-            type(c_ptr), intent(in), value :: window
-            logical(c_bool)                :: sdl_show_window
+            type(c_ptr),     intent(in), value :: window
+            logical(c_bool)                    :: sdl_show_window
         end function sdl_show_window
 
         ! bool SDL_ShowWindowSystemMenu(SDL_Window *window, int x, int y)
         function sdl_show_window_system_menu(window, x, y) bind(c, name='SDL_ShowWindowSystemMenu')
             import :: c_bool, c_int, c_ptr
             implicit none
-            type(c_ptr),    intent(in), value :: window
-            integer(c_int), intent(in), value :: x
-            integer(c_int), intent(in), value :: y
-            logical(c_bool)                   :: sdl_show_window_system_menu
+            type(c_ptr),     intent(in), value :: window
+            integer(c_int),  intent(in), value :: x
+            integer(c_int),  intent(in), value :: y
+            logical(c_bool)                    :: sdl_show_window_system_menu
         end function sdl_show_window_system_menu
 
         ! bool SDL_SyncWindow(SDL_Window *window)
         function sdl_sync_window(window) bind(c, name='SDL_SyncWindow')
             import :: c_bool, c_ptr
             implicit none
-            type(c_ptr), intent(in), value :: window
-            logical(c_bool)                :: sdl_sync_window
+            type(c_ptr),     intent(in), value :: window
+            logical(c_bool)                    :: sdl_sync_window
         end function sdl_sync_window
 
         ! bool SDL_UpdateWindowSurface(SDL_Window *window)
         function sdl_update_window_surface(window) bind(c, name='SDL_UpdateWindowSurface')
             import :: c_bool, c_ptr
             implicit none
-            type(c_ptr), intent(in), value :: window
-            logical(c_bool)                :: sdl_update_window_surface
+            type(c_ptr),     intent(in), value :: window
+            logical(c_bool)                    :: sdl_update_window_surface
         end function sdl_update_window_surface
 
         ! bool SDL_UpdateWindowSurfaceRects(SDL_Window *window, const SDL_Rect *rects, int numrects)
         function sdl_update_window_surface_rects(window, rects, numrects) bind(c, name='SDL_UpdateWindowSurfaceRects')
             import :: c_bool, c_int, c_ptr, sdl_rect
             implicit none
-            type(c_ptr),    intent(in), value :: window
-            type(sdl_rect), intent(in)        :: rects
-            integer(c_int), intent(in), value :: numrects
-            logical(c_bool)                   :: sdl_update_window_surface_rects
+            type(c_ptr),     intent(in), value :: window
+            type(sdl_rect),  intent(in)        :: rects
+            integer(c_int),  intent(in), value :: numrects
+            logical(c_bool)                    :: sdl_update_window_surface_rects
         end function sdl_update_window_surface_rects
 
         ! bool SDL_WindowHasSurface(SDL_Window *window)
         function sdl_window_has_surface(window) bind(c, name='SDL_WindowHasSurface')
             import :: c_bool, c_ptr
             implicit none
-            type(c_ptr), intent(in), value :: window
-            logical(c_bool)                :: sdl_window_has_surface
+            type(c_ptr),     intent(in), value :: window
+            logical(c_bool)                    :: sdl_window_has_surface
         end function sdl_window_has_surface
     end interface
 

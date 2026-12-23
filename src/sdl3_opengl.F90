@@ -3689,7 +3689,7 @@ module sdl3_opengl
         function glGetError() bind(c, name='glGetError')
             import :: GLenum
             implicit none
-            integer(GLenum) :: glGetError
+            integer(GLenum)   :: glGetError
         end function glGetError
 
         ! void glGetFloatv(GLenum pname, GLfloat *params)
@@ -3884,8 +3884,8 @@ module sdl3_opengl
         function glGetString_(name) bind(c, name='glGetString')
             import :: GLenum, c_ptr
             implicit none
-            integer(GLenum),  intent(in), value :: name
-            type(c_ptr)                         :: glGetString_
+            integer(GLenum), intent(in), value :: name
+            type(c_ptr)                        :: glGetString_
         end function glGetString_
 
         ! void glGetTexEnvfv(GLenum target, GLenum pname, GLfloat *params)
@@ -4103,24 +4103,24 @@ module sdl3_opengl
         function glIsEnabled(cap) bind(c, name='glIsEnabled')
             import :: GLboolean, GLenum
             implicit none
-            integer(GLenum), intent(in), value :: cap
-            integer(GLboolean)                 :: glIsEnabled
+            integer(GLenum),    intent(in), value :: cap
+            integer(GLboolean)                    :: glIsEnabled
         end function glIsEnabled
 
         ! GLboolean glIsList(GLuint list)
         function glIsList(list) bind(c, name='glIsList')
             import :: GLboolean, GLuint
             implicit none
-            integer(GLuint), intent(in), value :: list
-            integer(GLboolean)                 :: glIsList
+            integer(GLuint),    intent(in), value :: list
+            integer(GLboolean)                    :: glIsList
         end function glIsList
 
         ! GLboolean glIsTexture(GLuint texture)
         function glIsTexture(texture) bind(c, name='glIsTexture')
             import :: GLboolean, GLuint
             implicit none
-            integer(GLuint), intent(in), value :: texture
-            integer(GLboolean)                 :: glIsTexture
+            integer(GLuint),    intent(in), value :: texture
+            integer(GLboolean)                    :: glIsTexture
         end function glIsTexture
 
         ! void glLightModelf(GLenum pname, GLfloat param)
@@ -5119,7 +5119,7 @@ module sdl3_opengl
             implicit none
             integer(GLenum),  intent(in), value :: map
             integer(GLsizei), intent(in), value :: mapsize
-            real(GLfloat),    intent(in) :: values(*)
+            real(GLfloat),    intent(in)        :: values(*)
         end subroutine glPixelMapfv
 
         ! void glPixelMapuiv(GLenum map, GLsizei mapsize, const GLuint *values)
@@ -5128,7 +5128,7 @@ module sdl3_opengl
             implicit none
             integer(GLenum),  intent(in), value :: map
             integer(GLsizei), intent(in), value :: mapsize
-            integer(GLuint),  intent(in) :: values(*)
+            integer(GLuint),  intent(in)        :: values(*)
         end subroutine glPixelMapuiv
 
         ! void glPixelMapusv(GLenum map, GLsizei mapsize, const GLushort *values)
@@ -5137,7 +5137,7 @@ module sdl3_opengl
             implicit none
             integer(GLenum),   intent(in), value :: map
             integer(GLsizei),  intent(in), value :: mapsize
-            integer(GLushort), intent(in) :: values(*)
+            integer(GLushort), intent(in)        :: values(*)
         end subroutine glPixelMapusv
 
         ! void glPixelStoref(GLenum pname, GLfloat param)
@@ -5231,8 +5231,8 @@ module sdl3_opengl
             import :: GLclampf, GLsizei, GLuint
             implicit none
             integer(GLsizei), intent(in), value :: n
-            integer(GLuint),  intent(in) :: textures(*)
-            real(GLclampf),   intent(in) :: priorities(*)
+            integer(GLuint),  intent(in)        :: textures(*)
+            real(GLclampf),   intent(in)        :: priorities(*)
         end subroutine glPrioritizeTextures
 
         ! void glPushAttrib(GLbitfield mask)

@@ -150,7 +150,7 @@ module sdl3_mouse
             integer(c_int), intent(in), value :: h
             integer(c_int), intent(in), value :: hot_x
             integer(c_int), intent(in), value :: hot_y
-            type(c_ptr) :: sdl_create_cursor
+            type(c_ptr)                       :: sdl_create_cursor
         end function sdl_create_cursor
 
         ! SDL_Cursor *SDL_CreateSystemCursor(SDL_SystemCursor id)
@@ -165,7 +165,7 @@ module sdl3_mouse
         function sdl_cursor_visible() bind(c, name='SDL_CursorVisible')
             import :: c_bool
             implicit none
-            logical(c_bool) :: sdl_cursor_visible
+            logical(c_bool)   :: sdl_cursor_visible
         end function sdl_cursor_visible
 
         ! void SDL_DestroyCursor(SDL_Cursor *cursor)
@@ -179,23 +179,23 @@ module sdl3_mouse
         function sdl_get_cursor() bind(c, name='SDL_GetCursor')
             import :: c_ptr
             implicit none
-            type(c_ptr) :: sdl_get_cursor
+            type(c_ptr)   :: sdl_get_cursor
         end function sdl_get_cursor
 
         ! SDL_Cursor *SDL_GetDefaultCursor(void)
         function sdl_get_default_cursor() bind(c, name='SDL_GetDefaultCursor')
             import :: c_ptr
             implicit none
-            type(c_ptr) :: sdl_get_default_cursor
+            type(c_ptr)   :: sdl_get_default_cursor
         end function sdl_get_default_cursor
 
         ! SDL_MouseButtonFlags SDL_GetGlobalMouseState(float *x, float *y)
         function sdl_get_global_mouse_state(x, y) bind(c, name='SDL_GetGlobalMouseState')
             import :: c_float, sdl_mouse_button_flags
             implicit none
-            real(c_float), intent(out)      :: x
-            real(c_float), intent(out)      :: y
-            integer(sdl_mouse_button_flags) :: sdl_get_global_mouse_state
+            real(c_float),                   intent(out) :: x
+            real(c_float),                   intent(out) :: y
+            integer(sdl_mouse_button_flags)              :: sdl_get_global_mouse_state
         end function sdl_get_global_mouse_state
 
         ! SDL_MouseID *SDL_GetMice(int *count)
@@ -210,7 +210,7 @@ module sdl3_mouse
         function sdl_get_mouse_focus() bind(c, name='SDL_GetMouseFocus')
             import :: c_ptr
             implicit none
-            type(c_ptr) :: sdl_get_mouse_focus
+            type(c_ptr)   :: sdl_get_mouse_focus
         end function sdl_get_mouse_focus
 
         ! const char *SDL_GetMouseNameForID(SDL_MouseID instance_id)
@@ -225,57 +225,57 @@ module sdl3_mouse
         function sdl_get_mouse_state(x, y) bind(c, name='SDL_GetMouseState')
             import :: c_float, sdl_mouse_button_flags
             implicit none
-            real(c_float), intent(out)      :: x
-            real(c_float), intent(out)      :: y
-            integer(sdl_mouse_button_flags) :: sdl_get_mouse_state
+            real(c_float),                   intent(out) :: x
+            real(c_float),                   intent(out) :: y
+            integer(sdl_mouse_button_flags)              :: sdl_get_mouse_state
         end function sdl_get_mouse_state
 
         ! SDL_MouseButtonFlags SDL_GetRelativeMouseState(float *x, float *y)
         function sdl_get_relative_mouse_state(x, y) bind(c, name='SDL_GetRelativeMouseState')
             import :: c_float, sdl_mouse_button_flags
             implicit none
-            real(c_float), intent(out)      :: x
-            real(c_float), intent(out)      :: y
-            integer(sdl_mouse_button_flags) :: sdl_get_relative_mouse_state
+            real(c_float),                   intent(out) :: x
+            real(c_float),                   intent(out) :: y
+            integer(sdl_mouse_button_flags)              :: sdl_get_relative_mouse_state
         end function sdl_get_relative_mouse_state
 
         ! bool SDL_GetWindowRelativeMouseMode(SDL_Window *window)
         function sdl_get_window_relative_mouse_mode(window) bind(c, name='SDL_GetWindowRelativeMouseMode')
             import :: c_bool, c_ptr
             implicit none
-            type(c_ptr), intent(in), value :: window
-            logical(c_bool)                :: sdl_get_window_relative_mouse_mode
+            type(c_ptr),     intent(in), value :: window
+            logical(c_bool)                    :: sdl_get_window_relative_mouse_mode
         end function sdl_get_window_relative_mouse_mode
 
         ! bool SDL_HasMouse(void)
         function sdl_has_mouse() bind(c, name='SDL_HasMouse')
             import :: c_bool
             implicit none
-            logical(c_bool) :: sdl_has_mouse
+            logical(c_bool)   :: sdl_has_mouse
         end function sdl_has_mouse
 
         ! bool SDL_HideCursor(void)
         function sdl_hide_cursor() bind(c, name='SDL_HideCursor')
             import :: c_bool
             implicit none
-            logical(c_bool) :: sdl_hide_cursor
+            logical(c_bool)   :: sdl_hide_cursor
         end function sdl_hide_cursor
 
         ! bool SDL_SetCursor(SDL_Cursor *cursor)
         function sdl_set_cursor(cursor) bind(c, name='SDL_SetCursor')
             import :: c_bool, c_ptr
             implicit none
-            type(c_ptr), intent(in), value :: cursor
-            logical(c_bool)                :: sdl_set_cursor
+            type(c_ptr),     intent(in), value :: cursor
+            logical(c_bool)                    :: sdl_set_cursor
         end function sdl_set_cursor
 
         ! bool SDL_SetRelativeMouseTransform(SDL_MouseMotionTransformCallback callback, void *userdata)
         function sdl_set_relative_mouse_transform(callback, user_data) bind(c, name='SDL_SetRelativeMouseTransform')
             import :: c_bool, c_ptr, sdl_mouse_motion_transform_callback
             implicit none
-            procedure(sdl_mouse_motion_transform_callback), bind(c) :: callback
-            type(c_ptr), intent(in), value                          :: user_data
-            logical(c_bool)                                         :: sdl_set_relative_mouse_transform
+            procedure(sdl_mouse_motion_transform_callback), bind(c)           :: callback
+            type(c_ptr),                                    intent(in), value :: user_data
+            logical(c_bool)                                                   :: sdl_set_relative_mouse_transform
         end function sdl_set_relative_mouse_transform
 
         ! bool SDL_SetWindowRelativeMouseMode(SDL_Window *window, bool enabled)
@@ -291,16 +291,16 @@ module sdl3_mouse
         function sdl_show_cursor() bind(c, name='SDL_ShowCursor')
             import :: c_bool
             implicit none
-            logical(c_bool) :: sdl_show_cursor
+            logical(c_bool)   :: sdl_show_cursor
         end function sdl_show_cursor
 
         ! bool SDL_WarpMouseGlobal(float x, float y)
         function sdl_warp_mouse_global(x, y) bind(c, name='SDL_WarpMouseGlobal')
             import :: c_bool, c_float
             implicit none
-            real(c_float), intent(in), value :: x
-            real(c_float), intent(in), value :: y
-            logical(c_bool)                  :: sdl_warp_mouse_global
+            real(c_float),   intent(in), value :: x
+            real(c_float),   intent(in), value :: y
+            logical(c_bool)                    :: sdl_warp_mouse_global
         end function sdl_warp_mouse_global
 
         ! void SDL_WarpMouseInWindow(SDL_Window *window, float x, float y)
